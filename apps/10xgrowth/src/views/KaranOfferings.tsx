@@ -243,7 +243,7 @@ export default function KaranOfferings() {
                                                 <p className="text-sm text-muted-foreground">{slides[currentSlide].role}</p>
                                                 {slides[currentSlide].email && (
                                                     <div className="mt-2 space-y-1">
-                                                        <p className="text-sm font-medium text-[hsl(var(--blue-tech))]">{slides[currentSlide].email}</p>
+                                                        <a href={`mailto:${slides[currentSlide].email}`} className="text-sm font-medium text-[hsl(var(--blue-tech))] underline-offset-4 hover:underline">{slides[currentSlide].email}</a>
                                                     </div>
                                                 )}
                                             </div>
@@ -299,15 +299,22 @@ export default function KaranOfferings() {
                                     Visit Karan&apos;s profile page for his background, the philosophy behind his implementations, and the full range of services he delivers.
                                 </p>
                             </div>
-                            <div className="flex items-center md:justify-end">
+                            <div className="flex flex-col items-stretch justify-center gap-3 md:items-end">
                                 <Button
                                     asChild
                                     className="w-full rounded-full bg-[hsl(var(--blue-tech))] px-6 py-6 text-base text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(var(--blue-tech))/90] md:w-auto"
                                 >
-                                    <Link href="/Karan-Zoho-Whatsapp" className="inline-flex items-center justify-center gap-2">
-                                        Explore Zoho & WhatsApp Services
+                                    <Link href="/#contact" className="inline-flex items-center justify-center gap-2">
+                                        Talk to Karan
                                         <ArrowRight className="h-4 w-4" />
                                     </Link>
+                                </Button>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="w-full rounded-full px-6 py-6 text-base md:w-auto"
+                                >
+                                    <Link href="/Karan-Zoho-Whatsapp">Explore Zoho & WhatsApp Services</Link>
                                 </Button>
                             </div>
                         </div>

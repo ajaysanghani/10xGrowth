@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { contactSchema } from "@/lib/forms";
+import { contactSchema, withLeadSource } from "@/lib/forms";
 import { createNotionSubmission } from "@/lib/notion";
 
 export async function POST(request: NextRequest) {
@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
       name: input.name,
       email: input.email,
       phone: input.phone,
-      message: input.message,
+      message: withLeadSource(input.message, input.source),
     });
 
     return NextResponse.json({
