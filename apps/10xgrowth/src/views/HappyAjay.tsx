@@ -167,15 +167,22 @@ export default function HappyAjay() {
                                     Go deeper into Ajay&apos;s perspective on what it actually takes to build a growth machine — and how he helps companies install one.
                                 </p>
                             </div>
-                            <div className="flex items-center md:justify-end">
+                            <div className="flex flex-col items-stretch justify-center gap-3 md:items-end">
                                 <Button
                                     asChild
                                     className="w-full rounded-full bg-[hsl(var(--orange-action))] px-6 py-6 text-base text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(var(--orange-action))/90] md:w-auto"
                                 >
-                                    <Link href="/Happy-Ajay-Growth-Systems" className="inline-flex items-center justify-center gap-2">
-                                        Explore Growth Systems
+                                    <Link href="/#contact" className="inline-flex items-center justify-center gap-2">
+                                        Talk to Ajay
                                         <ArrowRight className="h-4 w-4" />
                                     </Link>
+                                </Button>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="w-full rounded-full px-6 py-6 text-base md:w-auto"
+                                >
+                                    <Link href="/Happy-Ajay-Growth-Systems">Explore Growth Systems</Link>
                                 </Button>
                             </div>
                         </div>
