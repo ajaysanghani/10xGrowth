@@ -32,7 +32,18 @@ export interface ProcessStep {
   desc: string;
 }
 
-export const taglines = ["Your Growth Partner", "The Future of B2B Growth", "Scalable Systems"];
+export interface HeroStat {
+  value: string;
+  label: string;
+}
+
+// Same figures as the About page stats — keep the two in step.
+export const heroStats: HeroStat[] = [
+  { value: "200+", label: "Clients served" },
+  { value: "15+", label: "Years of experience" },
+  { value: "50+", label: "Domain experts" },
+  { value: "10+", label: "Countries" },
+];
 
 export const processSteps: ProcessStep[] = [
   { step: "01", title: "Discover", desc: "We deep dive into your business to identify bottlenecks and opportunities." },
