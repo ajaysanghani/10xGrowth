@@ -4,13 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import {
-  Linkedin,
-  Twitter,
-  Instagram,
-  Mail,
-  ChevronRight,
-} from 'lucide-react';
+import { Mail, ChevronRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useAppConfig } from '@platform/config';
 import type { NavLink } from '@platform/config';
@@ -89,22 +83,8 @@ export function Footer() {
               )}
             </Link>
 
-            <p className="text-white/40 text-sm leading-relaxed max-w-sm">
-              Building the future of collective prosperity through innovation,
-              community, and selfless service. Join our ecosystem of platforms.
-            </p>
-
-            {/* Social + WhatsApp icons */}
+            {/* Contact icons */}
             <div className="flex items-center gap-3 flex-wrap">
-              <a href="#" aria-label="Twitter" className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white/40 hover:text-white">
-                <Twitter size={18} />
-              </a>
-              <a href="#" aria-label="LinkedIn" className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white/40 hover:text-white">
-                <Linkedin size={18} />
-              </a>
-              <a href="#" aria-label="Instagram" className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white/40 hover:text-white">
-                <Instagram size={18} />
-              </a>
               {/* WhatsApp — highlighted green */}
               <a
                 href={waHref}
@@ -170,7 +150,7 @@ export function Footer() {
         {/* ── Bottom bar ── */}
         <div className={cn('pt-10 border-t flex flex-col md:flex-row justify-between items-center gap-6', style.border)}>
           <p className="text-white/20 text-xs">
-            &copy; {currentYear} {name}. Part of the global Prosperity Ecosystem.
+            &copy; {currentYear} {name}.
           </p>
           <div className="flex items-center gap-8">
             <Link href="/privacy" className="text-white/20 hover:text-white transition-colors text-xs">Privacy Policy</Link>

@@ -59,9 +59,6 @@ export default function Home() {
       <TeamSection />
       <ContactSection />
       <Footer />
-
-      {/* Bottom spacer for footer */}
-      <div className="h-32" />
     </div>
   );
 }
