@@ -52,6 +52,22 @@
   --font-body: 'Inter', sans-serif;
 }
 
+/* @sasarjan/web-core: shared ecosystem footer band and /ecosystem page */
+:root {
+  --swc-accent: #1976d2; /* darker brand blue, 4.6:1 on white */
+  --swc-focus: #1976d2;
+  --swc-scroll-margin: 6rem; /* fixed 80px navigation + room */
+}
+
+/* The band sits directly below the dark site footer, so it continues its colours. */
+.swc-footer {
+  --swc-footer-bg: #050b14;
+  --swc-footer-text: #ffffff;
+  --swc-footer-muted: rgb(255 255 255 / 0.65);
+  --swc-border: rgb(255 255 255 / 0.12);
+  --swc-footer-focus: #ffffff;
+}
+
 
 @layer base {
   body {

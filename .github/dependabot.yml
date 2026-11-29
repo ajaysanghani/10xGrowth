@@ -1,0 +1,25 @@
+# Future @sasarjan/web-core releases arrive as pull requests, so each one gets a Vercel preview
+# before it reaches production. See "Upgrading a site" in the package's docs/RELEASE.md.
+version: 2
+updates:
+  - package-ecosystem: npm
+    # pnpm workspace root: the lockfile lives here; the package is a dependency of apps/10xgrowth.
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Kolkata
+    # Only the shared SaSarjan package; other dependencies are upgraded by hand.
+    allow:
+      - dependency-name: "@sasarjan/web-core"
+    # package.json pins an exact version; "increase" keeps it exact ("0.3.1" -> "0.3.2").
+    versioning-strategy: increase
+    groups:
+      sasarjan-web-core:
+        patterns:
+          - "@sasarjan/web-core"
+    labels:
+      - sasarjan-web-core
+    commit-message:
+      prefix: "deps"
+    open-pull-requests-limit: 2

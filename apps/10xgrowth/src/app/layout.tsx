@@ -1,8 +1,12 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import Script from "next/script";
+import { SharedFooter } from "@sasarjan/web-core";
+import "@sasarjan/web-core/styles.css"; // before the site's own CSS
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
+import { site } from "../../site.config";
 import davidImage from "@/assets/david.jpeg";
 
 export const viewport: Viewport = {
@@ -105,6 +109,8 @@ export default function RootLayout({
       <body className="overflow-x-hidden" suppressHydrationWarning>
         <AppProviders>
           {children}
+          {/* Shared SaSarjan ecosystem band, rendered on the server below each page's own footer. */}
+          <SharedFooter site={site} variant="band" linkComponent={Link} />
         </AppProviders>
       </body>
     </html>
