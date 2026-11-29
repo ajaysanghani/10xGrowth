@@ -136,10 +136,24 @@ export function Navigation() {
                 </button>
               );
             })}
+            <button
+              onClick={() => handleNavClick("/#contact", "hash")}
+              suppressHydrationWarning
+              className="rounded-full bg-[hsl(var(--blue-tech))] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-[hsl(var(--blue-tech))/90] hover:shadow-lg"
+            >
+              Talk to us
+            </button>
           </div>
 
           {/* Mobile Controls */}
           <div className="md:hidden flex items-center gap-3">
+            <button
+              onClick={() => handleNavClick("/#contact", "hash")}
+              suppressHydrationWarning
+              className="rounded-full bg-[hsl(var(--blue-tech))] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20"
+            >
+              Talk to us
+            </button>
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               suppressHydrationWarning

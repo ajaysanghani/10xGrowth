@@ -1,15 +1,22 @@
 'use client';
 
 import { useState, useEffect } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@platform/ui/components/button";
-import { taglines } from "@/data/home-data";
+import { heroStats } from "@/data/home-data";
+
+// The four parts of the growth system, orbiting the 10xGrowth mark.
+const orbitItems = [
+  { label: "Strategy &\nLeadership", border: "border-blue-500", text: "text-blue-600", pos: "top-0 left-1/2 -translate-x-1/2 -translate-y-4 sm:-translate-y-5 lg:-translate-y-6" },
+  { label: "Systems &\nAutomation", border: "border-red-500", text: "text-red-600", pos: "top-1/2 right-0 translate-x-4 sm:translate-x-5 lg:translate-x-6 -translate-y-1/2" },
+  { label: "Marketing &\nBrand", border: "border-green-500", text: "text-green-600", pos: "bottom-0 left-1/2 -translate-x-1/2 translate-y-4 sm:translate-y-5 lg:translate-y-6" },
+  { label: "On-Demand\nTalent", border: "border-orange-500", text: "text-orange-600", pos: "top-1/2 left-0 -translate-x-4 sm:-translate-x-5 lg:-translate-x-6 -translate-y-1/2" },
+];
 
 export function HeroSection() {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
   const [isDesktop, setIsDesktop] = useState(true);
-  const [currentTagline, setCurrentTagline] = useState(0);
 
   useEffect(() => {
     const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
@@ -18,12 +25,8 @@ export function HeroSection() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTagline((prev) => (prev + 1) % taglines.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <motion.section
@@ -47,23 +50,12 @@ export function HeroSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="h-8 mb-6 overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={currentTagline}
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -20, opacity: 0 }}
-                className="text-[hsl(var(--orange-action))] font-semibold uppercase tracking-widest text-sm"
-              >
-                {taglines[currentTagline]}
-              </motion.p>
-            </AnimatePresence>
-          </div>
+          <p className="mb-6 text-[hsl(var(--orange-action))] font-semibold uppercase tracking-widest text-sm">
+            For founders and CXOs ready to scale
+          </p>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] mb-8 text-foreground">
-            Where Vision <br />
-            <span className="text-gradient">Meets Execution</span>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] mb-8 text-foreground">
+            Growth that runs on systems, <span className="text-gradient">not heroics</span>
           </h1>
 
           <motion.p
@@ -73,12 +65,11 @@ export function HeroSection() {
             transition={{ delay: 0.2 }}
             className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed"
           >
-            <span className="italic font-medium text-foreground">
-              What if scaling felt less like a leap and more like a system?
+            We find what is holding your growth back, then build the strategy, systems and
+            marketing to remove it —{" "}
+            <span className="font-medium text-foreground">
+              and stay on to execute alongside your team.
             </span>
-            <br />
-            We connect vision to real outcomes — integrating strategy, technology, and growth into
-            one system built to scale.
           </motion.p>
 
           <motion.div
@@ -89,19 +80,35 @@ export function HeroSection() {
             className="flex flex-col sm:flex-row gap-4"
           >
             <Button
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => scrollTo("contact")}
               className="h-14 px-8 rounded-full text-lg bg-[hsl(var(--blue-tech))] hover:bg-[hsl(var(--blue-tech))/90] shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95"
             >
-              Start Growing
+              Talk to us about your growth
             </Button>
             <Button
               variant="outline"
-              onClick={() => document.getElementById("why-us")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => scrollTo("services")}
               className="h-14 px-8 rounded-full text-lg border-2 hover:bg-muted transition-all hover:border-[hsl(var(--blue-tech))] active:scale-95"
             >
-              Learn More
+              See how we help
             </Button>
           </motion.div>
+
+          {/* Proof bar */}
+          <motion.dl
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6 }}
+            className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6 border-t border-border pt-8 max-w-2xl"
+          >
+            {heroStats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse">
+                <dt className="mt-1 text-sm text-muted-foreground">{stat.label}</dt>
+                <dd className="text-3xl font-display font-bold text-foreground">{stat.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </motion.div>
 
         {/* Orbit Visual */}
@@ -133,12 +140,7 @@ export function HeroSection() {
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                   className="absolute w-full h-full"
                 >
-                  {[
-                    { label: "Entrepreneurs &\nFounders", border: "border-blue-500", text: "text-blue-600", pos: "top-0 left-1/2 -translate-x-1/2 -translate-y-4 sm:-translate-y-5 lg:-translate-y-6" },
-                    { label: "Professionals &\nCXOs", border: "border-red-500", text: "text-red-600", pos: "top-1/2 right-0 translate-x-4 sm:translate-x-5 lg:translate-x-6 -translate-y-1/2" },
-                    { label: "Investors", border: "border-green-500", text: "text-green-600", pos: "bottom-0 left-1/2 -translate-x-1/2 translate-y-4 sm:translate-y-5 lg:translate-y-6" },
-                    { label: "Experts &\nTalent", border: "border-orange-500", text: "text-orange-600", pos: "top-1/2 left-0 -translate-x-4 sm:-translate-x-5 lg:-translate-x-6 -translate-y-1/2" },
-                  ].map(({ label, border, text, pos }) => (
+                  {orbitItems.map(({ label, border, text, pos }) => (
                     <div key={label} className={`absolute ${pos}`}>
                       <motion.div
                         animate={{ rotate: -360 }}
@@ -147,7 +149,7 @@ export function HeroSection() {
                       >
                         <p className={`text-[9px] sm:text-[10px] lg:text-[11px] font-bold ${text} leading-tight`}>
                           {label.split("\n").map((line, i) => (
-                            <span key={i}>{line}{i === 0 && label.includes("\n") ? <br /> : null}</span>
+                            <span key={i}>{line}{i === 0 ? <br /> : null}</span>
                           ))}
                         </p>
                       </motion.div>
