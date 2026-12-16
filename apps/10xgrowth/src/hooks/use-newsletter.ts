@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { type NewsletterInput } from "@/lib/forms";
+import { getLeadSource } from "@/lib/lead-source";
 import { useToast } from "@platform/ui";
 
 export function useNewsletter() {
@@ -12,7 +13,7 @@ export function useNewsletter() {
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, source: getLeadSource() }),
       });
 
       if (!response.ok) {

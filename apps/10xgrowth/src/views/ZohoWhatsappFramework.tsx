@@ -441,7 +441,7 @@ export default function ZohoWhatsappFramework() {
                                     asChild
                                     className="bg-[hsl(var(--blue-tech))] hover:bg-[hsl(var(--blue-tech))/90] text-white h-12 px-8 rounded-full shadow-lg"
                                 >
-                                    <Link href="/Karan-Grover">View Karan&apos;s Profile</Link>
+                                    <Link href="/#contact">Talk to Karan</Link>
                                 </Button>
                                 <Button
                                     variant="outline"

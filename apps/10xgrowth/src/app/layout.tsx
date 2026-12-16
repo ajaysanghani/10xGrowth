@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | 10xGrowth",
   },
   description:
-    "10xGrowth accelerates business growth through strategy consulting, innovation frameworks, and hands-on execution. 50+ domain experts, 200+ clients served across industries.",
+    "10xGrowth Studio: one Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
   keywords: [
     "business growth consulting",
     "growth acceleration",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     url: "https://10xgrowth.com",
     title: "10xGrowth | Business Growth Acceleration, Consulting & Execution Services",
     description:
-      "Accelerate your business growth with strategy, innovation, and execution. 50+ domain experts, 200+ clients served.",
+      "One Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
     images: [
       {
         url: davidImage.src,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "10xGrowth | Business Growth Acceleration, Consulting & Execution Services",
     description:
-      "Accelerate your business growth with strategy, innovation, and execution. 50+ domain experts, 200+ clients served.",
+      "One Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
     images: [davidImage.src],
   },
   robots: {

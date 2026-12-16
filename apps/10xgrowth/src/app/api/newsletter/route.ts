@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { newsletterSchema } from "@/lib/forms";
+import { newsletterSchema, withLeadSource } from "@/lib/forms";
 import { createNotionSubmission } from "@/lib/notion";
 
 export async function POST(request: NextRequest) {
@@ -12,6 +12,7 @@ export async function POST(request: NextRequest) {
       type: "Newsletter",
       name: input.email,
       email: input.email,
+      message: withLeadSource(undefined, input.source),
     });
 
     return NextResponse.json({ message: "Subscribed successfully" }, { status: 201 });

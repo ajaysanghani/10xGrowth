@@ -158,8 +158,8 @@ export default function About() {
                         className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center"
                     >
                         {[
-                            { count: "50+", label: "Experts", icon: Users },
-                            { count: "200+", label: "Clients", icon: CheckCircle2 },
+                            { count: "25", label: "Experts", icon: Users },
+                            { count: "50", label: "Clients", icon: CheckCircle2 },
                             { count: "15+", label: "Years of Experience", icon: Briefcase },
                             { count: "10+", label: "Countries", icon: Globe },
                         ].map((stat, i) => (
