@@ -100,6 +100,13 @@
   }
 }
 
+/* Keep the sticky mobile CTA bar from covering the bottom of the page. */
+@media (max-width: 767px) {
+  body:has(.mobile-cta-bar) {
+    padding-bottom: 5rem;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

@@ -6,6 +6,10 @@ import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useAppConfig } from "@platform/config";
+import { DISCOVERY_MEET_LABEL } from "@/content/shared";
+
+// These pages show a sticky bottom CTA bar on mobile instead of the header button.
+const mobileCtaBarPages = ["/", "/studio"];
 
 const darkHeroPages = [
   "/David-Innovation-Strategy-Leadership",
@@ -13,7 +17,6 @@ const darkHeroPages = [
   "/Karan-Zoho-Whatsapp",
   "/services/growth-operating-system",
   "/services/zoho-business-operating-system",
-  "/services/growth-studio",
   "/services/performance-marketing",
 ];
 
@@ -22,7 +25,7 @@ export function Navigation() {
   const navLinks = appConfig.navLinks.map((link) => ({
     name: link.label,
     href: link.href,
-    type: link.href.startsWith("/#") ? "hash" : "route",
+    type: link.href.startsWith("/#") ? "hash" : /^(mailto:|https?:)/.test(link.href) ? "external" : "route",
   }));
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -32,6 +35,7 @@ export function Navigation() {
   const pendingHashRef = useRef<string | null>(null);
 
   const isDarkHeroPage = darkHeroPages.includes(pathname ?? "");
+  const hasMobileCtaBar = mobileCtaBarPages.includes(pathname ?? "");
 
   // Scroll to a hash after route change settles
   useEffect(() => {
@@ -74,7 +78,9 @@ export function Navigation() {
   const handleNavClick = (href: string, type: string) => {
     setIsMobileOpen(false);
 
-    if (type === "route") {
+    if (type === "external") {
+      window.location.href = href;
+    } else if (type === "route") {
       router.push(href);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
@@ -139,24 +145,28 @@ export function Navigation() {
             <button
               onClick={() => handleNavClick("/#contact", "hash")}
               suppressHydrationWarning
-              className="rounded-full bg-[hsl(var(--blue-tech))] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-[hsl(var(--blue-tech))/90] hover:shadow-lg"
+              className="rounded-full bg-[#1976d2] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-[#1976d2]/90 hover:shadow-lg"
             >
-              Talk to us
+              {DISCOVERY_MEET_LABEL}
             </button>
           </div>
 
           {/* Mobile Controls */}
           <div className="md:hidden flex items-center gap-3">
-            <button
-              onClick={() => handleNavClick("/#contact", "hash")}
-              suppressHydrationWarning
-              className="rounded-full bg-[hsl(var(--blue-tech))] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20"
-            >
-              Talk to us
-            </button>
+            {!hasMobileCtaBar && (
+              <button
+                onClick={() => handleNavClick("/#contact", "hash")}
+                suppressHydrationWarning
+                className="min-h-[44px] rounded-full bg-[#1976d2] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-blue-500/20"
+              >
+                {DISCOVERY_MEET_LABEL}
+              </button>
+            )}
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               suppressHydrationWarning
+              aria-label={isMobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileOpen}
               className={`${isScrolled || !isDarkHeroPage ? "text-foreground" : "text-white"} p-2 relative z-[60]`}
             >
               {isMobileOpen ? <X size={24} /> : <Menu size={24} />}

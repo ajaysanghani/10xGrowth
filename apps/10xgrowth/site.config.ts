@@ -10,8 +10,8 @@ export const site = defineSiteConfig({
   siteId: "10xgrowth",
   introduction: {
     ctas: [
-      { label: "Explore 10xGrowth services", href: "/#services", variant: "primary" },
-      { label: "Talk to us", href: "/#contact", variant: "secondary" },
+      { label: "Explore 10xGrowth Studio", href: "/studio", variant: "primary" },
+      { label: "Book a Discovery Meet", href: "/#contact", variant: "secondary" },
     ],
   },
 });
