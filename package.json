@@ -1,21 +1,24 @@
 {
-  "name": "happy-coder-platform",
+  "name": "10xgrowth-premium-frontend",
   "private": true,
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "turbo run dev",
-    "dev:10x": "turbo run dev --filter=10xgrowth-website",
-    "build": "turbo run build",
-    "build:10x": "turbo run build --filter=10xgrowth-website",
-    "check": "turbo run check",
-    "check:10x": "turbo run check --filter=10xgrowth-website",
-
-    "git-deploy": "bash scripts/git-deploy.sh",
-    "deploy": "bash scripts/deploy.sh 10xgrowth",
-    "deploy:preview": "bash scripts/deploy.sh 10xgrowth preview"
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
   },
-
+  "dependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "4.5.14",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.172.0",
+    "gsap": "3.12.5",
+    "lenis": "1.1.20",
+    "lucide-react": "0.468.0"
+  },
   "devDependencies": {
-    "turbo": "^2.4.0"
-  },
-  "packageManager": "pnpm@9.15.0"
+    "rollup": "3.29.5"
+  }
 }
