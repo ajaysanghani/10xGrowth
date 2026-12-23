@@ -1,18 +1,18 @@
 import type { ClientLogo, EngineItem, LinkItem, Partner, Stat, Story, Studio, TeamMember } from "./types";
 
-import logo1 from "@/assets/trusted-logos/PathCheck_Foundation_color_s -1-.png";
-import logo2 from "@/assets/trusted-logos/TeknoPoint.png";
-import logo3 from "@/assets/trusted-logos/Travelpack_Black-removebg-preview.png";
-import logo4 from "@/assets/trusted-logos/WGS_Logo.png";
-import logo5 from "@/assets/trusted-logos/dun-bradstreet-vector-logo.png";
-import logo6 from "@/assets/trusted-logos/gen-logo-300x133-removebg-preview.png";
-import logo7 from "@/assets/trusted-logos/horizontal-pink-500px.png";
-import logo8 from "@/assets/trusted-logos/bharatforge.png";
-import logo9 from "@/assets/trusted-logos/dept.jpg";
-import logo10 from "@/assets/trusted-logos/devi-sansthan.png";
-import logo11 from "@/assets/trusted-logos/download-removebg-preview-1.png";
-import logo12 from "@/assets/trusted-logos/garware-technical.png";
-import logo13 from "@/assets/trusted-logos/aic-anushakti.png";
+import genLogo from "@/assets/trusted-logos/gen-logo-300x133-removebg-preview.png";
+import aicLogo from "@/assets/trusted-logos/aic-anushakti.png";
+import auLogo from "@/assets/trusted-logos/au-small-finance-bank.svg";
+import pathcheckLogo from "@/assets/trusted-logos/PathCheck_Foundation_color_s -1-.png";
+import travelpackLogo from "@/assets/trusted-logos/Travelpack_Black-removebg-preview.png";
+import wgsLogo from "@/assets/trusted-logos/WGS_Logo.png";
+import dnbLogo from "@/assets/trusted-logos/dun-bradstreet-vector-logo.png";
+import bharatForgeLogo from "@/assets/trusted-logos/bharat-forge.png";
+import deptLogo from "@/assets/trusted-logos/dept.jpg";
+import deviSansthanLogo from "@/assets/trusted-logos/devi-sansthan.png";
+import garwareLogo from "@/assets/trusted-logos/garware-technical.png";
+import shaadiLogo from "@/assets/trusted-logos/shaadi.svg";
+import hrPuzzleLogo from "@/assets/trusted-logos/thehrpuzzle.webp";
 
 import zohoLogo from "@/assets/partner-logos/zoho.svg";
 import yottaLogo from "@/assets/partner-logos/yotta.svg";
@@ -45,19 +45,19 @@ export const stats: Stat[] = [
 ];
 
 export const clientLogos: ClientLogo[] = [
-  { name: "PathCheck Foundation", logo: logo1 },
-  { name: "TeknoPoint", logo: logo2 },
-  { name: "TravelPack", logo: logo3 },
-  { name: "WGS", logo: logo4 },
-  { name: "Dun & Bradstreet", logo: logo5 },
-  { name: "Gen", logo: logo6 },
-  { name: "Horizontal", logo: logo7 },
-  { name: "Bharat Forge", logo: logo8 },
-  { name: "Dept", logo: logo9 },
-  { name: "Devi Sansthan", logo: logo10 },
-  { name: "Client", logo: logo11 },
-  { name: "Garware Technical", logo: logo12 },
-  { name: "AIC Anushakti", logo: logo13 },
+  { name: "Global Ecovillage Network", logo: genLogo },
+  { name: "AIC Anushakti", logo: aicLogo },
+  { name: "AU Small Finance Bank", logo: auLogo },
+  { name: "PathCheck Foundation", logo: pathcheckLogo },
+  { name: "TravelPack", logo: travelpackLogo },
+  { name: "WGS", logo: wgsLogo },
+  { name: "Dun & Bradstreet", logo: dnbLogo },
+  { name: "Bharat Forge", logo: bharatForgeLogo },
+  { name: "Dept", logo: deptLogo },
+  { name: "Devi Sansthan", logo: deviSansthanLogo },
+  { name: "Garware Technical", logo: garwareLogo },
+  { name: "Shaadi.com", logo: shaadiLogo },
+  { name: "theHRpuzzle", logo: hrPuzzleLogo },
 ];
 
 export const partners: Partner[] = [
