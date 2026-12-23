@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight, Linkedin, NotebookPen } from "lucide-react";
 import { cn } from "@platform/ui";
 import { clientLogos, engine, partners, stats, stories, studios, team } from "@/content/shared";
-import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, Step, TeamMember } from "@/content/types";
+import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, Step, Studio, TeamMember } from "@/content/types";
 import { StudioDiagram } from "./StudioDiagram";
 import { Band, PrimaryButton, SectionHeading, TextLink, accentStyles } from "./primitives";
 
 const audienceAccents = ["blue", "green", "orange", "yellow"] as const;
 
-export function PageHero({ hero, large }: { hero: HeroContent; large?: boolean }) {
+export function PageHero({ hero, large, highlight }: { hero: HeroContent; large?: boolean; highlight?: Studio["slug"] }) {
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-white pb-16 pt-28 md:pb-24 md:pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -33,7 +33,7 @@ export function PageHero({ hero, large }: { hero: HeroContent; large?: boolean }
           </div>
         </div>
         <div className="rounded-[2rem] border border-slate-100 bg-white/70 p-6 shadow-xl shadow-slate-200/60 backdrop-blur-sm lg:col-span-5 lg:p-8">
-          <StudioDiagram className={cn("mx-auto w-4/5 lg:w-full", large ? "max-w-[460px]" : "max-w-[400px]")} />
+          <StudioDiagram highlight={highlight} className={cn("mx-auto w-4/5 lg:w-full", large ? "max-w-[460px]" : "max-w-[400px]")} />
         </div>
       </div>
     </section>
@@ -208,12 +208,16 @@ export function StudioCardsCompact({ heading, engineLine, engineItems, link }: {
           <li
             key={s.name}
             className={cn(
-              "rounded-2xl border border-border border-t-4 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg",
+              "relative rounded-2xl border border-border border-t-4 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg",
               accentStyles[s.accent].bar,
             )}
           >
             <span className="font-display text-sm font-bold text-slate-500">0{i + 1}</span>
-            <h3 className="mt-1 text-lg font-bold">{s.name}</h3>
+            <h3 className="mt-1 text-lg font-bold">
+              <Link href={`/studio/${s.slug}`} className="after:absolute after:inset-0 hover:text-[#1976d2]">
+                {s.name}
+              </Link>
+            </h3>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               <strong className="font-semibold text-foreground">{s.question}</strong> {s.line}
             </p>
@@ -358,11 +362,11 @@ function MemberCard({ member, lead }: { member: TeamMember; lead?: boolean }) {
   );
 }
 
-export function TeamGrid({ heading }: { heading: string }) {
+export function TeamGrid({ heading, leadsOnly, tone = "tint" }: { heading: string; leadsOnly?: boolean; tone?: "white" | "tint" }) {
   const leads = team.filter((m) => m.group === "lead");
   const specialists = team.filter((m) => m.group === "specialist");
   return (
-    <Band tone="tint" id="team" labelledBy="team-heading">
+    <Band tone={tone} id="team" labelledBy="team-heading">
       <SectionHeading id="team-heading">{heading}</SectionHeading>
       <h3 className="mt-10 text-sm font-semibold uppercase tracking-widest text-slate-600">Lead Accelerators</h3>
       <ul className="mt-6 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:max-w-2xl">
@@ -372,6 +376,8 @@ export function TeamGrid({ heading }: { heading: string }) {
           </li>
         ))}
       </ul>
+      {!leadsOnly && (
+        <>
       <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-slate-600">Specialists</h3>
       <ul className="mt-6 flex snap-x gap-6 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:overflow-visible">
         {specialists.map((m) => (
@@ -380,6 +386,8 @@ export function TeamGrid({ heading }: { heading: string }) {
           </li>
         ))}
       </ul>
+        </>
+      )}
     </Band>
   );
 }

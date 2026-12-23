@@ -46,6 +46,7 @@ export interface ClientLogo {
 }
 
 export interface Studio {
+  slug: "vision" | "product" | "story" | "revenue";
   name: string;
   altName?: string;
   question: string;

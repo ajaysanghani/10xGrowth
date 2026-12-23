@@ -1,5 +1,6 @@
 import { cn } from "@platform/ui";
 import { studios } from "@/content/shared";
+import type { Studio } from "@/content/types";
 import { accentStyles } from "./primitives";
 
 const positions = [
@@ -9,7 +10,7 @@ const positions = [
   { x: 200, y: 304 },
 ];
 
-export function StudioDiagram({ className }: { className?: string }) {
+export function StudioDiagram({ className, highlight }: { className?: string; highlight?: Studio["slug"] }) {
   return (
     <svg
       viewBox="0 0 400 410"
@@ -41,7 +42,7 @@ export function StudioDiagram({ className }: { className?: string }) {
       {studios.map((studio, i) => {
         const p = positions[i];
         return (
-          <g key={studio.name}>
+          <g key={studio.name} className={cn(highlight && highlight !== studio.slug && "opacity-35")}>
             <circle cx={p.x} cy={p.y} r={50} className="fill-white" />
             <circle
               cx={p.x}

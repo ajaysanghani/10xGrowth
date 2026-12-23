@@ -9,6 +9,10 @@ type Entry = [path: string, changeFrequency: "weekly" | "monthly" | "yearly", pr
 const pages: Entry[] = [
   ["", "weekly", 1],
   ["/studio", "weekly", 0.9],
+  ["/studio/vision", "monthly", 0.8],
+  ["/studio/product", "monthly", 0.8],
+  ["/studio/story", "monthly", 0.8],
+  ["/studio/revenue", "monthly", 0.8],
   ["/about", "monthly", 0.8],
   ["/ecosystem", "monthly", 0.6],
 

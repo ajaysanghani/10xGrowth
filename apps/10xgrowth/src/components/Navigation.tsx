@@ -35,7 +35,7 @@ export function Navigation() {
   const pendingHashRef = useRef<string | null>(null);
 
   const isDarkHeroPage = darkHeroPages.includes(pathname ?? "");
-  const hasMobileCtaBar = mobileCtaBarPages.includes(pathname ?? "");
+  const hasMobileCtaBar = mobileCtaBarPages.includes(pathname ?? "") || (pathname ?? "").startsWith("/studio/");
 
   // Scroll to a hash after route change settles
   useEffect(() => {

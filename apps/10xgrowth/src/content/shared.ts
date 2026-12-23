@@ -70,6 +70,7 @@ export const partners: Partner[] = [
 
 export const studios: Studio[] = [
   {
+    slug: "vision",
     name: "Vision Studio",
     altName: "Leadership Vision",
     question: "Where are we going?",
@@ -80,6 +81,7 @@ export const studios: Studio[] = [
     related: [{ label: "Growth Operating System", href: "/services/growth-operating-system" }],
   },
   {
+    slug: "product",
     name: "Product Studio",
     altName: "Customer Product",
     question: "What do we offer, and to whom?",
@@ -89,6 +91,7 @@ export const studios: Studio[] = [
     accent: "green",
   },
   {
+    slug: "story",
     name: "Story Studio",
     question: "Why should anyone care?",
     line: "Brand, content and visual communication.",
@@ -98,6 +101,7 @@ export const studios: Studio[] = [
     related: [{ label: "Instagram Brand Story", href: "/services/instagram-brand-story" }],
   },
   {
+    slug: "revenue",
     name: "Revenue Studio",
     question: "How does it become money?",
     line: "Campaigns, sales and partnerships.",

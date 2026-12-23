@@ -50,6 +50,12 @@ function StudioCard({ studio }: { studio: Studio }) {
           </div>
         )}
       </dl>
+      <Link
+        href={`/studio/${studio.slug}`}
+        className="mt-2 inline-flex min-h-[44px] items-center font-semibold text-[#1976d2] hover:underline"
+      >
+        Explore {studio.name} →
+      </Link>
     </li>
   );
 }
