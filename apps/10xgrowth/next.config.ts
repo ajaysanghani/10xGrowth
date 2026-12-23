@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/e31", destination: "/e31-czar-secure-ai-appliance", permanent: true },
+      { source: "/services/growth-studio", destination: "/studio", statusCode: 301 },
       // Retired login / community / chat routes
       ...[
         "/login", "/signup", "/forgot-password", "/reset-password",

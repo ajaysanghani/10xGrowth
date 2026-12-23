@@ -51,6 +51,7 @@ Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and re
 - **Client hooks** (`src/hooks/use-contact.ts`, `use-newsletter.ts`): POST to the API routes and show toasts.
 - **API routes** (`src/app/api/contact`, `src/app/api/newsletter`): validate, then call `createNotionSubmission()`.
 - **Notion client** (`src/lib/notion.ts`, server-only): creates a page in the Notion database via the REST API.
+- **Lead source** (`src/lib/lead-source.ts`, `components/LeadSourceTracker.tsx`): records landing page, external referrer, UTM tags and the pages viewed this session (sessionStorage). Both hooks send it as `source`; the API routes append a "— Lead source —" block to the Notion **Message** (no extra Notion property needed).
 
 Forms using it: homepage `ContactSection` (contact + newsletter) and the E31 Czar enquiry form (`views/E31Czar.tsx`, sent as `subject: "E31 Czar Secure AI Appliance Enquiry"`).
 

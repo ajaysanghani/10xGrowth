@@ -440,7 +440,7 @@ export default function GrowthSystemsFramework() {
                                     asChild
                                     className="bg-[hsl(var(--orange-action))] hover:bg-[hsl(var(--orange-action))/90] text-white h-12 px-8 rounded-full shadow-lg"
                                 >
-                                    <Link href="/Happy-Ajay">View Ajay&apos;s Profile</Link>
+                                    <Link href="/#contact">Talk to Ajay</Link>
                                 </Button>
                                 <Button
                                     variant="outline"

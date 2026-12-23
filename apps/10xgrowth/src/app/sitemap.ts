@@ -8,6 +8,11 @@ type Entry = [path: string, changeFrequency: "weekly" | "monthly" | "yearly", pr
 // create them.
 const pages: Entry[] = [
   ["", "weekly", 1],
+  ["/studio", "weekly", 0.9],
+  ["/studio/vision", "monthly", 0.8],
+  ["/studio/product", "monthly", 0.8],
+  ["/studio/story", "monthly", 0.8],
+  ["/studio/revenue", "monthly", 0.8],
   ["/about", "monthly", 0.8],
   ["/ecosystem", "monthly", 0.6],
 
@@ -28,7 +33,6 @@ const pages: Entry[] = [
 
   // Services & verticals
   ["/services/growth-operating-system", "monthly", 0.7],
-  ["/services/growth-studio", "monthly", 0.7],
   ["/services/instagram-brand-story", "monthly", 0.7],
   ["/services/performance-marketing", "monthly", 0.7],
   ["/services/whatsapp-growth-engine", "monthly", 0.7],
