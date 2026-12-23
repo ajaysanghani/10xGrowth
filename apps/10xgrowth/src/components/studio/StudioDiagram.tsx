@@ -4,16 +4,16 @@ import type { Studio } from "@/content/types";
 import { accentStyles } from "./primitives";
 
 const positions = [
-  { x: 200, y: 58 },
-  { x: 66, y: 186 },
-  { x: 334, y: 186 },
-  { x: 200, y: 304 },
+  { x: 200, y: 62 },
+  { x: 62, y: 200 },
+  { x: 338, y: 200 },
+  { x: 200, y: 338 },
 ];
 
 export function StudioDiagram({ className, highlight }: { className?: string; highlight?: Studio["slug"] }) {
   return (
     <svg
-      viewBox="0 0 400 410"
+      viewBox="0 0 400 440"
       role="img"
       aria-label="One Lead Accelerator at the centre, with the Vision, Product, Story and Revenue studios around them, all running on one shared engine."
       className={cn("h-auto w-full", className)}
@@ -22,7 +22,7 @@ export function StudioDiagram({ className, highlight }: { className?: string; hi
         <line
           key={`line-${i}`}
           x1={200}
-          y1={186}
+          y1={200}
           x2={p.x}
           y2={p.y}
           className="stroke-[hsl(var(--border))]"
@@ -31,11 +31,11 @@ export function StudioDiagram({ className, highlight }: { className?: string; hi
         />
       ))}
 
-      <circle cx={200} cy={186} r={72} className="fill-[#0A1628]" />
-      <text x={200} y={180} textAnchor="middle" className="fill-white text-[17px] font-semibold">
+      <circle cx={200} cy={200} r={66} className="fill-[#0A1628]" />
+      <text x={200} y={195} textAnchor="middle" className="fill-white text-[16px] font-semibold">
         Lead
       </text>
-      <text x={200} y={202} textAnchor="middle" className="fill-white text-[17px] font-semibold">
+      <text x={200} y={216} textAnchor="middle" className="fill-white text-[16px] font-semibold">
         Accelerator
       </text>
 
@@ -75,10 +75,10 @@ export function StudioDiagram({ className, highlight }: { className?: string; hi
         );
       })}
 
-      <rect x={20} y={372} width={360} height={34} rx={17} className="fill-slate-100" />
+      <rect x={20} y={402} width={360} height={34} rx={17} className="fill-slate-100" />
       <text
         x={200}
-        y={394}
+        y={424}
         textAnchor="middle"
         className="fill-slate-600 text-[13px] font-semibold uppercase tracking-[0.2em]"
       >
