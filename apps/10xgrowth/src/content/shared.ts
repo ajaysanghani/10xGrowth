@@ -24,6 +24,7 @@ import ceoImage from "@/assets/ceo.png";
 import davidImage from "@/assets/david.jpeg";
 import santoshImage from "@/assets/santosh.jpeg";
 import karanImage from "@/assets/karan.jpeg";
+import arnabImage from "@/assets/arnab.jpeg";
 import parthImage from "@/assets/parth.jpeg";
 import spandanaImage from "@/assets/spandana.png";
 
@@ -168,6 +169,13 @@ export const team: TeamMember[] = [
     photo: karanImage,
     linkedin: "https://www.linkedin.com/in/karangrover04/",
     profile: "/Karan-Grover",
+  },
+  {
+    name: "Arnab Som",
+    role: "AI Forward Deployed Engineer",
+    group: "specialist",
+    photo: arnabImage,
+    profile: "/Arnab-Som",
   },
   { name: "Parth Shah", role: "Performance marketing", group: "specialist", photo: parthImage },
   {

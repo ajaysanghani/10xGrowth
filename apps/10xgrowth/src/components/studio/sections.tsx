@@ -379,7 +379,7 @@ export function TeamGrid({ heading, leadsOnly, tone = "tint" }: { heading: strin
       {!leadsOnly && (
         <>
       <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-slate-600">Specialists</h3>
-      <ul className="mt-6 flex snap-x gap-6 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:overflow-visible">
+      <ul className="mt-6 flex snap-x gap-6 overflow-x-auto pb-2 md:grid md:grid-cols-5 md:overflow-visible">
         {specialists.map((m) => (
           <li key={m.name} className="flex-shrink-0">
             <MemberCard member={m} />
