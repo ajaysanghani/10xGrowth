@@ -12,6 +12,13 @@ import logo9 from "@/assets/trusted-logos/dept.jpg";
 import logo10 from "@/assets/trusted-logos/devi-sansthan.png";
 import logo11 from "@/assets/trusted-logos/download-removebg-preview-1.png";
 import logo12 from "@/assets/trusted-logos/garware-technical.png";
+import logo13 from "@/assets/trusted-logos/aic-anushakti.png";
+
+import zohoLogo from "@/assets/partner-logos/zoho.svg";
+import yottaLogo from "@/assets/partner-logos/yotta.svg";
+import aisensyLogo from "@/assets/partner-logos/aisensy.png";
+import teamtraceLogo from "@/assets/partner-logos/teamtrace.webp";
+import e31Logo from "@/assets/partner-logos/e31.svg";
 
 import ceoImage from "@/assets/ceo.png";
 import davidImage from "@/assets/david.jpeg";
@@ -50,13 +57,15 @@ export const clientLogos: ClientLogo[] = [
   { name: "Devi Sansthan", logo: logo10 },
   { name: "Client", logo: logo11 },
   { name: "Garware Technical", logo: logo12 },
+  { name: "AIC Anushakti", logo: logo13 },
 ];
 
 export const partners: Partner[] = [
-  { name: "Zoho", line: "Business apps for sales, finance and HR.", url: "https://www.zoho.com" },
-  { name: "E31", line: "Czar, a private AI appliance that runs on your own network.", url: "https://e31.io" },
-  { name: "TeamTrace", line: "Projects, time tracking and team capacity in one place.", url: "https://teamtrace.app" },
-  { name: "AiSensy", line: "Official WhatsApp Business platform for campaigns and replies.", url: "https://www.aisensy.com" },
+  { name: "Zoho", line: "Business apps for sales, finance and HR.", url: "https://www.zoho.com", logo: zohoLogo },
+  { name: "Yotta", line: "Sovereign cloud and AI infrastructure in India.", url: "https://yotta.com", logo: yottaLogo },
+  { name: "AiSensy", line: "Official WhatsApp Business platform for campaigns and replies.", url: "https://www.aisensy.com", logo: aisensyLogo },
+  { name: "TeamTrace", line: "Projects, time tracking and team capacity in one place.", url: "https://teamtrace.app", logo: teamtraceLogo },
+  { name: "E31", line: "Czar, a private AI appliance that runs on your own network.", url: "https://e31.io", logo: e31Logo },
 ];
 
 export const studios: Studio[] = [

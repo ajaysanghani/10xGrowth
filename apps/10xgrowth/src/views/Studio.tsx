@@ -76,9 +76,8 @@ export default function Studio() {
           <div className="mt-12">
             <StoryCards />
           </div>
-          <div className="mt-12">
-            <PartnerStrip small />
-          </div>
+          <h3 className="mb-6 mt-12 text-sm font-semibold uppercase tracking-widest text-slate-600">Our Partners</h3>
+          <PartnerStrip small />
         </Band>
         <CtaBand cta={studioCta} />
       </main>

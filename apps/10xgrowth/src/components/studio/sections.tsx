@@ -7,10 +7,17 @@ import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, Step, Tea
 import { StudioDiagram } from "./StudioDiagram";
 import { Band, PrimaryButton, SectionHeading, TextLink, accentStyles } from "./primitives";
 
+const audienceAccents = ["blue", "green", "orange", "yellow"] as const;
+
 export function PageHero({ hero, large }: { hero: HeroContent; large?: boolean }) {
   return (
-    <section aria-labelledby="hero-heading" className="relative bg-white pb-16 pt-28 md:pb-24 md:pt-36">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-white pb-16 pt-28 md:pb-24 md:pt-36">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[hsl(var(--blue-tech))/10] blur-3xl" />
+        <div className="absolute -bottom-32 right-1/4 h-[360px] w-[360px] rounded-full bg-[hsl(var(--green-growth))/10] blur-3xl" />
+        <div className="absolute -left-32 top-1/3 h-[300px] w-[300px] rounded-full bg-[hsl(var(--orange-action))/5] blur-3xl" />
+      </div>
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-7">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#1976d2]">{hero.eyebrow}</p>
           <h1
@@ -25,7 +32,7 @@ export function PageHero({ hero, large }: { hero: HeroContent; large?: boolean }
             <TextLink link={hero.link} />
           </div>
         </div>
-        <div className="lg:col-span-5">
+        <div className="rounded-[2rem] border border-slate-100 bg-white/70 p-6 shadow-xl shadow-slate-200/60 backdrop-blur-sm lg:col-span-5 lg:p-8">
           <StudioDiagram className={cn("mx-auto w-4/5 lg:w-full", large ? "max-w-[460px]" : "max-w-[400px]")} />
         </div>
       </div>
@@ -54,12 +61,20 @@ export function AudienceCards({
         <h2 className="sr-only">Who it&apos;s for</h2>
       )}
       <ul className={cn("grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4", heading && "mt-10")}>
-        {items.map(({ title, line, icon: Icon }) => (
+        {items.map(({ title, line, icon: Icon }, i) => (
           <li
             key={title}
-            className={cn("rounded-2xl border border-border bg-white shadow-sm", compact ? "p-5" : "p-6")}
+            className={cn(
+              "rounded-2xl border border-border bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg",
+              compact ? "p-5" : "p-6",
+            )}
           >
-            <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--blue-tech))/10] text-[#1976d2]">
+            <span
+              className={cn(
+                "mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl text-foreground",
+                accentStyles[audienceAccents[i % audienceAccents.length]].soft,
+              )}
+            >
               <Icon size={22} aria-hidden="true" />
             </span>
             <h3 className="text-lg font-bold">{title}</h3>
@@ -98,15 +113,21 @@ export function LogoStrip({ className }: { className?: string }) {
   return (
     <ul
       aria-label="Client logos"
-      className={cn("flex snap-x items-center gap-8 overflow-x-auto pb-2 lg:flex-wrap lg:gap-x-10 lg:gap-y-6 lg:overflow-visible", className)}
+      className={cn(
+        "flex snap-x items-center gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0",
+        className,
+      )}
     >
       {clientLogos.map((c) => (
-        <li key={c.name} className="flex h-12 w-24 flex-shrink-0 snap-start items-center justify-center">
+        <li
+          key={c.name}
+          className="group flex h-16 w-28 flex-shrink-0 snap-start items-center justify-center rounded-xl border border-slate-100 bg-white px-3 transition hover:border-slate-200 hover:shadow-sm lg:w-auto"
+        >
           <Image
             src={c.logo}
             alt={c.name}
-            sizes="96px"
-            className="max-h-12 w-auto object-contain grayscale transition duration-300 hover:grayscale-0"
+            sizes="112px"
+            className="max-h-11 w-auto object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
           />
         </li>
       ))}
@@ -130,35 +151,45 @@ export function ProofStrip() {
 
 export function PartnerStrip({ small }: { small?: boolean }) {
   return (
-    <div>
-      <h2 className="mb-6 text-sm font-semibold uppercase tracking-widest text-slate-600">Technology partners</h2>
-      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {partners.map((p) => (
-          <li key={p.name}>
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-xl border border-border bg-white p-4 transition hover:border-[hsl(var(--blue-tech))/40] hover:shadow-sm"
-            >
-              <span className="flex items-center gap-1 font-display text-lg font-bold text-foreground">
-                {p.name}
-                <ArrowUpRight size={16} aria-hidden="true" className="text-slate-500 group-hover:text-[#1976d2]" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </span>
-              {!small && <span className="mt-1 text-sm leading-snug text-slate-600">{p.line}</span>}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className={cn("grid gap-4", small ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-2 lg:grid-cols-5")}>
+      {partners.map((p) => (
+        <li key={p.name}>
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "group flex h-full flex-col rounded-2xl border border-border bg-white transition duration-200 hover:-translate-y-1 hover:border-[hsl(var(--blue-tech))/40] hover:shadow-lg",
+              small ? "items-center justify-center p-4" : "p-5",
+            )}
+          >
+            <span className={cn("flex h-12 w-full items-center", small && "justify-center")}>
+              <Image src={p.logo} alt={`${p.name} logo`} sizes="160px" className="h-9 w-auto max-w-[150px] object-contain" />
+            </span>
+            {!small && (
+              <>
+                <span className="mt-4 text-sm leading-snug text-slate-600">{p.line}</span>
+                <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-[#1976d2]">
+                  Visit {p.name}
+                  <ArrowUpRight size={16} aria-hidden="true" className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </>
+            )}
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function PartnersBand() {
   return (
-    <Band tone="tint" className="py-10 md:py-12">
-      <PartnerStrip />
+    <Band tone="tint" id="partners" labelledBy="partners-heading">
+      <SectionHeading id="partners-heading">Our Partners</SectionHeading>
+      <div className="mt-10">
+        <PartnerStrip />
+      </div>
     </Band>
   );
 }
@@ -173,9 +204,16 @@ export function StudioCardsCompact({ heading, engineLine, engineItems, link }: {
     <Band tone="white" id="studios" labelledBy="studios-heading">
       <SectionHeading id="studios-heading">{heading}</SectionHeading>
       <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {studios.map((s) => (
-          <li key={s.name} className={cn("rounded-2xl border border-border border-t-4 bg-white p-6 shadow-sm", accentStyles[s.accent].bar)}>
-            <h3 className="text-lg font-bold">{s.name}</h3>
+        {studios.map((s, i) => (
+          <li
+            key={s.name}
+            className={cn(
+              "rounded-2xl border border-border border-t-4 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg",
+              accentStyles[s.accent].bar,
+            )}
+          >
+            <span className="font-display text-sm font-bold text-slate-500">0{i + 1}</span>
+            <h3 className="mt-1 text-lg font-bold">{s.name}</h3>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               <strong className="font-semibold text-foreground">{s.question}</strong> {s.line}
             </p>
@@ -284,7 +322,14 @@ export function StoryCards() {
 function MemberCard({ member, lead }: { member: TeamMember; lead?: boolean }) {
   const size = lead ? "h-48 w-48 md:h-56 md:w-56" : "h-32 w-32";
   return (
-    <div className={cn("flex flex-col items-center text-center", lead ? "w-full" : "w-40 flex-shrink-0 snap-start md:w-auto")}>
+    <div
+      className={cn(
+        "flex flex-col items-center text-center",
+        lead
+          ? "w-full rounded-3xl border border-border bg-white p-6 shadow-sm transition duration-200 hover:shadow-lg"
+          : "w-40 flex-shrink-0 snap-start md:w-auto",
+      )}
+    >
       <div className={cn("relative overflow-hidden rounded-3xl", size)}>
         <Image src={member.photo} alt={member.name} fill sizes={lead ? "224px" : "128px"} className="object-cover object-top" />
       </div>

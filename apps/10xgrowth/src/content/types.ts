@@ -37,6 +37,7 @@ export interface Partner {
   name: string;
   line: string;
   url: string;
+  logo: StaticImageData;
 }
 
 export interface ClientLogo {
