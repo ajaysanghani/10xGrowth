@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HappyAjay from "@/views/HappyAjay";
-import ceoImage from "@/assets/ceo.png";
+import ceoImage from "@/assets/ceo.jpeg";
 
 export const metadata: Metadata = {
   title: "Happy Ajay | Growth Accelerator",

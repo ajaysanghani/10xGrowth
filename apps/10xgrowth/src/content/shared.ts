@@ -20,13 +20,13 @@ import aisensyLogo from "@/assets/partner-logos/aisensy.png";
 import teamtraceLogo from "@/assets/partner-logos/teamtrace.webp";
 import e31Logo from "@/assets/partner-logos/e31.svg";
 
-import ceoImage from "@/assets/ceo.png";
+import ceoImage from "@/assets/ceo.jpeg";
 import davidImage from "@/assets/david.jpeg";
 import santoshImage from "@/assets/santosh.jpeg";
 import karanImage from "@/assets/karan.jpeg";
 import arnabImage from "@/assets/arnab.jpeg";
 import parthImage from "@/assets/parth.jpeg";
-import spandanaImage from "@/assets/spandana.png";
+import spandanaImage from "@/assets/spandana.jpeg";
 import lavanyaImage from "@/assets/lavanya.jpeg";
 
 export const SITE_URL = "https://10xgrowth.com";
@@ -178,6 +178,21 @@ export const team: TeamMember[] = [
     profile: "/David-Wittenberg",
   },
   {
+    name: "Parth Shah",
+    role: "Lead Accelerator, Performance Marketing",
+    group: "lead",
+    photo: parthImage,
+    linkedin: "https://www.linkedin.com/in/paarth-shah-626b6387",
+    profile: "/Parth-Shah",
+  },
+  {
+    name: "Lavanya Pathak",
+    role: "Lead Accelerator, Brand & Design",
+    group: "lead",
+    photo: lavanyaImage,
+    profile: "/Lavanya-Pathak",
+  },
+  {
     name: "Santosh Pawaskar",
     role: "Zoho",
     group: "specialist",
@@ -200,25 +215,10 @@ export const team: TeamMember[] = [
     profile: "/Arnab-Som",
   },
   {
-    name: "Parth Shah",
-    role: "Performance marketing",
-    group: "specialist",
-    photo: parthImage,
-    linkedin: "https://www.linkedin.com/in/paarth-shah-626b6387",
-    profile: "/Parth-Shah",
-  },
-  {
     name: "Spandana Reddy",
     role: "Instagram growth",
     group: "specialist",
     photo: spandanaImage,
     profile: "/Spandana-Reddy",
-  },
-  {
-    name: "Lavanya Pathak",
-    role: "Brand and visual design",
-    group: "specialist",
-    photo: lavanyaImage,
-    profile: "/Lavanya-Pathak",
   },
 ];

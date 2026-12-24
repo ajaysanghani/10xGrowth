@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@platform/ui/components/button";
 import { Camera, Heart, Users, TrendingUp, Star, Instagram } from "lucide-react";
 import Image from "next/image";
-import spandanaImage from "@/assets/spandana.png";
+import spandanaImage from "@/assets/spandana.jpeg";
 
 export default function InstagramBrandStory() {
     return (

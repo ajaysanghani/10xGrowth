@@ -196,9 +196,9 @@ export default function AjayOfferings() {
                                         {slides[currentSlide].icon}
                                     </div>
 
-                                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground leading-tight">
+                                    <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground leading-tight">
                                         {slides[currentSlide].title}
-                                    </h2>
+                                    </h1>
 
                                     <p className="text-xl text-muted-foreground mb-8 font-medium">
                                         {slides[currentSlide].subtitle}
@@ -287,7 +287,7 @@ export default function AjayOfferings() {
 
                 <section className="max-w-5xl mx-auto mt-12 pb-28">
                     <div className="overflow-hidden rounded-[2rem] border border-[hsl(var(--orange-action))/12] bg-white shadow-[0_24px_80px_-36px_rgba(15,23,42,0.35)]">
-                        <div className="grid gap-8 px-6 py-8 md:grid-cols-[1.25fr_0.95fr] md:px-10 md:py-10">
+                        <div className="grid grid-cols-1 gap-8 px-6 py-8 md:grid-cols-[1.25fr_0.95fr] md:px-10 md:py-10">
                             <div>
                                 <p className="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-[hsl(var(--orange-action))]">
                                     Meet Happy Ajay

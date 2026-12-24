@@ -7,7 +7,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@platform/ui/components/button";
 import { ArrowRight, TrendingUp, DollarSign, Rocket, Settings } from "lucide-react";
-import ceoImage from "@/assets/ceo.png";
+import ceoImage from "@/assets/ceo.jpeg";
 
 const container = {
     hidden: { opacity: 0 },

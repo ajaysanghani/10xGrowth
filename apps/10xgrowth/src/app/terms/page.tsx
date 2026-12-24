@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/page-metadata";
 import { LegalArticle } from "@platform/ui";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     "The terms that govern your use of 10xGrowth websites, community, AI Advisor, and advisory services.",
   alternates: { canonical: "https://10xgrowth.com/terms" },
   openGraph: {
+    images: [defaultShareImage],
     url: "https://10xgrowth.com/terms",
     title: "Terms of Service | 10xGrowth",
     description:

@@ -48,8 +48,8 @@
   --radius: 0.75rem;
 
   /* Fonts */
-  --font-display: 'Poppins', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: var(--font-poppins), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
 }
 
 /* @sasarjan/web-core: shared ecosystem footer band and /ecosystem page */
@@ -70,6 +70,11 @@
 
 
 @layer base {
+  /* With body's overflow-x-clip: off-screen entrance animations must not widen the page on phones. */
+  html {
+    overflow-x: hidden;
+  }
+
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20;
     font-family: var(--font-body);

@@ -26,20 +26,28 @@ import { CONTACT_EMAIL, SITE_URL, publishedStories } from "@/content/shared";
 import { jsonLd } from "@/lib/json-ld";
 
 const organizationSchema = {
-  "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
   name: "10xGrowth",
   url: SITE_URL,
-  logo: `${SITE_URL}/favicon.png`,
+  logo: `${SITE_URL}/logo.png`,
   description: homeMeta.description,
   contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL },
   sameAs: ["https://www.linkedin.com/company/10xgrowth"],
 };
 
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationSchema,
+    { "@type": "WebSite", name: "10xGrowth", url: SITE_URL, publisher: { "@id": organizationSchema["@id"] } },
+  ],
+};
+
 export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(homeSchema) }} />
       <Navigation />
       <main>
         <PageHero hero={homeHero} />

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ceoImage from "@/assets/ceo.png";
+import ceoImage from "@/assets/ceo.jpeg";
 import AjayOfferings from "@/views/AjayOfferings";
 
 export const metadata: Metadata = {

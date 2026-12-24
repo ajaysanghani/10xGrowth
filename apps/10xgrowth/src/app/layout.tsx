@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
+import { Inter, Poppins } from "next/font/google";
 import Link from "next/link";
 import Script from "next/script";
 import { SharedFooter } from "@sasarjan/web-core";
@@ -7,12 +8,20 @@ import "@sasarjan/web-core/styles.css"; // before the site's own CSS
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { site } from "../../site.config";
-import davidImage from "@/assets/david.jpeg";
+import { defaultShareImage } from "@/lib/page-metadata";
+
+// Self-hosted by Next.js; used through --font-body and --font-display in globals.css.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export const metadata: Metadata = {
@@ -38,26 +47,19 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "10xGrowth",
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "https://10xgrowth.com",
     title: "10xGrowth | Business Growth Acceleration, Consulting & Execution Services",
     description:
       "One Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
-    images: [
-      {
-        url: davidImage.src,
-        width: davidImage.width,
-        height: davidImage.height,
-        alt: "Prof. David Wittenberg at 10xGrowth",
-      },
-    ],
+    images: [defaultShareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "10xGrowth | Business Growth Acceleration, Consulting & Execution Services",
     description:
       "One Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
-    images: [davidImage.src],
+    images: [defaultShareImage.url],
   },
   robots: {
     index: true,
@@ -71,7 +73,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.png",
+    icon: { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -81,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-LLPPZYY1SV"
@@ -95,18 +98,8 @@ export default function RootLayout({
             gtag('config', 'G-LLPPZYY1SV');
           `}
         </Script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-          rel="stylesheet"
-        />
       </head>
-      <body className="overflow-x-hidden" suppressHydrationWarning>
+      <body className="overflow-x-clip" suppressHydrationWarning>
         <AppProviders>
           {children}
           {/* Shared SaSarjan ecosystem band, rendered on the server below each page's own footer. */}

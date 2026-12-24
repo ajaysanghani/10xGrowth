@@ -4,6 +4,7 @@ import { ArrowUpRight, Linkedin, NotebookPen } from "lucide-react";
 import { cn } from "@platform/ui";
 import { clientLogos, engine, partners, publishedStories, stats, studios, team } from "@/content/shared";
 import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, Step, Studio, TeamMember } from "@/content/types";
+import { SpecialistCarousel } from "./SpecialistCarousel";
 import { StudioDiagram } from "./StudioDiagram";
 import { Band, PrimaryButton, SectionHeading, TextLink, accentStyles } from "./primitives";
 
@@ -328,20 +329,23 @@ export function StoryCards() {
 }
 
 function MemberCard({ member, lead }: { member: TeamMember; lead?: boolean }) {
-  const size = lead ? "h-48 w-48 md:h-56 md:w-56" : "h-32 w-32";
   return (
     <div
       className={cn(
-        "flex flex-col items-center text-center",
-        lead
-          ? "w-full rounded-3xl border border-border bg-white p-6 shadow-sm transition duration-200 hover:shadow-lg"
-          : "w-40 flex-shrink-0 snap-start md:w-auto",
+        "group flex h-full flex-col items-center rounded-3xl border border-border bg-white text-center shadow-sm transition duration-200 hover:shadow-lg",
+        lead ? "p-3 sm:p-6" : "p-6",
       )}
     >
-      <div className={cn("relative overflow-hidden rounded-3xl", size)}>
-        <Image src={member.photo} alt={member.name} fill sizes={lead ? "224px" : "128px"} className="object-cover object-top" />
+      <div className={cn("relative overflow-hidden rounded-3xl", lead ? "aspect-square w-full max-w-[224px]" : "h-40 w-40")}>
+        <Image
+          src={member.photo}
+          alt={member.name}
+          fill
+          sizes={lead ? "(max-width: 639px) 45vw, 224px" : "160px"}
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+        />
       </div>
-      <h3 className={cn("mt-4 font-bold", lead ? "text-xl" : "text-base")}>
+      <h4 className={cn("mt-4 font-bold", lead ? "text-base sm:text-xl" : "text-lg")}>
         {member.profile ? (
           <Link href={member.profile} className="hover:text-[#1976d2] hover:underline">
             {member.name}
@@ -349,7 +353,7 @@ function MemberCard({ member, lead }: { member: TeamMember; lead?: boolean }) {
         ) : (
           member.name
         )}
-      </h3>
+      </h4>
       <p className="mt-1 text-sm font-medium text-slate-600">{member.role}</p>
       {member.linkedin && (
         <a
@@ -357,7 +361,7 @@ function MemberCard({ member, lead }: { member: TeamMember; lead?: boolean }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${member.name} on LinkedIn (opens in a new tab)`}
-          className="mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-600 hover:text-[#1976d2]"
+          className="mt-auto inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-600 hover:text-[#1976d2]"
         >
           <Linkedin size={18} aria-hidden="true" />
         </a>
@@ -373,7 +377,7 @@ export function TeamGrid({ heading, leadsOnly, tone = "tint" }: { heading: strin
     <Band tone={tone} id="team" labelledBy="team-heading">
       <SectionHeading id="team-heading">{heading}</SectionHeading>
       <h3 className="mt-10 text-sm font-semibold uppercase tracking-widest text-slate-600">Lead Accelerators</h3>
-      <ul className="mt-6 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:max-w-2xl">
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
         {leads.map((m) => (
           <li key={m.name}>
             <MemberCard member={m} lead />
@@ -382,14 +386,10 @@ export function TeamGrid({ heading, leadsOnly, tone = "tint" }: { heading: strin
       </ul>
       {!leadsOnly && (
         <>
-      <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-slate-600">Specialists</h3>
-      <ul className="mt-6 flex snap-x gap-6 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible lg:grid-cols-6">
-        {specialists.map((m) => (
-          <li key={m.name} className="flex-shrink-0">
-            <MemberCard member={m} />
-          </li>
-        ))}
-      </ul>
+          <h3 className="mt-14 text-sm font-semibold uppercase tracking-widest text-slate-600">Specialists</h3>
+          <SpecialistCarousel
+            items={specialists.map((m) => ({ name: m.name, card: <MemberCard member={m} /> }))}
+          />
         </>
       )}
     </Band>

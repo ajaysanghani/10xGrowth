@@ -7,11 +7,14 @@
 //
 // The database must have these properties (names are case-sensitive):
 //   Name (Title) · Email (Email) · Phone (Phone) · Type (Select) · Message (Text)
+// Optional: Website (Select), which says which site a row came from when several
+// sites share one database. Without that column the row is saved without it.
 
 const NOTION_API_URL = "https://api.notion.com/v1/pages";
 const NOTION_VERSION = "2022-06-28";
 // Notion caps each rich-text object at 2000 characters.
 const RICH_TEXT_LIMIT = 2000;
+const WEBSITE = "10xgrowth.com";
 const PUBLIC_ERROR = "Could not save your submission. Please try again later.";
 
 export interface NotionSubmission {
@@ -42,23 +45,34 @@ export async function createNotionSubmission(submission: NotionSubmission) {
     Name: { title: richText(submission.name) },
     Email: { email: submission.email },
     Type: { select: { name: submission.type } },
+    Website: { select: { name: WEBSITE } },
   };
   if (submission.phone) properties.Phone = { phone_number: submission.phone };
   if (submission.message) properties.Message = { rich_text: richText(submission.message) };
 
-  const response = await fetch(NOTION_API_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Notion-Version": NOTION_VERSION,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ parent: { database_id: databaseId }, properties }),
-    cache: "no-store",
-  });
+  const createPage = () =>
+    fetch(NOTION_API_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Notion-Version": NOTION_VERSION,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ parent: { database_id: databaseId }, properties }),
+      cache: "no-store",
+    });
+
+  let response = await createPage();
+  let detail = response.ok ? "" : await response.text();
+
+  // Never lose a lead because the optional column is missing.
+  if (response.status === 400 && detail.includes("Website")) {
+    delete properties.Website;
+    response = await createPage();
+    detail = response.ok ? "" : await response.text();
+  }
 
   if (!response.ok) {
-    const detail = await response.text();
     console.error(`[notion] ${response.status} ${detail}`);
     throw new Error(PUBLIC_ERROR);
   }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/page-metadata";
 import { LegalArticle } from "@platform/ui";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     "How 10xGrowth collects, uses, and protects your information when you use our websites, community, and advisory services.",
   alternates: { canonical: "https://10xgrowth.com/privacy" },
   openGraph: {
+    images: [defaultShareImage],
     url: "https://10xgrowth.com/privacy",
     title: "Privacy Policy | 10xGrowth",
     description:

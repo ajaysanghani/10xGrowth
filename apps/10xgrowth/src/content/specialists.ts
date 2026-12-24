@@ -7,7 +7,7 @@ import type { LinkItem, PageMeta } from "./types";
 import lavanyaImage from "@/assets/lavanya.jpeg";
 import parthImage from "@/assets/parth.jpeg";
 import santoshImage from "@/assets/santosh.jpeg";
-import spandanaImage from "@/assets/spandana.png";
+import spandanaImage from "@/assets/spandana.jpeg";
 
 export interface Specialist {
   meta: PageMeta;
@@ -61,18 +61,18 @@ export const santosh: Specialist = {
 
 export const parth: Specialist = {
   meta: {
-    title: "Parth Shah | Performance Marketing Expert",
+    title: "Parth Shah | Lead Accelerator, Performance Marketing",
     description:
-      "Meet Parth Shah, performance marketing expert at 10xGrowth. Paid ads, content, search and conversion, planned together and measured by results.",
+      "Meet Parth Shah, Lead Accelerator for performance marketing at 10xGrowth. Paid ads, content, search and conversion, planned together and measured by results.",
     path: "/Parth-Shah",
   },
   name: "Parth Shah",
   firstName: "Parth",
-  title: "Performance Marketing Expert",
+  title: "Lead Accelerator, Performance Marketing",
   photo: parthImage,
   linkedin: "https://www.linkedin.com/in/paarth-shah-626b6387",
   bio: [
-    "Parth Shah works on performance marketing at 10xGrowth with a simple formula: content + performance = results. Ads bring people in, and the content gives them a reason to stay and buy.",
+    "Parth Shah leads performance marketing at 10xGrowth with a simple formula: content + performance = results. Ads bring people in, and the content gives them a reason to stay and buy.",
     "Parth also works with brands through Your Brand's Story, across website content strategy, social media, paid ads, and web design and development.",
   ],
   expertise: [
@@ -118,18 +118,18 @@ export const spandana: Specialist = {
 
 export const lavanya: Specialist = {
   meta: {
-    title: "Lavanya Pathak | Brand Strategist & Visual Designer",
+    title: "Lavanya Pathak | Lead Accelerator, Brand & Design",
     description:
-      "Meet Lavanya Pathak, brand strategist and visual designer at 10xGrowth. Brand identity, packaging, campaigns, e-commerce and UI/UX design.",
+      "Meet Lavanya Pathak, Lead Accelerator for brand and design at 10xGrowth. Brand identity, packaging, campaigns, e-commerce and UI/UX design.",
     path: "/Lavanya-Pathak",
   },
   name: "Lavanya Pathak",
   firstName: "Lavanya",
-  title: "Brand Strategist & Visual Designer",
+  title: "Lead Accelerator, Brand & Design",
   tagline: "Brand identity, packaging, campaigns and websites, from first concept to final delivery.",
   photo: lavanyaImage,
   bio: [
-    "Lavanya Pathak is a multidisciplinary designer and strategist with more than 5 years of experience across branding, e-commerce and digital design, much of it with fashion, lifestyle and retail brands.",
+    "Lavanya Pathak is a Lead Accelerator at 10xGrowth, and a multidisciplinary designer and strategist with more than 5 years of experience across branding, e-commerce and digital design, much of it with fashion, lifestyle and retail brands.",
     "Lavanya studied Textile Design at NIFT Bhopal and UI/UX at AND Academy, and is the founder and creative director of Spaceora Production. That mix means a design is planned for how it will be made and sold, as well as how it looks.",
   ],
   expertise: [

@@ -47,7 +47,6 @@ const pages: Entry[] = [
   ["/services/zoho-business-operating-system", "monthly", 0.7],
   ["/vertical/Higher-Education", "monthly", 0.7],
 
-
   // Legal
   ["/privacy", "yearly", 0.3],
   ["/terms", "yearly", 0.3],
@@ -55,11 +54,9 @@ const pages: Entry[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://10xgrowth.com";
-  const lastModified = new Date();
 
   return pages.map(([path, changeFrequency, priority]) => ({
     url: `${baseUrl}${path}`,
-    lastModified,
     changeFrequency,
     priority,
   }));

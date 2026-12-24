@@ -3,7 +3,7 @@ import davidImage from "@/assets/david.jpeg";
 import DavidWorkshop from "@/views/DavidWorkshop";
 
 export const metadata: Metadata = {
-  title: "Innovation & AI Leadership Workshops | Prof. David Wittenberg | 10xGrowth",
+  title: "Innovation & AI Workshops by Prof. David Wittenberg",
   description:
     "Design Thinking innovation projects, AI leadership workshops, and keynotes by Prof. David Wittenberg — Chief Innovation Officer at 10xGrowth. Programs from ½ day to 13 weeks.",
   alternates: { canonical: "https://10xgrowth.com/David-Workshop" },

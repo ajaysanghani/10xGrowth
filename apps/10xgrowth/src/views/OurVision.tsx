@@ -197,9 +197,9 @@ export default function OurVision() {
                                         {slides[currentSlide].icon}
                                     </div>
 
-                                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground leading-tight">
+                                    <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground leading-tight">
                                         {slides[currentSlide].title}
-                                    </h2>
+                                    </h1>
 
                                     <p className="text-xl text-muted-foreground mb-8 font-medium">
                                         {slides[currentSlide].subtitle}
@@ -297,7 +297,7 @@ export default function OurVision() {
 
                 <section className="max-w-5xl mx-auto mt-12 pb-28">
                     <div className="overflow-hidden rounded-[2rem] border border-[hsl(var(--blue-tech))/12] bg-white shadow-[0_24px_80px_-36px_rgba(15,23,42,0.35)]">
-                        <div className="grid gap-8 px-6 py-8 md:grid-cols-[1.25fr_0.95fr] md:px-10 md:py-10">
+                        <div className="grid grid-cols-1 gap-8 px-6 py-8 md:grid-cols-[1.25fr_0.95fr] md:px-10 md:py-10">
                             <div>
                                 <p className="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-[hsl(var(--blue-tech))]">
                                     David&apos;s Introduction
@@ -312,7 +312,7 @@ export default function OurVision() {
                             <div className="flex items-center md:justify-end">
                                 <Button
                                     asChild
-                                    className="w-full rounded-full bg-[hsl(var(--blue-tech))] px-6 py-6 text-base text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(var(--blue-tech))/90] md:w-auto"
+                                    className="h-auto w-full whitespace-normal rounded-full bg-[hsl(var(--blue-tech))] px-6 py-4 text-base text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(var(--blue-tech))/90] md:w-auto"
                                 >
                                     <Link href="/David-Innovation-Strategy-Leadership" className="inline-flex items-center justify-center gap-2">
                                         Explore Innovation, Strategy & Leadership

@@ -17,7 +17,7 @@ import {
     Briefcase,
     Zap
 } from "lucide-react";
-import ceoImage from "@/assets/ceo.png";
+import ceoImage from "@/assets/ceo.jpeg";
 
 export default function GrowthSystemsFramework() {
     return (

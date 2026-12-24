@@ -50,6 +50,8 @@ Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and re
 - **Specialist profiles**: copy in `src/content/specialists.ts`, one layout in `src/views/SpecialistProfile.tsx`. Link each person from `team` in `src/content/shared.ts`.
 - **Client stories**: `stories` in `src/content/shared.ts`; entries with `isPlaceholder: true` are never shown. Case study pages live under `src/app/case-studies/`.
 - **Growth Sprint price**: set `GROWTH_SPRINT_FROM` in `src/content/shared.ts` to show a starting price everywhere.
+- **Share image**: `defaultShareImage` in `src/lib/page-metadata.ts` (the logo). A page that sets its own `openGraph` must list `images`, or it gets none.
+- **Team**: `group: "lead"` or `"specialist"` in `team`. Specialists scroll as a carousel on phones (`SpecialistCarousel`).
 - **Sticky mobile button** (`MobileCtaBar`): hidden while any `[data-cta-zone]` element is on screen.
 
 ### Forms → Notion
@@ -62,7 +64,7 @@ Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and re
 
 Forms using it: homepage `ContactSection` (contact + newsletter) and the E31 Czar enquiry form (`views/E31Czar.tsx`, sent as `subject: "E31 Czar Secure AI Appliance Enquiry"`).
 
-The Notion database must have these properties (case-sensitive): **Name** (Title), **Email** (Email), **Phone** (Phone), **Type** (Select), **Message** (Text). `Type` is `Contact`, `Newsletter`, or the form's `subject`; Notion creates new select options automatically.
+The Notion database must have these properties (case-sensitive): **Name** (Title), **Email** (Email), **Phone** (Phone), **Type** (Select), **Message** (Text). `Type` is `Contact`, `Newsletter`, or the form's `subject`; Notion creates new select options automatically. Optional: **Website** (Select), filled with `10xgrowth.com` so several sites can share one database; if the column is missing, the row is saved without it.
 
 ### Environment variables
 
@@ -81,7 +83,7 @@ Site-specific components (Navigation, sections/, e31/) live in `apps/10xgrowth/s
 
 ### Styling
 
-Tailwind CSS v3 with shared preset from `@platform/tailwind-config`. The app owns its `globals.css` with brand CSS variables. Fonts are loaded from Google Fonts in `layout.tsx`.
+Tailwind CSS v3 with shared preset from `@platform/tailwind-config`. The app owns its `globals.css` with brand CSS variables. Inter and Poppins are self-hosted through `next/font` in `layout.tsx`.
 
 ### Vercel Deployment
 
