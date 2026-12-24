@@ -28,7 +28,7 @@ import {
   studioMeta,
   studioSubnav,
 } from "@/content/studio";
-import { SITE_URL, discoveryMeet } from "@/content/shared";
+import { SITE_URL, discoveryMeet, publishedStories } from "@/content/shared";
 import { jsonLd } from "@/lib/json-ld";
 
 const serviceSchema = {
@@ -73,9 +73,11 @@ export default function Studio() {
         <Band tone="white" id="proof" labelledBy="proof-heading">
           <SectionHeading id="proof-heading">Proof</SectionHeading>
           <StatBar className="mt-8" />
-          <div className="mt-12">
-            <StoryCards />
-          </div>
+          {publishedStories.length > 0 && (
+            <div className="mt-12">
+              <StoryCards />
+            </div>
+          )}
           <h3 className="mb-6 mt-12 text-sm font-semibold uppercase tracking-widest text-slate-600">Our Partners</h3>
           <PartnerStrip small />
         </Band>

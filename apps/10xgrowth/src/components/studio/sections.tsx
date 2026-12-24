@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Linkedin, NotebookPen } from "lucide-react";
 import { cn } from "@platform/ui";
-import { clientLogos, engine, partners, stats, stories, studios, team } from "@/content/shared";
+import { clientLogos, engine, partners, publishedStories, stats, studios, team } from "@/content/shared";
 import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, Step, Studio, TeamMember } from "@/content/types";
 import { StudioDiagram } from "./StudioDiagram";
 import { Band, PrimaryButton, SectionHeading, TextLink, accentStyles } from "./primitives";
@@ -296,11 +296,10 @@ export function StepTrack({ steps, numbered = true }: { steps: Step[]; numbered?
 }
 
 export function StoryCards() {
-  const published = stories.filter((s) => !s.isPlaceholder);
-  const single = published.length === 1;
+  const single = publishedStories.length === 1;
   return (
     <ul className={cn("grid grid-cols-1 gap-6", !single && "md:grid-cols-2")}>
-      {published.map((s) => (
+      {publishedStories.map((s) => (
         <li
           key={s.client}
           className={cn(

@@ -1,6 +1,6 @@
 import type { AppConfig } from "@platform/config";
 import logoImg from "@/assets/logo.png";
-import { JOIN_US_HREF } from "@/content/shared";
+import { JOIN_US_HREF, publishedStories } from "@/content/shared";
 
 export const appConfig: AppConfig = {
   slug: "10xgrowth",
@@ -11,7 +11,7 @@ export const appConfig: AppConfig = {
   navLinks: [
     { label: "Studio", href: "/studio" },
     { label: "How it works", href: "/#how-it-works" },
-    { label: "Stories", href: "/#stories" },
+    ...(publishedStories.length > 0 ? [{ label: "Stories", href: "/#stories" }] : []),
     { label: "Team", href: "/#team" },
     { label: "Join us", href: JOIN_US_HREF },
   ],

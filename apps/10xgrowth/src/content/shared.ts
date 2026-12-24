@@ -156,6 +156,9 @@ export const stories: Story[] = [
   },
 ];
 
+/** With none published, the home section and the "Stories" link are hidden too. */
+export const publishedStories = stories.filter((s) => !s.isPlaceholder);
+
 export const team: TeamMember[] = [
   {
     name: "Happy Ajay",

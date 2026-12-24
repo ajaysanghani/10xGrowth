@@ -22,7 +22,7 @@ import {
   homeStudios,
   homeTeamHeading,
 } from "@/content/home";
-import { CONTACT_EMAIL, SITE_URL } from "@/content/shared";
+import { CONTACT_EMAIL, SITE_URL, publishedStories } from "@/content/shared";
 import { jsonLd } from "@/lib/json-ld";
 
 const organizationSchema = {
@@ -58,13 +58,15 @@ export default function Home() {
           </div>
           <p className="mt-10 text-lg font-medium text-slate-700">{homeSteps.priceLine}</p>
         </Band>
-        <Band tone="white" id="stories" labelledBy="stories-heading">
-          <SectionHeading id="stories-heading">{homeStoriesHeading}</SectionHeading>
-          <div className="mt-10">
-            <StoryCards />
-          </div>
-        </Band>
-        <TeamGrid heading={homeTeamHeading} />
+        {publishedStories.length > 0 && (
+          <Band tone="white" id="stories" labelledBy="stories-heading">
+            <SectionHeading id="stories-heading">{homeStoriesHeading}</SectionHeading>
+            <div className="mt-10">
+              <StoryCards />
+            </div>
+          </Band>
+        )}
+        <TeamGrid heading={homeTeamHeading} tone={publishedStories.length > 0 ? "tint" : "white"} />
         <ContactSection />
       </main>
       <Footer />
