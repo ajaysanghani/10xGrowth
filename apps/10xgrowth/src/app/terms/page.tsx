@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of 10xGrowth websites, community, AI Advisor, and advisory services.",
+    "The terms that govern your use of the 10xGrowth website and advisory services.",
   alternates: { canonical: "https://10xgrowth.com/terms" },
   openGraph: {
     images: [defaultShareImage],
@@ -27,7 +27,7 @@ export default function Page() {
         <LegalArticle
           title="Terms of Service"
           subtitle="Please read these terms carefully before using 10xGrowth. By using our services you agree to them."
-          updatedDate="April 20, 2026"
+          updatedDate="December 25, 2026"
         >
           <h2>1. Agreement</h2>
           <p>
@@ -43,47 +43,17 @@ export default function Page() {
             act for it.
           </p>
 
-          <h2>3. Your account</h2>
-          <ul>
-            <li>Provide accurate information when you sign up.</li>
-            <li>Keep your credentials confidential — you are responsible for activity under your account.</li>
-            <li>Notify us promptly of any unauthorised access.</li>
-          </ul>
-
-          <h2>4. Your content</h2>
-          <p>
-            You retain ownership of the content you post — stories, ideas, jobs,
-            problems, solutions, comments, and other contributions. By posting,
-            you grant 10xGrowth a worldwide, non-exclusive, royalty-free licence
-            to host, display, reproduce, distribute, and adapt your content for
-            the purpose of operating and promoting the services.
-          </p>
-          <p>You represent that your content does not:</p>
-          <ul>
-            <li>Infringe any third-party intellectual property, privacy, or other rights.</li>
-            <li>Contain unlawful, misleading, defamatory, hateful, or harassing material.</li>
-            <li>Contain malware or attempt to compromise the service or other users.</li>
-          </ul>
-
-          <h2>5. Acceptable use</h2>
+          <h2>3. Acceptable use</h2>
           <p>You agree not to:</p>
           <ul>
             <li>Use the services for any illegal activity or to infringe others&rsquo; rights.</li>
             <li>Scrape, crawl, or bulk-extract data without our written permission.</li>
             <li>Reverse-engineer, probe, or interfere with the security of the service.</li>
-            <li>Spam, phish, or otherwise abuse community features or other users.</li>
+            <li>Send spam, malware, or false or misleading information through our forms.</li>
             <li>Impersonate any person or misrepresent your affiliation.</li>
           </ul>
 
-          <h2>6. AI Advisor</h2>
-          <p>
-            The AI Advisor produces automated responses that can be inaccurate,
-            incomplete, or out of date. Do not rely on it for financial, legal,
-            medical, or other professional advice. You are responsible for how
-            you use its output.
-          </p>
-
-          <h2>7. Consulting and advisory services</h2>
+          <h2>4. Consulting and advisory services</h2>
           <p>
             Any consulting, workshop, or advisory engagement is subject to a
             separate written statement of work or engagement letter. In case of
@@ -91,30 +61,30 @@ export default function Page() {
             engagement.
           </p>
 
-          <h2>8. Third-party services</h2>
+          <h2>5. Third-party services</h2>
           <p>
-            The services rely on third-party providers such as Notion,
-            Vercel, Resend, Google OAuth, and AI model vendors. We are not
+            The site relies on third-party providers such as Vercel, Notion, and
+            Google Analytics, and links to services such as WhatsApp. We are not
             responsible for the acts or omissions of these providers beyond our
             contractual arrangements with them.
           </p>
 
-          <h2>9. Our intellectual property</h2>
+          <h2>6. Our intellectual property</h2>
           <p>
             10xGrowth, its logos, the website design, our frameworks, and all
             software are owned by 10xGrowth or its licensors. Except for the
             limited licence to use the services, no rights are granted to you.
           </p>
 
-          <h2>10. Termination</h2>
+          <h2>7. Termination</h2>
           <p>
-            You may stop using the services at any time and delete your account.
-            We may suspend or terminate access, with or without notice, if you
+            You may stop using the services at any time. We may suspend or
+            terminate access, with or without notice, if you
             breach these Terms, create risk for us or other users, or if we
             discontinue a service.
           </p>
 
-          <h2>11. Disclaimers</h2>
+          <h2>8. Disclaimers</h2>
           <p>
             The services are provided &ldquo;as is&rdquo; and &ldquo;as
             available&rdquo; without warranties of any kind, whether express or
@@ -123,7 +93,7 @@ export default function Page() {
             services will be uninterrupted, secure, or error-free.
           </p>
 
-          <h2>12. Limitation of liability</h2>
+          <h2>9. Limitation of liability</h2>
           <p>
             To the maximum extent permitted by law, 10xGrowth will not be liable
             for any indirect, incidental, special, consequential, or punitive
@@ -133,25 +103,25 @@ export default function Page() {
             before the claim, or (b) INR 10,000.
           </p>
 
-          <h2>13. Indemnity</h2>
+          <h2>10. Indemnity</h2>
           <p>
             You agree to indemnify and hold 10xGrowth harmless from claims,
             liabilities, damages, and expenses arising out of your use of the
-            services, your content, or your breach of these Terms.
+            services or your breach of these Terms.
           </p>
 
-          <h2>14. Governing law</h2>
+          <h2>11. Governing law</h2>
           <p>
             These Terms are governed by the laws of India. The courts at
             Mumbai, India shall have exclusive jurisdiction over any dispute
             arising from these Terms or the services.
           </p>
 
-          <h2>15. Changes</h2>
+          <h2>12. Changes</h2>
           <p>
-            We may update these Terms from time to time. If changes are
-            material, we will notify you through the site or by email. Your
-            continued use after the effective date constitutes acceptance.
+            We may update these Terms from time to time. We will
+            post the new version on this page and change the date at the top.
+            Your continued use after that date constitutes acceptance.
           </p>
         </LegalArticle>
       </main>

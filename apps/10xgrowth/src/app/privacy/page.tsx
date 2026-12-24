@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How 10xGrowth collects, uses, and protects your information when you use our websites, community, and advisory services.",
+    "How 10xGrowth collects, uses, and protects your information when you visit our website, contact us, or use our advisory services.",
   alternates: { canonical: "https://10xgrowth.com/privacy" },
   openGraph: {
     images: [defaultShareImage],
@@ -27,50 +27,47 @@ export default function Page() {
         <LegalArticle
           title="Privacy Policy"
           subtitle="We take your privacy seriously. This policy explains what we collect, why, and how we use it."
-          updatedDate="April 20, 2026"
+          updatedDate="December 25, 2026"
         >
           <h2>1. Who we are</h2>
           <p>
             10xGrowth operates the website at <strong>10xgrowth.com</strong> and
-            provides growth consulting, advisory, and community services. In this
-            policy, &ldquo;we&rdquo;, &ldquo;us&rdquo;, and &ldquo;10xGrowth&rdquo;
-            refer to the company and its team. &ldquo;You&rdquo; refers to anyone
-            who visits our site, creates an account, contacts us, or engages our
-            services.
+            provides growth consulting and advisory services. In this policy,
+            &ldquo;we&rdquo;, &ldquo;us&rdquo;, and &ldquo;10xGrowth&rdquo; refer to
+            the company and its team. &ldquo;You&rdquo; refers to anyone who visits
+            our site, contacts us, or engages our services.
           </p>
 
           <h2>2. Information we collect</h2>
           <h3>Information you provide</h3>
           <ul>
-            <li><strong>Account details</strong> — name, email, password (hashed), and any profile information you choose to add.</li>
-            <li><strong>Contact form and newsletter submissions</strong> — name, email, message content, and related context.</li>
-            <li><strong>Community posts</strong> — stories, ideas, jobs, problems, solutions, and other content you publish; associated media; comments, likes, and shares.</li>
-            <li><strong>AI Advisor chats</strong> — the messages you send to our AI Advisor and the responses you receive.</li>
-            <li><strong>Engagement records</strong> — workshop bookings, call requests, and communication with our team.</li>
+            <li><strong>Enquiry forms</strong> — your name, email, message and, where you give them, your phone number, organisation, and type of organisation.</li>
+            <li><strong>Newsletter sign-up</strong> — your email address.</li>
+            <li><strong>Direct contact</strong> — what you share with us by email, phone, WhatsApp, or in meetings.</li>
           </ul>
+
+          <h3>Information sent with a form</h3>
+          <p>
+            When you submit a form, we also receive how you reached us: the first
+            page you opened, the site that referred you, any campaign tags in the
+            link, and the most recent pages you viewed during that visit. This is
+            kept in your browser&rsquo;s session storage and reaches us only if you
+            submit a form.
+          </p>
 
           <h3>Information collected automatically</h3>
           <ul>
-            <li><strong>Usage data</strong> — pages viewed, links clicked, session duration, referring URL.</li>
-            <li><strong>Device data</strong> — browser type, operating system, approximate location derived from IP, device identifiers.</li>
-            <li><strong>Cookies and similar technologies</strong> — used to keep you signed in, remember preferences, and measure traffic.</li>
+            <li><strong>Usage data</strong> — Google Analytics records information such as pages viewed, links clicked, session duration, and referring site.</li>
+            <li><strong>Device data</strong> — browser type, operating system, device type, and approximate location. Our hosting provider also processes IP addresses to deliver and protect the site.</li>
           </ul>
-
-          <h3>Information from third parties</h3>
-          <p>
-            If you sign in with Google or another OAuth provider, we receive your
-            name, email, and profile image from that provider. We do not receive
-            your password.
-          </p>
 
           <h2>3. How we use your information</h2>
           <ul>
-            <li>Operate, maintain, and improve our websites and services.</li>
-            <li>Authenticate you and keep your account secure.</li>
-            <li>Respond to enquiries, deliver consulting engagements, and fulfil bookings.</li>
-            <li>Send transactional emails (e.g. sign-in links, booking confirmations) and, if you opt in, newsletters.</li>
-            <li>Understand how our community is used so we can improve it.</li>
-            <li>Detect, prevent, and address fraud, abuse, and security issues.</li>
+            <li>Respond to your enquiries and arrange meetings.</li>
+            <li>Deliver consulting, workshop, and advisory engagements.</li>
+            <li>Send our newsletter if you sign up for it.</li>
+            <li>Understand how visitors find and use the site so we can improve it.</li>
+            <li>Detect and prevent spam, abuse, and security issues.</li>
             <li>Comply with legal obligations.</li>
           </ul>
 
@@ -85,71 +82,70 @@ export default function Page() {
           <h2>5. Sharing your information</h2>
           <p>We share information only in the limited cases described below:</p>
           <ul>
-            <li><strong>Service providers</strong> — hosting (Vercel), form storage (Notion), email delivery (Resend), analytics, and AI providers that power the AI Advisor. These vendors process data on our behalf under contractual terms.</li>
-            <li><strong>Public content</strong> — anything you publish to the community feed (posts, comments, profile) is visible to other users by design.</li>
-            <li><strong>Legal and safety</strong> — when required to comply with law, enforce our Terms, or protect the rights, property, or safety of our users or others.</li>
+            <li><strong>Service providers</strong> — Vercel (website hosting), Notion (storage of form submissions), and Google Analytics (website statistics).</li>
+            <li><strong>Our team and specialists</strong> — the people who need your details to answer your enquiry or deliver your engagement.</li>
+            <li><strong>Legal and safety</strong> — when required to comply with law, enforce our Terms, or protect the rights, property, or safety of others or ourselves.</li>
             <li><strong>Business transfers</strong> — in connection with a merger, acquisition, or sale of assets, subject to confidentiality.</li>
           </ul>
           <p>We do not sell your personal information.</p>
 
-          <h2>6. AI Advisor</h2>
+          <h2>6. Third-party content and links</h2>
           <p>
-            Messages you send to our AI Advisor are processed by third-party large
-            language model providers to generate responses. Do not share sensitive
-            personal, financial, or confidential information through the AI
-            Advisor. Chat history may be stored on your account so you can review
-            past conversations.
+            Some images on our pages load directly from Unsplash, which receives
+            your IP address and browser details when they load. Our site also links
+            to other services, such as WhatsApp. Their own privacy policies apply
+            when you use them.
           </p>
 
-          <h2>7. Data retention</h2>
+          <h2>7. Cookies and similar technologies</h2>
           <p>
-            We keep your information for as long as your account is active or as
-            needed to provide services, comply with legal obligations, resolve
-            disputes, and enforce our agreements. You can request deletion of
-            your account at any time.
+            Google Analytics uses cookies to measure traffic. We use your
+            browser&rsquo;s session storage to remember how you reached the site, as
+            described in section 2. You can block or delete cookies in your browser
+            settings, and the site will still work.
           </p>
 
-          <h2>8. Security</h2>
+          <h2>8. Data retention</h2>
           <p>
-            We use industry-standard safeguards including TLS encryption in
-            transit, hashed passwords, and role-based database access. No system
-            is perfectly secure; please use a strong, unique password and keep it
-            confidential.
+            We keep enquiries and engagement records for as long as needed to
+            respond to you, provide services, comply with legal obligations, and
+            resolve disputes. We keep your newsletter email until you ask us to
+            remove it.
           </p>
 
-          <h2>9. International transfers</h2>
+          <h2>9. Security</h2>
           <p>
-            Our infrastructure providers may process data outside your country of
+            The site is served over an encrypted connection (HTTPS), and we limit
+            access to form submissions to people who need them. No system is
+            perfectly secure, so please do not send sensitive personal or financial
+            information through our forms.
+          </p>
+
+          <h2>10. International transfers</h2>
+          <p>
+            Our service providers may process data outside your country of
             residence. Where required, we rely on appropriate safeguards for such
             transfers.
           </p>
 
-          <h2>10. Your rights</h2>
+          <h2>11. Your rights</h2>
           <p>
             Depending on where you live, you may have rights to access, correct,
             delete, export, or restrict processing of your personal information,
-            and to object to certain uses. You can exercise most of these from
-            your dashboard or by emailing us.
+            to object to certain uses, and to withdraw consent. To exercise these
+            rights or leave the newsletter, email us at the address below.
           </p>
 
-          <h2>11. Children</h2>
+          <h2>12. Children</h2>
           <p>
             Our services are not directed to children under 16. We do not
             knowingly collect personal information from children.
           </p>
 
-          <h2>12. Cookies</h2>
-          <p>
-            We use strictly necessary cookies for authentication and functional
-            cookies to remember preferences. You can disable cookies in your
-            browser, but some features may stop working.
-          </p>
-
           <h2>13. Changes to this policy</h2>
           <p>
-            We may update this policy from time to time. Material changes will be
-            notified through the site or by email. Your continued use after
-            changes take effect constitutes acceptance.
+            We may update this policy from time to time. We will post the new
+            version on this page and change the date at the top.
           </p>
         </LegalArticle>
       </main>
