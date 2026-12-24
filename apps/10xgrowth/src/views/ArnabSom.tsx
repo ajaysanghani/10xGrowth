@@ -2,12 +2,16 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@platform/ui/components/button";
 import { ArrowRight, Bot, Cloud, LayoutDashboard, PhoneCall } from "lucide-react";
 import arnabImage from "@/assets/arnab.jpeg";
+import { CONTACT_PHONE_HREF } from "@/content/shared";
+
+const arnabWhatsappHref = `https://wa.me/${CONTACT_PHONE_HREF.replace("tel:+", "")}?text=${encodeURIComponent(
+    "Hi 10xGrowth, I'd like to talk to Arnab Som.",
+)}`;
 
 const container = {
     hidden: { opacity: 0 },
@@ -113,8 +117,11 @@ export default function ArnabSom() {
                             <h1 className="text-4xl md:text-6xl font-display font-bold mb-4 text-slate-900">
                                 <span className="text-[hsl(var(--blue-tech))]">Arnab Som</span>
                             </h1>
-                            <p className="text-xl text-[hsl(var(--blue-tech))] font-bold uppercase tracking-wider mb-8">
+                            <p className="text-xl text-[hsl(var(--blue-tech))] font-bold uppercase tracking-wider mb-4">
                                 AI Forward Deployed Engineer
+                            </p>
+                            <p className="text-lg font-medium text-slate-900 mb-8">
+                                AI assistants, automation and business apps, from first scope to launch and support.
                             </p>
                             <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
                                 <p>
@@ -219,10 +226,10 @@ export default function ArnabSom() {
                                     asChild
                                     className="w-full rounded-full bg-[hsl(var(--blue-tech))] px-6 py-6 text-base text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[hsl(var(--blue-tech))/90] md:w-auto"
                                 >
-                                    <Link href="/#contact" className="inline-flex items-center justify-center gap-2">
+                                    <a href={arnabWhatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2">
                                         Talk to Arnab
                                         <ArrowRight className="h-4 w-4" />
-                                    </Link>
+                                    </a>
                                 </Button>
                             </div>
                         </div>
