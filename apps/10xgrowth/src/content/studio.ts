@@ -1,6 +1,6 @@
 import { Building2, HeartHandshake, Rocket, Sprout } from "lucide-react";
 import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, PageMeta, Step } from "./types";
-import { discoveryMeet } from "./shared";
+import { PRICE_LINE, discoveryMeet, growthSprintTag } from "./shared";
 
 export const studioMeta: PageMeta = {
   title: "10xGrowth Studio: Vision, Product, Story and Revenue",
@@ -51,11 +51,11 @@ export const studioJourney = {
   heading: "Start with a conversation. Stay for the results.",
   items: [
     { title: "Discovery Meet", tag: "Free", line: "Free, one or more, to understand where you are." },
-    { title: "Growth Sprint", tag: "2 hours", line: "2 hours, paid. Priorities and a plan you can act on next week." },
+    { title: "Growth Sprint", tag: growthSprintTag, line: "Priorities and a plan you can act on next week." },
     { title: "Quarterly Project", tag: "3 months+", line: "3 months minimum. Your studio team builds, ships and measures." },
     { title: "Renew", tag: "Renew", line: "Quarter by quarter, as long as it's working." },
   ] satisfies Step[],
-  priceLine: "Priced by the value we agree to deliver and the time it takes.",
+  priceLine: PRICE_LINE,
 };
 
 export const studioMemory = {

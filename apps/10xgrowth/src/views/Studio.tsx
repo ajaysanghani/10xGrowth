@@ -6,7 +6,6 @@ import {
   EngineGrid,
   GrowthLadder,
   MemoryBand,
-  MobileCtaBar,
   PageHero,
   PartnerStrip,
   StatBar,
@@ -14,6 +13,7 @@ import {
   StoryCards,
   StudioSubnav,
 } from "@/components/studio/sections";
+import { MobileCtaBar } from "@/components/studio/MobileCtaBar";
 import { StudioCardsFull } from "@/components/studio/StudioCardsFull";
 import { Band, SectionHeading } from "@/components/studio/primitives";
 import {

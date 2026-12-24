@@ -3,7 +3,6 @@ import { Footer } from "@/components/Footer";
 import { ContactSection } from "@/components/sections/ContactSection";
 import {
   AudienceCards,
-  MobileCtaBar,
   PageHero,
   PartnersBand,
   ProofStrip,
@@ -12,6 +11,7 @@ import {
   StudioCardsCompact,
   TeamGrid,
 } from "@/components/studio/sections";
+import { MobileCtaBar } from "@/components/studio/MobileCtaBar";
 import { Band, SectionHeading } from "@/components/studio/primitives";
 import {
   homeAudiences,

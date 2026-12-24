@@ -27,7 +27,7 @@ export function PageHero({ hero, large, highlight }: { hero: HeroContent; large?
             {hero.h1}
           </h1>
           <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-slate-600">{hero.sub}</p>
-          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <div data-cta-zone="" className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
             <PrimaryButton link={hero.cta} />
             <TextLink link={hero.link} />
           </div>
@@ -296,27 +296,32 @@ export function StepTrack({ steps, numbered = true }: { steps: Step[]; numbered?
 }
 
 export function StoryCards() {
+  const published = stories.filter((s) => !s.isPlaceholder);
+  const single = published.length === 1;
   return (
-    <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {stories.map((s) => (
+    <ul className={cn("grid grid-cols-1 gap-6", !single && "md:grid-cols-2")}>
+      {published.map((s) => (
         <li
           key={s.client}
           className={cn(
-            "flex flex-col rounded-3xl border bg-white p-8",
-            s.isPlaceholder ? "border-dashed border-2 border-slate-300" : "border-border shadow-sm",
+            "flex flex-col gap-8 rounded-3xl border border-border bg-white p-8 shadow-sm",
+            single && "md:flex-row md:items-center md:gap-12 md:p-10",
           )}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-display text-xl font-bold">{s.client}</h3>
-            {s.isPlaceholder && (
-              <span className="rounded-full bg-[hsl(var(--yellow-highlight))/20] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
-                Placeholder
-              </span>
-            )}
+          {s.logo && (
+            <Image
+              src={s.logo}
+              alt=""
+              sizes="220px"
+              className={cn("h-24 w-auto self-start object-contain", single && "md:h-auto md:w-[200px] md:self-center")}
+            />
+          )}
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-slate-600">{s.client}</h3>
+            <p className="mt-3 font-display text-2xl font-bold leading-tight text-foreground md:text-3xl">{s.result}</p>
+            <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-slate-600">{s.story}</p>
+            {s.href && <TextLink link={{ label: `Read the ${s.client} story →`, href: s.href }} className="mt-4" />}
           </div>
-          <p className="mt-6 font-display text-3xl font-bold leading-tight text-slate-400">{s.result}</p>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">{s.story}</p>
-          {s.href && !s.isPlaceholder && <TextLink link={{ label: "Read more →", href: s.href }} className="mt-4" />}
         </li>
       ))}
     </ul>
@@ -458,7 +463,7 @@ export function CtaBand({ cta }: { cta: CtaContent }) {
         {cta.heading}
       </h2>
       <p className="mx-auto mt-4 max-w-[60ch] text-lg text-white/80">{cta.body}</p>
-      <div className="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
+      <div data-cta-zone="" className="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
         <PrimaryButton link={cta.primary} onDark className="w-full sm:w-auto" />
         {cta.secondary && (
           <a
@@ -472,14 +477,6 @@ export function CtaBand({ cta }: { cta: CtaContent }) {
         )}
       </div>
     </Band>
-  );
-}
-
-export function MobileCtaBar({ link }: { link: LinkItem }) {
-  return (
-    <div className="mobile-cta-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 p-3 backdrop-blur md:hidden">
-      <PrimaryButton link={link} className="w-full" />
-    </div>
   );
 }
 

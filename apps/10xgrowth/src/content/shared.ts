@@ -40,6 +40,15 @@ export const JOIN_US_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponen
 export const DISCOVERY_MEET_LABEL = "Book a Discovery Meet";
 export const discoveryMeet: LinkItem = { label: DISCOVERY_MEET_LABEL, href: "/#contact" };
 
+/**
+ * Starting price of the Growth Sprint, e.g. "₹10,000 + GST". Shown on the home,
+ * Studio and /studio/* pages as soon as it is set; leave undefined to show no price.
+ */
+export const GROWTH_SPRINT_FROM: string | undefined = undefined;
+export const growthSprintTag = GROWTH_SPRINT_FROM ? `2 hours, from ${GROWTH_SPRINT_FROM}` : "2 hours, paid";
+export const PRICE_LINE =
+  "Priced by the value we agree to deliver and the time it takes. You'll know the price before any paid work starts.";
+
 export const stats: Stat[] = [
   { value: "25", label: "experts" },
   { value: "50", label: "clients" },
@@ -137,10 +146,13 @@ export const stories: Story[] = [
     isPlaceholder: true,
   },
   {
-    client: "BARC Incubator",
-    result: "Result coming soon",
-    story: "[PLACEHOLDER: the challenge, what the studio did, one result]",
-    isPlaceholder: true,
+    client: "AIC Anushakti",
+    result: "Find a technology, apply and pay, all online",
+    story:
+      "The Atal Incubation Centre at BARC helps industry take BARC technologies to market. We built its website and set up Zoho behind it: a technology catalogue, online applications, fee payments, bookings, CRM and accounts.",
+    href: "/case-studies/aic-anushakti",
+    logo: aicLogo,
+    isPlaceholder: false,
   },
 ];
 
@@ -161,7 +173,13 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/davidfwittenberg/",
     profile: "/David-Wittenberg",
   },
-  { name: "Santosh Pawaskar", role: "Zoho", group: "specialist", photo: santoshImage },
+  {
+    name: "Santosh Pawaskar",
+    role: "Zoho",
+    group: "specialist",
+    photo: santoshImage,
+    profile: "/Santosh-Pawaskar",
+  },
   {
     name: "Karan Grover",
     role: "Zoho and WhatsApp",
@@ -177,12 +195,19 @@ export const team: TeamMember[] = [
     photo: arnabImage,
     profile: "/Arnab-Som",
   },
-  { name: "Parth Shah", role: "Performance marketing", group: "specialist", photo: parthImage },
+  {
+    name: "Parth Shah",
+    role: "Performance marketing",
+    group: "specialist",
+    photo: parthImage,
+    linkedin: "https://www.linkedin.com/in/paarth-shah-626b6387",
+    profile: "/Parth-Shah",
+  },
   {
     name: "Spandana Reddy",
     role: "Instagram growth",
     group: "specialist",
     photo: spandanaImage,
-    profile: "/services/instagram-brand-story",
+    profile: "/Spandana-Reddy",
   },
 ];

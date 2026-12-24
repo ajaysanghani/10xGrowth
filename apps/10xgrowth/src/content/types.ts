@@ -73,6 +73,8 @@ export interface Story {
   result: string;
   story: string;
   href?: string;
+  logo?: StaticImageData;
+  /** Placeholder stories are kept in the content file but never shown on the site. */
   isPlaceholder: boolean;
 }
 

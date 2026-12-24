@@ -28,6 +28,12 @@ const pages: Entry[] = [
   ["/karan-offerings", "monthly", 0.8],
   ["/Karan-Zoho-Whatsapp", "monthly", 0.8],
   ["/Arnab-Som", "monthly", 0.8],
+  ["/Santosh-Pawaskar", "monthly", 0.8],
+  ["/Parth-Shah", "monthly", 0.8],
+  ["/Spandana-Reddy", "monthly", 0.8],
+
+  // Case studies
+  ["/case-studies/aic-anushakti", "monthly", 0.8],
 
   // Partners
   ["/e31-czar-secure-ai-appliance", "monthly", 0.8],

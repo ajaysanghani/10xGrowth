@@ -3,9 +3,10 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { cn } from "@platform/ui";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { CtaBand, MobileCtaBar, PageHero, StepTrack, TeamGrid } from "@/components/studio/sections";
+import { CtaBand, PageHero, StepTrack, TeamGrid } from "@/components/studio/sections";
+import { MobileCtaBar } from "@/components/studio/MobileCtaBar";
 import { Band, SectionHeading, accentStyles } from "@/components/studio/primitives";
-import { SITE_URL, discoveryMeet, engine, studios } from "@/content/shared";
+import { PRICE_LINE, SITE_URL, discoveryMeet, engine, studios } from "@/content/shared";
 import { studioPageSteps, studioPages } from "@/content/studio-pages";
 import { studioCta } from "@/content/studio";
 import type { Studio } from "@/content/types";
@@ -107,7 +108,7 @@ export default function StudioDetail({ studio }: { studio: Studio }) {
             <StepTrack steps={studioPageSteps(page)} />
           </div>
           <p className="mt-10 text-lg font-medium text-slate-700">
-            Priced by the value we agree to deliver and the time it takes. No rate card.
+            {PRICE_LINE}
           </p>
         </Band>
 

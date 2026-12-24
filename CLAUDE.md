@@ -45,6 +45,13 @@ Packages use TypeScript source directly — no bundler. Next.js transpiles them 
 
 Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and render a view component from `src/views/`. Add new public pages to `src/app/sitemap.ts`.
 
+### Shared content
+
+- **Specialist profiles**: copy in `src/content/specialists.ts`, one layout in `src/views/SpecialistProfile.tsx`. Link each person from `team` in `src/content/shared.ts`.
+- **Client stories**: `stories` in `src/content/shared.ts`; entries with `isPlaceholder: true` are never shown. Case study pages live under `src/app/case-studies/`.
+- **Growth Sprint price**: set `GROWTH_SPRINT_FROM` in `src/content/shared.ts` to show a starting price everywhere.
+- **Sticky mobile button** (`MobileCtaBar`): hidden while any `[data-cta-zone]` element is on screen.
+
 ### Forms → Notion
 
 - **Schemas** (`src/lib/forms.ts`): `contactSchema`, `newsletterSchema` — shared by client forms and API routes.

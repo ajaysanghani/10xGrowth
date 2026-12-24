@@ -46,6 +46,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
+      data-cta-zone=""
       aria-labelledby="contact-heading"
       className="relative scroll-mt-20 bg-[#0A1628] py-16 text-white md:py-24"
     >

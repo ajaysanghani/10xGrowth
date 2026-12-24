@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { StaticImageData } from "next/image";
 import type { PageMeta } from "@/content/types";
 import { SITE_URL } from "@/content/shared";
 import davidImage from "@/assets/david.jpeg";
@@ -13,8 +14,11 @@ const ogImage = {
 };
 
 /** Same title and description in the page, Open Graph and Twitter tags, plus a canonical URL. */
-export function pageMetadata(meta: PageMeta): Metadata {
+export function pageMetadata(meta: PageMeta, image?: { src: StaticImageData; alt: string }): Metadata {
   const url = `${SITE_URL}${meta.path}`;
+  const shareImage = image
+    ? { url: image.src.src, width: image.src.width, height: image.src.height, alt: image.alt }
+    : ogImage;
   return {
     title: { absolute: meta.title },
     description: meta.description,
@@ -26,13 +30,13 @@ export function pageMetadata(meta: PageMeta): Metadata {
       url,
       title: meta.title,
       description: meta.description,
-      images: [ogImage],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
-      images: [ogImage.url],
+      images: [shareImage.url],
     },
   };
 }

@@ -1,4 +1,5 @@
 import type { PageMeta, Step, Studio } from "./types";
+import { growthSprintTag } from "./shared";
 
 export interface StudioPageContent {
   meta: PageMeta;
@@ -84,7 +85,7 @@ export const studioPages: Record<Studio["slug"], StudioPageContent> = {
 export function studioPageSteps(page: StudioPageContent): Step[] {
   return [
     { title: "Discovery Meet", tag: "Free", line: "One or more conversations to understand where you are and where you want to go." },
-    { title: "Growth Sprint", tag: "2 hours, paid", line: page.sprint },
+    { title: "Growth Sprint", tag: growthSprintTag, line: page.sprint },
     { title: "Quarterly Project", tag: "3 months minimum", line: page.quarter },
   ];
 }

@@ -1,6 +1,6 @@
 import { Building2, HeartHandshake, Rocket, Sprout } from "lucide-react";
 import type { Audience, CtaContent, HeroContent, PageMeta, Step } from "./types";
-import { CONTACT_EMAIL, JOIN_US_HREF, WHATSAPP_HREF, discoveryMeet } from "./shared";
+import { CONTACT_EMAIL, JOIN_US_HREF, PRICE_LINE, WHATSAPP_HREF, discoveryMeet, growthSprintTag } from "./shared";
 
 export const homeMeta: PageMeta = {
   title: "10xGrowth Studio: Your Growth Team, One Lead Accelerator",
@@ -45,7 +45,7 @@ export const homeSteps = {
     },
     {
       title: "Growth Sprint",
-      tag: "2 hours, paid",
+      tag: growthSprintTag,
       line: "A focused working session with your Lead Accelerator. You leave with priorities and a plan.",
     },
     {
@@ -54,7 +54,7 @@ export const homeSteps = {
       line: "Your studio team builds, ships and measures, then you renew quarter by quarter.",
     },
   ] satisfies Step[],
-  priceLine: "Priced by the value we agree to deliver and the time it takes. No rate card.",
+  priceLine: PRICE_LINE,
 };
 
 export const homeStoriesHeading = "Proof, not promises";
