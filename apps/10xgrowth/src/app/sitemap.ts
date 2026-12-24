@@ -31,6 +31,7 @@ const pages: Entry[] = [
   ["/Santosh-Pawaskar", "monthly", 0.8],
   ["/Parth-Shah", "monthly", 0.8],
   ["/Spandana-Reddy", "monthly", 0.8],
+  ["/Lavanya-Pathak", "monthly", 0.8],
 
   // Case studies
   ["/case-studies/aic-anushakti", "monthly", 0.8],

@@ -27,6 +27,7 @@ import karanImage from "@/assets/karan.jpeg";
 import arnabImage from "@/assets/arnab.jpeg";
 import parthImage from "@/assets/parth.jpeg";
 import spandanaImage from "@/assets/spandana.png";
+import lavanyaImage from "@/assets/lavanya.jpeg";
 
 export const SITE_URL = "https://10xgrowth.com";
 export const CONTACT_EMAIL = "info@10xgrowth.com";
@@ -212,5 +213,12 @@ export const team: TeamMember[] = [
     group: "specialist",
     photo: spandanaImage,
     profile: "/Spandana-Reddy",
+  },
+  {
+    name: "Lavanya Pathak",
+    role: "Brand and visual design",
+    group: "specialist",
+    photo: lavanyaImage,
+    profile: "/Lavanya-Pathak",
   },
 ];

@@ -1,9 +1,10 @@
 import type { StaticImageData } from "next/image";
 import {
-  BarChart3, Camera, Database, Heart, LayoutDashboard, MousePointerClick, PenTool, Search, ShoppingCart,
+  BarChart3, Camera, Database, Heart, LayoutDashboard, MousePointerClick, Package, Palette, PenTool, Search, ShoppingCart,
   TrendingUp, Users, Workflow, type LucideIcon,
 } from "lucide-react";
 import type { LinkItem, PageMeta } from "./types";
+import lavanyaImage from "@/assets/lavanya.jpeg";
 import parthImage from "@/assets/parth.jpeg";
 import santoshImage from "@/assets/santosh.jpeg";
 import spandanaImage from "@/assets/spandana.png";
@@ -15,9 +16,11 @@ export interface Specialist {
   title: string;
   photo: StaticImageData;
   linkedin?: string;
+  tagline?: string;
   bio: string[];
   expertise: { title: string; icon: LucideIcon; description: string }[];
   work?: { label: string; title: string; description: string; link: LinkItem };
+  projects?: { label: string; title: string; description: string }[];
   service: LinkItem;
   cta: { heading: string; body: string };
 }
@@ -110,5 +113,40 @@ export const spandana: Specialist = {
   cta: {
     heading: "Ready to tell your brand story?",
     body: "Tell us who you want to reach on Instagram, and we'll plan the story from there.",
+  },
+};
+
+export const lavanya: Specialist = {
+  meta: {
+    title: "Lavanya Pathak | Brand Strategist & Visual Designer",
+    description:
+      "Meet Lavanya Pathak, brand strategist and visual designer at 10xGrowth. Brand identity, packaging, campaigns, e-commerce and UI/UX design.",
+    path: "/Lavanya-Pathak",
+  },
+  name: "Lavanya Pathak",
+  firstName: "Lavanya",
+  title: "Brand Strategist & Visual Designer",
+  tagline: "Brand identity, packaging, campaigns and websites, from first concept to final delivery.",
+  photo: lavanyaImage,
+  bio: [
+    "Lavanya Pathak is a multidisciplinary designer and strategist with more than 5 years of experience across branding, e-commerce and digital design, much of it with fashion, lifestyle and retail brands.",
+    "Lavanya studied Textile Design at NIFT Bhopal and UI/UX at AND Academy, and is the founder and creative director of Spaceora Production. That mix means a design is planned for how it will be made and sold, as well as how it looks.",
+  ],
+  expertise: [
+    { title: "Brand Identity & Strategy", icon: Palette, description: "Logos, visual identity and positioning, shaped by market trends and how your customers buy." },
+    { title: "Packaging & Print", icon: Package, description: "Packaging, labels, brochures, books and event material, prepared for production." },
+    { title: "E-commerce & UI/UX", icon: ShoppingCart, description: "Websites, online stores and apps, from user research and wireframes to the finished design, including Shopify and WordPress." },
+    { title: "Campaigns & Social Media", icon: Camera, description: "Content planning, photoshoots, lookbooks, reels and ad creatives that keep one brand look everywhere." },
+  ],
+  projects: [
+    { label: "Fashion", title: "Aamili, Dorabi and Neraya", description: "Branding, packaging, social media and e-commerce planning for three sub-brands, including the design and launch of the Neraya website." },
+    { label: "Luxury lifestyle", title: "Perona", description: "Branding, packaging and seasonal campaigns for a textile and leather lifestyle brand, from set design to e-commerce visuals." },
+    { label: "Government event", title: "Viksit Bharat, National Youth Festival", description: "Usability testing and improvements for the event app, plus participant kits, apparel and trophies, on a collaborative project." },
+    { label: "Non-profit", title: "Samidha Foundation", description: "Logo, visual identity, brand guidelines and fundraising material for an NGO that supports girls' education." },
+  ],
+  service: { label: "See Story Studio →", href: "/studio/story" },
+  cta: {
+    heading: "Does your brand look the same everywhere your customers see it?",
+    body: "Show us your brand as it is today, from the packaging to the website, and tell us where you want to take it.",
   },
 };

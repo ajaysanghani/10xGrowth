@@ -42,6 +42,7 @@ export default function SpecialistProfile({ person }: { person: Specialist }) {
                 {person.name}
               </h1>
               <p className="mt-3 text-lg font-bold uppercase tracking-wider text-[#1976d2] md:text-xl">{person.title}</p>
+              {person.tagline && <p className="mt-4 text-lg font-medium text-foreground">{person.tagline}</p>}
               <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-slate-600">
                 {person.bio.map((p) => (
                   <p key={p}>{p}</p>
@@ -91,6 +92,21 @@ export default function SpecialistProfile({ person }: { person: Specialist }) {
               <p className="mt-3 text-base leading-relaxed text-slate-600">{person.work.description}</p>
               <TextLink link={person.work.link} className="mt-4" />
             </div>
+          </Band>
+        )}
+
+        {person.projects && (
+          <Band tone="white" labelledBy="projects-heading">
+            <SectionHeading id="projects-heading">Selected work</SectionHeading>
+            <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {person.projects.map((p) => (
+                <li key={p.title} className="rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
+                  <p className="text-sm font-semibold uppercase tracking-widest text-slate-600">{p.label}</p>
+                  <h3 className="mt-2 text-xl font-bold">{p.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-slate-600">{p.description}</p>
+                </li>
+              ))}
+            </ul>
           </Band>
         )}
 
