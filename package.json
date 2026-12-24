@@ -7,9 +7,7 @@
     "build": "turbo run build",
     "build:10x": "turbo run build --filter=10xgrowth-website",
     "check": "turbo run check",
-    "check:10x": "turbo run check --filter=10xgrowth-website",
-    "deploy": "bash scripts/deploy.sh 10xgrowth",
-    "deploy:preview": "bash scripts/deploy.sh 10xgrowth preview"
+    "check:10x": "turbo run check --filter=10xgrowth-website"
   },
   "devDependencies": {
     "turbo": "^2.4.0"
