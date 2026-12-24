@@ -31,7 +31,5 @@ No TypeScript errors allowed.
 - NEVER set Output Directory manually — only the default works
 - NEVER set Root Directory to `apps/<name>` for 10xgrowth — Turbo detection produces empty output
 
-## 5. Git remotes
-- `origin` = org repo (`10xGrowth/10xwebsite`)
-- `fork` = personal repo (`ajaysanghani/10xwebsite`) — Vercel deploys from fork
-- Both use SSH. Push to `fork` for deployment.
+## 5. Git remote
+- `origin` = `ajaysanghani/10xGrowth`. Vercel deploys from it: pushing to `main` updates the live site, other branches get a preview.

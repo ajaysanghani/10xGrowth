@@ -1,14 +1,8 @@
 export { cn } from "./utils";
 export { Providers } from "./Providers";
-export { queryClient, apiRequest, getQueryFn } from "./queryClient";
+export { queryClient } from "./queryClient";
 export { useToast } from "./use-toast";
-export {
-  useQuery,
-  useMutation,
-  useQueryClient,
-  useInfiniteQuery
-} from "@tanstack/react-query";
-export { useIsMobile } from "./use-mobile";
+export { useMutation } from "@tanstack/react-query";
 export { Footer } from "./components/Footer";
 export { LegalArticle } from "./components/LegalArticle";
 export type { LegalArticleProps } from "./components/LegalArticle";

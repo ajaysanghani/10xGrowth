@@ -18,7 +18,7 @@ There is no test suite configured.
 
 ## Architecture
 
-The **10xGrowth marketing website** — a Next.js 15 App Router site in a small Turborepo. There is no login, no database and no Supabase. Form submissions are saved to a **Notion database**.
+The **10xGrowth marketing website** — a Next.js 15 App Router site in a small Turborepo. There is no login and no database. Form submissions are saved to a **Notion database**.
 
 ### Repo structure
 
@@ -77,7 +77,7 @@ Local values go in `apps/10xgrowth/.env.local` (see `.env.example`). Any new env
 
 ### UI components
 
-`packages/ui/src/components/` contains shadcn/ui components — do not manually edit these; regenerate via the shadcn CLI if updates are needed.
+`packages/ui/src/components/` contains only the shadcn/ui components the site uses, plus our own `Footer` and `LegalArticle`. Add others with the shadcn CLI when needed. Do not manually edit the shadcn ones; regenerate via the shadcn CLI if updates are needed.
 
 Site-specific components (Navigation, sections/, e31/) live in `apps/10xgrowth/src/components/`.
 
@@ -87,7 +87,7 @@ Tailwind CSS v3 with shared preset from `@platform/tailwind-config`. The app own
 
 ### Vercel Deployment
 
-Deploys from the fork (`ajaysanghani/10xwebsite` via SSH).
+Vercel deploys automatically from GitHub (`ajaysanghani/10xGrowth`, the `origin` remote): pushing to `main` updates the live site, other branches get a preview.
 
 - Root Directory: **empty (repo root)**
 - Framework Preset: Next.js

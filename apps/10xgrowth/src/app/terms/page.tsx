@@ -93,7 +93,7 @@ export default function Page() {
 
           <h2>8. Third-party services</h2>
           <p>
-            The services rely on third-party providers such as Supabase,
+            The services rely on third-party providers such as Notion,
             Vercel, Resend, Google OAuth, and AI model vendors. We are not
             responsible for the acts or omissions of these providers beyond our
             contractual arrangements with them.

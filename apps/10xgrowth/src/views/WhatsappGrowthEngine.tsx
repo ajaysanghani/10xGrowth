@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@platform/ui/components/button";
-import { MessageCircle, Send, Users, BarChart } from "lucide-react";
+import { MessageCircle, Send, BarChart } from "lucide-react";
 
 export default function WhatsappGrowthEngine() {
     return (

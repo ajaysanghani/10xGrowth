@@ -100,9 +100,6 @@
     @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
   }
 
-  .organic-shape {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  }
 }
 
 /* Keep the sticky mobile CTA bar from covering the bottom of the page. */

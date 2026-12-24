@@ -85,7 +85,7 @@ export default function Page() {
           <h2>5. Sharing your information</h2>
           <p>We share information only in the limited cases described below:</p>
           <ul>
-            <li><strong>Service providers</strong> — hosting (Vercel), database and auth (Supabase), email delivery (Resend), analytics, and AI providers that power the AI Advisor. These vendors process data on our behalf under contractual terms.</li>
+            <li><strong>Service providers</strong> — hosting (Vercel), form storage (Notion), email delivery (Resend), analytics, and AI providers that power the AI Advisor. These vendors process data on our behalf under contractual terms.</li>
             <li><strong>Public content</strong> — anything you publish to the community feed (posts, comments, profile) is visible to other users by design.</li>
             <li><strong>Legal and safety</strong> — when required to comply with law, enforce our Terms, or protect the rights, property, or safety of our users or others.</li>
             <li><strong>Business transfers</strong> — in connection with a merger, acquisition, or sale of assets, subject to confidentiality.</li>

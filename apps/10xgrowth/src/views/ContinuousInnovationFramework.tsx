@@ -13,7 +13,6 @@ import {
     CheckCircle2,
     Brain,
     TrendingUp,
-    Zap,
     Briefcase,
     Award
 } from "lucide-react";

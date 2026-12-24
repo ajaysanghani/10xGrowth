@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
-import { ChevronLeft, ChevronRight, Settings, DollarSign, Rocket, TrendingUp, Users, MessageSquare, GraduationCap, Briefcase, Target, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Settings, DollarSign, Rocket, TrendingUp, MessageSquare, GraduationCap, Briefcase, Target, ArrowRight } from "lucide-react";
 import { Button } from "@platform/ui/components/button";
 import { Footer } from "@/components/Footer";
 
