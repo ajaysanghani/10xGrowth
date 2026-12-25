@@ -72,11 +72,11 @@ export const clientLogos: ClientLogo[] = [
 ];
 
 export const partners: Partner[] = [
-  { name: "Zoho", line: "Business apps for sales, finance and HR.", url: "https://www.zoho.com", logo: zohoLogo },
-  { name: "Yotta", line: "Sovereign cloud and AI infrastructure in India.", url: "https://yotta.com", logo: yottaLogo },
-  { name: "AiSensy", line: "Official WhatsApp Business platform for campaigns and replies.", url: "https://www.aisensy.com", logo: aisensyLogo },
-  { name: "TeamTrace", line: "Projects, time tracking and team capacity in one place.", url: "https://teamtrace.app", logo: teamtraceLogo },
-  { name: "E31", line: "Czar, a private AI appliance that runs on your own network.", url: "https://e31.io", logo: e31Logo },
+  { name: "Zoho", line: "Business apps for sales, finance and HR.", href: "/partner/zoho", logo: zohoLogo },
+  { name: "Yotta", line: "Sovereign cloud and AI infrastructure in India.", href: "/partner/yotta", logo: yottaLogo },
+  { name: "AiSensy", line: "Official WhatsApp Business platform for campaigns and replies.", href: "/partner/aisensy", logo: aisensyLogo },
+  { name: "TeamTrace", line: "Projects, time tracking and team capacity in one place.", href: "/partner/teamtrace", logo: teamtraceLogo },
+  { name: "E31", line: "Czar, a private AI appliance that runs on your own network.", href: "/e31-czar-secure-ai-appliance", logo: e31Logo },
 ];
 
 export const studios: Studio[] = [

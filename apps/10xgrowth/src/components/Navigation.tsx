@@ -35,7 +35,18 @@ export function Navigation() {
   const pendingHashRef = useRef<string | null>(null);
 
   const isDarkHeroPage = darkHeroPages.includes(pathname ?? "");
-  const hasMobileCtaBar = mobileCtaBarPages.includes(pathname ?? "") || (pathname ?? "").startsWith("/studio/");
+  const hasMobileCtaBar = mobileCtaBarPages.includes(pathname ?? "") || /^\/(studio|partner)\//.test(pathname ?? "");
+  const isPartnerPage = (pathname ?? "").startsWith("/partner/");
+
+  // Partner pages have their own form, so enquiries keep the partner name.
+  const openContact = () => {
+    if (isPartnerPage) {
+      setIsMobileOpen(false);
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      handleNavClick("/#contact", "hash");
+    }
+  };
 
   // Scroll to a hash after route change settles
   useEffect(() => {
@@ -143,7 +154,7 @@ export function Navigation() {
               );
             })}
             <button
-              onClick={() => handleNavClick("/#contact", "hash")}
+              onClick={openContact}
               suppressHydrationWarning
               className="rounded-full bg-[#1976d2] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-[#1976d2]/90 hover:shadow-lg"
             >
@@ -155,7 +166,7 @@ export function Navigation() {
           <div className="md:hidden flex items-center gap-3">
             {!hasMobileCtaBar && (
               <button
-                onClick={() => handleNavClick("/#contact", "hash")}
+                onClick={openContact}
                 suppressHydrationWarning
                 className="min-h-[44px] rounded-full bg-[#1976d2] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-blue-500/20"
               >

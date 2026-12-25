@@ -37,6 +37,10 @@ const pages: Entry[] = [
   ["/case-studies/aic-anushakti", "monthly", 0.8],
 
   // Partners
+  ["/partner/zoho", "monthly", 0.8],
+  ["/partner/yotta", "monthly", 0.8],
+  ["/partner/aisensy", "monthly", 0.8],
+  ["/partner/teamtrace", "monthly", 0.8],
   ["/e31-czar-secure-ai-appliance", "monthly", 0.8],
 
   // Services & verticals

@@ -22,6 +22,9 @@ export const leadSourceSchema = z.object({
 });
 
 export const ORG_TYPES = ["Startup", "SME", "Non-profit", "Incubator"] as const;
+// Partner pages also offer "Enterprise".
+export const PARTNER_ORG_TYPES = [...ORG_TYPES, "Enterprise"] as const;
+export type OrgType = (typeof PARTNER_ORG_TYPES)[number];
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please tell us your name"),
@@ -29,7 +32,7 @@ export const contactSchema = z.object({
   phone: z.string().trim().optional(),
   subject: z.string().trim().optional(),
   organisation: z.string().trim().max(200).optional(),
-  orgType: z.enum(ORG_TYPES).optional(),
+  orgType: z.enum(PARTNER_ORG_TYPES).optional(),
   message: z.string().trim().optional(),
   source: leadSourceSchema.optional(),
 });
@@ -37,8 +40,8 @@ export const contactSchema = z.object({
 // The Discovery Meet form on the home page asks for the organisation and its type.
 export const discoveryMeetSchema = contactSchema.extend({
   organisation: z.string().trim().min(1, "Please tell us your organisation").max(200),
-  orgType: z.enum(ORG_TYPES, { errorMap: () => ({ message: "Please choose a type" }) }),
-  message: z.string().trim().min(1, "Please tell us what you want to grow"),
+  orgType: z.enum(PARTNER_ORG_TYPES, { errorMap: () => ({ message: "Please choose a type" }) }),
+  message: z.string().trim().min(1, "Please tell us what you need"),
 });
 
 export const newsletterSchema = z.object({

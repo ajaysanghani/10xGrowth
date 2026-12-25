@@ -61,6 +61,9 @@ export default function ZohoBusinessOperatingSystem() {
                         <p className="text-lg text-muted-foreground leading-relaxed">
                             Discover how we empower your business to achieve new heights with <strong>55+ integrated applications</strong>.
                         </p>
+                        <Link href="/partner/zoho" className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-[#1976d2] hover:underline">
+                            How we work with Zoho →
+                        </Link>
                     </motion.div>
                     <motion.div
                         initial={{ opacity: 0, x: 50 }}

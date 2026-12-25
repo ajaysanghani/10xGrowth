@@ -36,7 +36,8 @@ export interface Stat {
 export interface Partner {
   name: string;
   line: string;
-  url: string;
+  /** Our own page about the partner, never the partner's site. */
+  href: string;
   logo: StaticImageData;
 }
 

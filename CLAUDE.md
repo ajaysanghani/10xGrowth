@@ -48,6 +48,7 @@ Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and re
 ### Shared content
 
 - **Specialist profiles**: copy in `src/content/specialists.ts`, one layout in `src/views/SpecialistProfile.tsx`. Link each person from `team` in `src/content/shared.ts`.
+- **Partner pages** (`/partner/<slug>`): copy in `src/content/partner-pages.ts`, one layout in `src/views/PartnerLanding.tsx`. To add one, add an entry there, a card in `partners` (`src/content/shared.ts`) and a line in `sitemap.ts`. Partner cards link to our own pages, never to the partner's site. E31 has its own page.
 - **Client stories**: `stories` in `src/content/shared.ts`; entries with `isPlaceholder: true` are never shown. Case study pages live under `src/app/case-studies/`.
 - **Growth Sprint price**: set `GROWTH_SPRINT_FROM` in `src/content/shared.ts` to show a starting price everywhere.
 - **Share image**: `defaultShareImage` in `src/lib/page-metadata.ts` (the logo). A page that sets its own `openGraph` must list `images`, or it gets none.
@@ -62,7 +63,7 @@ Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and re
 - **Notion client** (`src/lib/notion.ts`, server-only): creates a page in the Notion database via the REST API.
 - **Lead source** (`src/lib/lead-source.ts`, `components/LeadSourceTracker.tsx`): records landing page, external referrer, UTM tags and the pages viewed this session (sessionStorage). Both hooks send it as `source`; the API routes append a "— Lead source —" block to the Notion **Message** (no extra Notion property needed).
 
-Forms using it: homepage `ContactSection` (contact + newsletter) and the E31 Czar enquiry form (`views/E31Czar.tsx`, sent as `subject: "E31 Czar Secure AI Appliance Enquiry"`).
+Forms using it: homepage `ContactSection` (contact + newsletter), the partner pages (the same `DiscoveryMeetForm`, sent as `subject: "Partner: <name>"`) and the E31 Czar enquiry form (`views/E31Czar.tsx`, sent as `subject: "E31 Czar Secure AI Appliance Enquiry"`).
 
 The Notion database must have these properties (case-sensitive): **Name** (Title), **Email** (Email), **Phone** (Phone), **Type** (Select), **Message** (Text). `Type` is `Contact`, `Newsletter`, or the form's `subject`; Notion creates new select options automatically. Optional: **Website** (Select), filled with `10xgrowth.com` so several sites can share one database; if the column is missing, the row is saved without it.
 

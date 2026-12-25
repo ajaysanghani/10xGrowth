@@ -2,42 +2,23 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
-import {
-  ORG_TYPES,
-  discoveryMeetSchema,
-  newsletterSchema,
-  type DiscoveryMeetInput,
-  type NewsletterInput,
-} from "@/lib/forms";
-import { useContact } from "@/hooks/use-contact";
+import { Mail, MessageCircle, Phone } from "lucide-react";
+import { newsletterSchema, type NewsletterInput } from "@/lib/forms";
 import { useNewsletter } from "@/hooks/use-newsletter";
 import { homeCta } from "@/content/home";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/content/shared";
 import { Button } from "@platform/ui/components/button";
 import { Input } from "@platform/ui/components/input";
-import { Textarea } from "@platform/ui/components/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@platform/ui/components/form";
-
-const fieldClass = "h-12 rounded-xl bg-white text-base px-4 border-border";
+import { DiscoveryMeetForm, fieldClass } from "./DiscoveryMeetForm";
 
 export function ContactSection() {
-  const contactForm = useForm<DiscoveryMeetInput>({
-    resolver: zodResolver(discoveryMeetSchema),
-    defaultValues: { name: "", organisation: "", email: "", phone: "", message: "" },
-  });
-
   const newsletterForm = useForm<NewsletterInput>({
     resolver: zodResolver(newsletterSchema),
     defaultValues: { email: "" },
   });
 
-  const contactMutation = useContact();
   const newsletterMutation = useNewsletter();
-
-  const onContactSubmit = (data: DiscoveryMeetInput) => {
-    contactMutation.mutate({ ...data, subject: "Discovery Meet" }, { onSuccess: () => contactForm.reset() });
-  };
 
   const onNewsletterSubmit = (data: NewsletterInput) => {
     newsletterMutation.mutate(data, { onSuccess: () => newsletterForm.reset() });
@@ -119,122 +100,7 @@ export function ContactSection() {
 
         <div className="rounded-3xl bg-white p-6 text-foreground shadow-2xl md:p-10">
           <h3 className="mb-6 font-display text-2xl font-bold">{homeCta.primary.label}</h3>
-          <Form {...contactForm}>
-            <form onSubmit={contactForm.handleSubmit(onContactSubmit)} className="space-y-5" noValidate>
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <FormField
-                  control={contactForm.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Name</FormLabel>
-                      <FormControl>
-                        <Input autoComplete="name" className={fieldClass} {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={contactForm.control}
-                  name="organisation"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Organisation</FormLabel>
-                      <FormControl>
-                        <Input autoComplete="organization" className={fieldClass} {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <FormField
-                control={contactForm.control}
-                name="orgType"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Type of organisation</FormLabel>
-                    <FormControl>
-                      <select
-                        className={`${fieldClass} w-full border focus:outline-none focus:ring-2 focus:ring-[#1976d2]`}
-                        {...field}
-                        value={field.value ?? ""}
-                      >
-                        <option value="" disabled>
-                          Choose one
-                        </option>
-                        {ORG_TYPES.map((t) => (
-                          <option key={t} value={t}>
-                            {t}
-                          </option>
-                        ))}
-                      </select>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={contactForm.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>What do you want to grow?</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        className="min-h-[120px] resize-none rounded-xl bg-white p-4 text-base"
-                        {...field}
-                        value={field.value || ""}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <FormField
-                  control={contactForm.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input type="email" autoComplete="email" className={fieldClass} {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={contactForm.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Phone or WhatsApp (optional)</FormLabel>
-                      <FormControl>
-                        <Input type="tel" autoComplete="tel" className={fieldClass} {...field} value={field.value || ""} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <Button
-                type="submit"
-                disabled={contactMutation.isPending}
-                className="h-14 w-full rounded-full bg-[#1976d2] text-lg font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-[#1976d2]/90"
-              >
-                {contactMutation.isPending ? (
-                  "Sending..."
-                ) : (
-                  <span className="flex items-center gap-2">
-                    {homeCta.primary.label} <ArrowRight size={20} aria-hidden="true" />
-                  </span>
-                )}
-              </Button>
-            </form>
-          </Form>
+          <DiscoveryMeetForm />
         </div>
       </div>
     </section>

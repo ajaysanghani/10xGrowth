@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Linkedin, NotebookPen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Linkedin, NotebookPen } from "lucide-react";
 import { cn } from "@platform/ui";
 import { clientLogos, engine, partners, publishedStories, stats, studios, team } from "@/content/shared";
 import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, Step, Studio, TeamMember } from "@/content/types";
@@ -155,10 +155,8 @@ export function PartnerStrip({ small }: { small?: boolean }) {
     <ul className={cn("grid gap-4", small ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-2 lg:grid-cols-5")}>
       {partners.map((p) => (
         <li key={p.name}>
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={p.href}
             className={cn(
               "group flex h-full flex-col rounded-2xl border border-border bg-white transition duration-200 hover:-translate-y-1 hover:border-[hsl(var(--blue-tech))/40] hover:shadow-lg",
               small ? "items-center justify-center p-4" : "p-5",
@@ -171,13 +169,12 @@ export function PartnerStrip({ small }: { small?: boolean }) {
               <>
                 <span className="mt-4 text-sm leading-snug text-slate-600">{p.line}</span>
                 <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-[#1976d2]">
-                  Visit {p.name}
-                  <ArrowUpRight size={16} aria-hidden="true" className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  Explore {p.name}
+                  <ArrowRight size={16} aria-hidden="true" className="transition group-hover:translate-x-0.5" />
                 </span>
               </>
             )}
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

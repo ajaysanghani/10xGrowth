@@ -77,6 +77,11 @@ export default function WhatsappGrowthEngine() {
                             Start Your Campaign
                         </Link>
                     </Button>
+                    <p className="mt-6">
+                        <Link href="/partner/aisensy" className="inline-flex min-h-[44px] items-center font-semibold text-[#1976d2] hover:underline">
+                            See how we set up WhatsApp with AiSensy →
+                        </Link>
+                    </p>
                 </div>
             </section>
 
