@@ -8,6 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Shell } from "@/components/site/Shell";
 import { StepTrack } from "@/components/site/StepTrack";
 import { Band, Heading, Intro, TextLink } from "@/components/site/ui";
+import { homeSteps } from "@/content/home";
 import { SITE_URL, discoveryMeet, engine, studios } from "@/content/shared";
 import {
   studioCta,
@@ -82,6 +83,7 @@ export default function Studio() {
         <Heading id="journey-heading">{studioJourney.heading}</Heading>
         <StepTrack steps={studioJourney.items} className="mt-12" />
         <p className="mt-12 max-w-[60ch] text-xl leading-relaxed">{studioJourney.priceLine}</p>
+        <TextLink link={homeSteps.planLink} className="mt-3" />
       </Band>
 
       <Band tone="mist" id="engine" labelledBy="engine-heading">

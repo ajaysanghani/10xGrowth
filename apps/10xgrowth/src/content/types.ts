@@ -29,6 +29,8 @@ export interface FitPair {
   add: string;
   /** Shown above the pair when each row is for a different kind of reader. */
   label?: string;
+  /** Overrides the table's colour for this row. */
+  strand?: Strand;
 }
 
 export interface Partner {

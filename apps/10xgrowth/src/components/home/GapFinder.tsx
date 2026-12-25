@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { cn } from "@platform/ui";
 import { StrandMark } from "@/components/brand/Kolam";
-import { Band, Heading, Intro } from "@/components/site/ui";
+import { Band, Heading, Intro, TextLink } from "@/components/site/ui";
+import { planTool } from "@/content/first-90-days";
 import { gapFinder, gaps } from "@/content/home";
 import { suggestEnquiry } from "@/lib/enquiry";
 import { drawKolam, type Dot } from "@/lib/kolam";
@@ -29,9 +30,11 @@ export function GapFinder() {
     setMarked((now) => (now.includes(index) ? now.filter((i) => i !== index) : [...now, index].sort((a, b) => a - b)));
   };
 
-  const suggest = () => suggestEnquiry(`Our team is short of: ${chosen.map((g) => g.say).join(", ")}.
-
-`);
+  const suggest = () => suggestEnquiry({ message: `Our team is short of: ${chosen.map((g) => g.say).join(", ")}.\n\n` });
+  const planHref = `/first-90-days?gaps=${chosen
+    .slice(0, planTool.most)
+    .map((g) => g.id)
+    .join(",")}`;
 
   return (
     <Band id="gaps" labelledBy="gaps-heading">
@@ -116,6 +119,7 @@ export function GapFinder() {
               {gapFinder.button}
             </a>
           )}
+          {chosen.length > 0 && <TextLink link={{ label: gapFinder.planLink, href: planHref }} className="mt-4" />}
         </div>
       </div>
     </Band>

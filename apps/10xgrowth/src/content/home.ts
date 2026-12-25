@@ -39,7 +39,11 @@ export const heroDots: DotLabel[] = [
   { text: "Design", kind: "people" },
 ];
 
+export type GapId = "direction" | "offer" | "brand" | "leads" | "crm" | "whatsapp" | "time" | "projects" | "cloud";
+
 export interface Gap {
+  /** Used in links to the planner, for example /first-90-days?gaps=leads,crm */
+  id: GapId;
   /** The word shown in the grid: two lines at most, eight letters a line, or it touches the drawing on phones. */
   word: string;
   /** The same word in the middle of a sentence, for the enquiry form. */
@@ -57,6 +61,7 @@ export const gapFinder = {
   resultHeading: "Here's what we'd add",
   empty: "Nothing marked yet. Tap a word and we'll show who or what would join your team.",
   button: "Book a Discovery Meet about this",
+  planLink: "See a 90-day plan for this",
   /** Positions marked before the visitor touches anything. */
   example: [3, 4],
 };
@@ -64,6 +69,7 @@ export const gapFinder = {
 /** Nine places, three rows of three. */
 export const gaps: Gap[] = [
   {
+    id: "direction",
     word: "Direction",
     say: "direction",
     strand: "studio",
@@ -72,6 +78,7 @@ export const gaps: Gap[] = [
     href: "/studio/vision",
   },
   {
+    id: "offer",
     word: "The right offer",
     say: "the right offer",
     strand: "studio",
@@ -80,6 +87,7 @@ export const gaps: Gap[] = [
     href: "/studio/product",
   },
   {
+    id: "brand",
     word: "Brand",
     say: "brand",
     strand: "studio",
@@ -88,6 +96,7 @@ export const gaps: Gap[] = [
     href: "/studio/story",
   },
   {
+    id: "leads",
     word: "Leads",
     say: "leads",
     strand: "studio",
@@ -96,6 +105,7 @@ export const gaps: Gap[] = [
     href: "/studio/revenue",
   },
   {
+    id: "crm",
     word: "CRM and accounts",
     say: "CRM and accounts",
     strand: "systems",
@@ -104,6 +114,7 @@ export const gaps: Gap[] = [
     href: "/partner/zoho",
   },
   {
+    id: "whatsapp",
     word: "WhatsApp replies",
     say: "WhatsApp replies",
     strand: "systems",
@@ -112,6 +123,7 @@ export const gaps: Gap[] = [
     href: "/partner/aisensy",
   },
   {
+    id: "time",
     word: "Time",
     say: "time for repeat work",
     strand: "agents",
@@ -120,6 +132,7 @@ export const gaps: Gap[] = [
     href: "/ai-agents",
   },
   {
+    id: "projects",
     word: "Project tracking",
     say: "project tracking",
     strand: "systems",
@@ -128,6 +141,7 @@ export const gaps: Gap[] = [
     href: "/partner/teamtrace",
   },
   {
+    id: "cloud",
     word: "Cloud and AI",
     say: "cloud or private AI",
     strand: "systems",
@@ -177,6 +191,7 @@ export const homeSteps = {
     },
   ] satisfies Step[],
   priceLine: PRICE_LINE,
+  planLink: { label: "See what your first 90 days could look like", href: "/first-90-days" },
 };
 
 export const homeCta: CtaContent & { newsletterLine: string; email: string } = {

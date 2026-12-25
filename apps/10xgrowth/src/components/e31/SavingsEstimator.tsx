@@ -26,7 +26,7 @@ export function SavingsEstimator() {
   const after = monthly * (1 - CASE_STUDY_REDUCTION);
 
   const ask = () => {
-    suggestEnquiry(`We spend about ${money(typed)} a month on cloud AI. Would an appliance make sense for us?`);
+    suggestEnquiry({ message: `We spend about ${money(typed)} a month on cloud AI. Would an appliance make sense for us?` });
     document.getElementById("talk")?.scrollIntoView();
   };
 

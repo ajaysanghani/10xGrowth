@@ -9,7 +9,7 @@ import { SelectField, TextAreaField, TextField } from "@/components/site/fields"
 import { DISCOVERY_MEET_LABEL } from "@/content/shared";
 import { useContact } from "@/hooks/use-contact";
 import { useReturnFocus } from "@/hooks/use-return-focus";
-import { onSuggestedEnquiry } from "@/lib/enquiry";
+import { onSuggestedEnquiry, type Suggestion } from "@/lib/enquiry";
 import { ORG_TYPES, discoveryMeetSchema, type DiscoveryMeetInput } from "@/lib/forms";
 
 /** Enquiry form shared by the home page and the partner pages. Saved to Notion with `subject` as its Type. */
@@ -28,16 +28,19 @@ export function DiscoveryMeetForm({
   });
   const mutation = useContact();
   useReturnFocus(form, "name", mutation.isSuccess);
-  const suggested = useRef("");
+  const suggested = useRef<Suggestion>({ message: "" });
 
-  // The gap finder can start the message off. It never overwrites what the visitor typed.
+  // The gap finder and the planner can start the form off. They never overwrite what the visitor wrote or chose.
   useEffect(
     () =>
-      onSuggestedEnquiry((message) => {
-        const current = form.getValues("message");
-        if (current && current !== suggested.current) return;
-        suggested.current = message;
-        form.setValue("message", message);
+      onSuggestedEnquiry((next) => {
+        const { message, orgType } = form.getValues();
+        const last = suggested.current;
+        suggested.current = next;
+        if (!message || message === last.message) form.setValue("message", next.message);
+
+        const known = ORG_TYPES.find((type) => type === next.orgType);
+        if (known && (!orgType || orgType === last.orgType)) form.setValue("orgType", known);
       }),
     [form],
   );

@@ -9,7 +9,7 @@ import { FitPairs } from "@/components/site/FitPairs";
 import { MobileCtaBar } from "@/components/site/MobileCtaBar";
 import { LogoWall, Stories } from "@/components/site/Proof";
 import { StepTrack } from "@/components/site/StepTrack";
-import { Band, Heading, Intro } from "@/components/site/ui";
+import { Band, Heading, Intro, TextLink } from "@/components/site/ui";
 import { homeAudiences, homeMeta, homeSteps } from "@/content/home";
 import { CLIENT_COUNT, CONTACT_EMAIL, EXPERT_COUNT, SITE_URL, discoveryMeet, publishedStories } from "@/content/shared";
 import { jsonLd } from "@/lib/json-ld";
@@ -53,6 +53,7 @@ export default function Home() {
           <Heading id="steps-heading">{homeSteps.heading}</Heading>
           <StepTrack steps={homeSteps.items} className="mt-12" />
           <p className="mt-12 max-w-[60ch] text-xl leading-relaxed">{homeSteps.priceLine}</p>
+          <TextLink link={homeSteps.planLink} className="mt-3" />
         </Band>
 
         <Band tone="mist" id="stories" labelledBy="proof-heading">

@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { PairAround } from "@/components/brand/Kolam";
-import { DiscoveryMeetForm } from "@/components/sections/DiscoveryMeetForm";
+import { EnquiryBand } from "@/components/sections/EnquiryBand";
 import { FitPairs } from "@/components/site/FitPairs";
 import { DotList, Faqs, IconList } from "@/components/site/Lists";
 import { PageHero } from "@/components/site/PageHero";
 import { PersonCard } from "@/components/site/PersonCard";
 import { Shell } from "@/components/site/Shell";
 import { StepTrack } from "@/components/site/StepTrack";
-import { Band, Heading, Intro, Page, TextLink } from "@/components/site/ui";
+import { Band, Heading, Intro, TextLink } from "@/components/site/ui";
 import { homeSteps } from "@/content/home";
 import type { PartnerPage } from "@/content/partner-pages";
 import { CONTACT_PHONE_HREF, DISCOVERY_MEET_LABEL, SITE_URL, team } from "@/content/shared";
@@ -145,24 +145,14 @@ export default function PartnerLanding({ partner }: { partner: PartnerPage }) {
         <Faqs items={partner.faqs} />
       </Band>
 
-      <section id="contact" data-cta-zone="" aria-labelledby="contact-heading" className="on-indigo bg-neel py-14 text-white md:py-20">
-        <Page className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <Heading id="contact-heading">{partner.cta.heading}</Heading>
-            <p className="mt-5 max-w-[48ch] text-xl leading-relaxed text-neel-pale">{partner.cta.body}</p>
-            <p className="mt-5 max-w-[48ch] text-xl leading-relaxed text-neel-pale">Karan Grover or Arnab Som will get back to you.</p>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-8">
-              <MessageCircle size={20} aria-hidden="true" />
-              Chat on WhatsApp
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </div>
-          <div className="self-start rounded-3xl bg-white p-6 text-ink sm:p-9">
-            <h3 className="mb-6 text-[1.75rem] leading-tight">{DISCOVERY_MEET_LABEL}</h3>
-            <DiscoveryMeetForm subject={partner.subject} question={partner.cta.question} />
-          </div>
-        </Page>
-      </section>
+      <EnquiryBand heading={partner.cta.heading} body={partner.cta.body} subject={partner.subject} question={partner.cta.question}>
+        <p className="mt-5 max-w-[48ch] text-xl leading-relaxed text-neel-pale">Karan Grover or Arnab Som will get back to you.</p>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-8">
+          <MessageCircle size={20} aria-hidden="true" />
+          Chat on WhatsApp
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      </EnquiryBand>
     </Shell>
   );
 }

@@ -20,6 +20,7 @@ const pages: Entry[] = [
   ["/studio/revenue", "monthly", 0.8],
 
   // Company
+  ["/first-90-days", "monthly", 0.9],
   ["/join", "weekly", 0.9],
   ["/about", "monthly", 0.8],
   ["/ecosystem", "monthly", 0.6],

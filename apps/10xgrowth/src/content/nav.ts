@@ -27,6 +27,7 @@ export const footerColumns: { heading: string; links: LinkItem[] }[] = [
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "Your first 90 days", href: "/first-90-days" },
       ...(publishedStories.length > 0 ? [{ label: "Stories", href: "/#stories" }] : []),
       joinEcosystem,
       { label: "Privacy policy", href: "/privacy" },

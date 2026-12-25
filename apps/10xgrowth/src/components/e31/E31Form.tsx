@@ -23,9 +23,9 @@ export function E31Form() {
   // The estimator above adds its figure to whatever is already written.
   useEffect(
     () =>
-      onSuggestedEnquiry((line) => {
+      onSuggestedEnquiry(({ message }) => {
         const current = form.getValues("message");
-        if (!current?.includes(line)) form.setValue("message", [current, line].filter(Boolean).join("\n\n"));
+        if (!current?.includes(message)) form.setValue("message", [current, message].filter(Boolean).join("\n\n"));
       }),
     [form],
   );
