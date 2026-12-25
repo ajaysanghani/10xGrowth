@@ -15,7 +15,6 @@
     "@platform/ui": "workspace:*",
     "@sasarjan/web-core": "0.3.1",
     "@tanstack/react-query": "^5.60.5",
-    "framer-motion": "^11.18.2",
     "lucide-react": "^0.453.0",
     "next": "^15.5.29",
     "react": "^18.3.1",

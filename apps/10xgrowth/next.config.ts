@@ -21,12 +21,6 @@ const nextConfig: NextConfig = {
       ].map((source) => ({ source, destination: "/", permanent: true })),
     ];
   },
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "10xgrowth.com" },
-    ],
-  },
 };
 
 export default nextConfig;

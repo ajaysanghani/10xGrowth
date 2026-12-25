@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import Script from "next/script";
 import { SharedFooter } from "@sasarjan/web-core";
@@ -9,38 +9,41 @@ import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { site } from "../../site.config";
 import { defaultShareImage } from "@/lib/page-metadata";
+import { SITE_DESCRIPTION } from "@/content/shared";
 
-// Self-hosted by Next.js; used through --font-body and --font-display in globals.css.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  variable: "--font-poppins",
+// Anek Latin by Ek Type, Mumbai (open licence, see src/fonts). One variable file
+// covers every weight and width; used through --font-body and --font-display in
+// globals.css. The file holds Latin letters, common punctuation and the rupee sign.
+const anek = localFont({
+  src: "../fonts/AnekLatin.woff2",
+  weight: "400 700",
+  declarations: [{ prop: "font-stretch", value: "100% 115%" }],
+  variable: "--font-anek",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#202c78",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://10xgrowth.com"),
   title: {
-    default: "10xGrowth | Business Growth Acceleration, Consulting & Execution Services",
+    default: "10xGrowth: Experts, Systems and AI Agents for Your Team",
     template: "%s | 10xGrowth",
   },
-  description:
-    "10xGrowth Studio: one Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
+  description: SITE_DESCRIPTION,
   keywords: [
-    "business growth consulting",
-    "growth acceleration",
-    "business strategy",
-    "innovation consulting",
-    "execution services",
-    "digital transformation",
+    "business growth partner India",
+    "fractional experts",
+    "AI agents for business",
+    "Zoho implementation",
+    "WhatsApp automation",
+    "studio on demand",
     "performance marketing",
-    "business operating system",
+    "innovation consulting",
   ],
   authors: [{ name: "10xGrowth" }],
   creator: "10xGrowth",
@@ -49,16 +52,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://10xgrowth.com",
-    title: "10xGrowth | Business Growth Acceleration, Consulting & Execution Services",
-    description:
-      "One Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
+    title: "Grow with the team you have. We bring the rest.",
+    description: SITE_DESCRIPTION,
     images: [defaultShareImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "10xGrowth | Business Growth Acceleration, Consulting & Execution Services",
-    description:
-      "One Lead Accelerator, four studios and 25 experts. Trusted by 50 clients. Start with a free Discovery Meet.",
+    title: "Grow with the team you have. We bring the rest.",
+    description: SITE_DESCRIPTION,
     images: [defaultShareImage.url],
   },
   robots: {
@@ -84,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html lang="en" className={anek.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-LLPPZYY1SV"

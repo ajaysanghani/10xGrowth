@@ -1,35 +1,9 @@
-import type { Metadata } from "next";
-import davidImage from "@/assets/david.jpeg";
-import OurVision from "@/views/OurVision";
+import Offerings from "@/views/Offerings";
+import { davidOfferings } from "@/content/offerings";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "David's Offerings | Innovation, Strategy & Leadership",
-  description:
-    "Explore Prof. David Wittenberg's offerings at 10xGrowth across innovation, strategy, leadership, coaching, training, and project execution.",
-  alternates: { canonical: "https://10xgrowth.com/david-offerings" },
-  openGraph: {
-    url: "https://10xgrowth.com/david-offerings",
-    title: "David's Offerings | Innovation, Strategy & Leadership",
-    description:
-      "Explore Prof. David Wittenberg's offerings across innovation, strategy, leadership, coaching, training, and projects.",
-    images: [
-      {
-        url: davidImage.src,
-        width: davidImage.width,
-        height: davidImage.height,
-        alt: "Prof. David Wittenberg",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "David's Offerings | Innovation, Strategy & Leadership",
-    description:
-      "Explore Prof. David Wittenberg's offerings across innovation, strategy, leadership, coaching, training, and projects.",
-    images: [davidImage.src],
-  },
-};
+export const metadata = pageMetadata(davidOfferings.meta, { src: davidOfferings.person.photo, alt: davidOfferings.person.name });
 
 export default function Page() {
-  return <OurVision />;
+  return <Offerings offerings={davidOfferings} />;
 }

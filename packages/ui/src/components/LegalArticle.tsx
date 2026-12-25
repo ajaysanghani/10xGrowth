@@ -5,13 +5,6 @@ import Link from 'next/link';
 import { useAppConfig } from '@platform/config';
 import { cn } from '../utils';
 
-const accent = {
-  heroFrom: 'from-[#0A1628]',
-  heroTo: 'to-[#0F2540]',
-  chip: 'bg-blue-500/10 text-blue-300 border-blue-400/20',
-  link: 'text-blue-600 hover:text-blue-700',
-};
-
 export interface LegalArticleProps {
   title: string;
   subtitle?: string;
@@ -19,55 +12,39 @@ export interface LegalArticleProps {
   children: React.ReactNode;
 }
 
+const column = 'mx-auto w-full max-w-[80rem] px-5 sm:px-8';
+
+/** Privacy policy and terms. Colours come from the site's shadcn tokens. */
 export function LegalArticle({ title, subtitle, updatedDate, children }: LegalArticleProps) {
-  const { name, email } = useAppConfig();
+  const { email } = useAppConfig();
 
   return (
     <>
-      <section className={cn('relative pt-32 pb-16 px-6 bg-gradient-to-b', accent.heroFrom, accent.heroTo)}>
-        <div className="max-w-4xl mx-auto">
-          <span className={cn('inline-block text-xs font-semibold tracking-[0.18em] uppercase px-3 py-1 rounded-full border', accent.chip)}>
-            Legal · {name}
-          </span>
-          <h1 className="mt-6 text-4xl md:text-5xl font-bold tracking-tight text-white">
-            {title}
-          </h1>
-          {subtitle && (
-            <p className="mt-4 text-lg text-white/70 leading-relaxed max-w-2xl">
-              {subtitle}
-            </p>
-          )}
-          <p className="mt-6 text-sm text-white/50">
-            Last updated: <span className="text-white/80">{updatedDate}</span>
-          </p>
+      <section className="bg-muted pb-14 pt-28 md:pb-20 md:pt-36">
+        <div className={column}>
+          <h1 className="text-[clamp(2.4rem,5.2vw,4.1rem)] leading-[1.04]">{title}</h1>
+          {subtitle && <p className="mt-6 max-w-[56ch] text-xl leading-relaxed text-muted-foreground">{subtitle}</p>}
+          <p className="mt-6 text-base text-muted-foreground">Last updated: {updatedDate}</p>
         </div>
       </section>
 
-      <article className="px-6 py-16 bg-white">
+      <article className={cn(column, 'pb-16 pt-6 md:pb-24')}>
         <div
           className={cn(
-            'prose prose-slate max-w-3xl mx-auto',
-            'prose-headings:font-semibold prose-headings:tracking-tight',
-            'prose-h2:mt-12 prose-h2:text-2xl md:prose-h2:text-3xl',
-            'prose-h3:mt-8 prose-h3:text-xl',
-            'prose-p:leading-relaxed prose-li:leading-relaxed',
-            'prose-a:font-medium prose-a:no-underline hover:prose-a:underline',
-            accent.link,
+            'prose prose-lg max-w-[68ch] text-foreground',
+            'prose-headings:text-foreground prose-h2:mt-12 prose-h2:text-[1.75rem] prose-h2:leading-tight prose-h3:text-xl',
+            'prose-strong:font-semibold prose-strong:text-foreground prose-li:marker:text-accent',
+            'prose-a:font-semibold prose-a:text-foreground prose-a:decoration-accent prose-a:decoration-2 prose-a:underline-offset-4',
           )}
         >
           {children}
 
-          <hr className="my-12" />
           <h2>Contact</h2>
           <p>
-            For questions about this document, email{' '}
-            <a href={`mailto:${email}`}>{email}</a>.
+            For questions about this document, email <a href={`mailto:${email}`}>{email}</a>.
           </p>
-          <p className="text-sm text-slate-500">
-            See also:{' '}
-            <Link href="/privacy">Privacy Policy</Link>
-            {' · '}
-            <Link href="/terms">Terms of Service</Link>
+          <p>
+            See also the <Link href="/privacy">privacy policy</Link> and the <Link href="/terms">terms of service</Link>.
           </p>
         </div>
       </article>

@@ -1,98 +1,95 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { CtaBand } from "@/components/studio/sections";
-import { Band, SectionHeading, TextLink } from "@/components/studio/primitives";
-import { aicBuilt, aicChallenge, aicChange, aicCta, aicFacts, aicWebsite } from "@/content/aic-anushakti";
 import aicLogo from "@/assets/trusted-logos/aic-anushakti.png";
+import { ClosingBand } from "@/components/site/ClosingBand";
+import { FitPairs } from "@/components/site/FitPairs";
+import { IconList } from "@/components/site/Lists";
+import { PageHero } from "@/components/site/PageHero";
+import { PersonCard } from "@/components/site/PersonCard";
+import { Shell } from "@/components/site/Shell";
+import { Band, Heading, OutsideLink, TextLink } from "@/components/site/ui";
+import { aicBuilt, aicChallenge, aicChange, aicCta, aicFacts, aicHero, aicPairs, aicTeam, aicWebsite } from "@/content/aic-anushakti";
+import { discoveryMeet, team } from "@/content/shared";
 
 export default function AicAnushakti() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background">
-      <Navigation />
-      <main>
-        <section aria-labelledby="case-heading" className="bg-white pb-16 pt-28 md:pb-20 md:pt-36">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-8">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#1976d2]">Case study: AIC Anushakti</p>
-              <h1 id="case-heading" className="font-display text-[36px] font-bold leading-[1.1] text-foreground md:text-[52px]">
-                Find a technology, apply and pay, all online.
-              </h1>
-              <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-slate-600">
-                We built the website for the Atal Incubation Centre at BARC, and set up the Zoho system that runs behind it.
-              </p>
-              <a
-                href={aicWebsite}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[44px] items-center gap-1 font-semibold text-[#1976d2] hover:underline"
-              >
-                Visit aicanushakti.org
-                <ArrowUpRight size={18} aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-            <div className="rounded-3xl border border-border bg-white p-8 shadow-sm lg:col-span-4">
-              <Image src={aicLogo} alt="AIC Anushakti logo" priority sizes="280px" className="mx-auto h-auto w-full max-w-[260px]" />
-            </div>
+    <Shell phoneCta={discoveryMeet}>
+      <PageHero
+        crumbs={[{ label: "Stories", href: "/#stories" }]}
+        title={aicHero.h1}
+        sub={
+          <>
+            {aicHero.sub}
+            <OutsideLink link={{ label: "Visit aicanushakti.org", href: aicWebsite }} className="mt-5 flex w-fit text-ink" />
+          </>
+        }
+        aside={
+          <div className="w-44 rounded-3xl bg-white p-6 md:ml-auto md:w-full md:max-w-[22rem] md:p-10">
+            <Image src={aicLogo} alt="AIC Anushakti" priority sizes="280px" className="h-auto w-full" />
           </div>
-          <dl className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+        }
+      />
+
+      <Band labelledBy="challenge-heading">
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1.5fr_1fr]">
+          <div>
+            <Heading id="challenge-heading">The challenge</Heading>
+            {aicChallenge.map((p) => (
+              <p key={p} className="mt-5 max-w-[62ch] text-xl leading-relaxed text-soft">
+                {p}
+              </p>
+            ))}
+          </div>
+          <dl className="self-start border-b border-rule">
             {aicFacts.map((f) => (
-              <div key={f.label} className="border-t border-border pt-4">
-                <dt className="text-sm font-semibold uppercase tracking-widest text-slate-600">{f.label}</dt>
-                <dd className="mt-2 text-lg font-medium text-foreground">{f.value}</dd>
+              <div key={f.label} className="border-t border-rule py-5">
+                <dt className="text-base text-soft">{f.label}</dt>
+                <dd className="mt-1 text-lg font-semibold leading-snug">{f.value}</dd>
               </div>
             ))}
           </dl>
-        </section>
+        </div>
+      </Band>
 
-        <Band tone="tint" labelledBy="challenge-heading">
-          <SectionHeading id="challenge-heading">The challenge</SectionHeading>
-          <div className="mt-6 max-w-[65ch] space-y-5 text-lg leading-relaxed text-slate-600">
-            {aicChallenge.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-        </Band>
+      <Band tone="mist" labelledBy="pairs-heading">
+        <Heading id="pairs-heading">{aicPairs.heading}</Heading>
+        <FitPairs pairs={aicPairs.pairs} strand="systems" heads={["They brought", "We added"]} />
+      </Band>
 
-        <Band tone="white" labelledBy="built-heading">
-          <SectionHeading id="built-heading">What we built</SectionHeading>
-          <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {aicBuilt.map(({ title, icon: Icon, line }) => (
-              <li key={title} className="rounded-2xl border border-border bg-white p-6 shadow-sm">
-                <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#1976d2]">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-slate-600">{line}</p>
-              </li>
-            ))}
-          </ul>
-        </Band>
+      <Band labelledBy="built-heading">
+        <Heading id="built-heading">{aicBuilt.heading}</Heading>
+        <IconList items={aicBuilt.items} strand="systems" columns={3} />
+      </Band>
 
-        <Band tone="tint" labelledBy="change-heading">
-          <SectionHeading id="change-heading">What changed</SectionHeading>
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {aicChange.map((c) => (
-              <div key={c.title}>
-                <h3 className="text-xl font-bold">{c.title}</h3>
-                <p className="mt-2 text-lg leading-relaxed text-slate-600">{c.line}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 border-t border-border pt-6">
-            <p className="text-base text-slate-600">Delivered by the 10xGrowth Zoho team.</p>
-            <div className="flex flex-wrap gap-x-8">
-              <TextLink link={{ label: "Meet Santosh Pawaskar →", href: "/Santosh-Pawaskar" }} />
-              <TextLink link={{ label: "Meet Karan Grover →", href: "/Karan-Grover" }} />
+      <Band tone="mist" labelledBy="change-heading">
+        <Heading id="change-heading">{aicChange.heading}</Heading>
+        <div className="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-2">
+          {aicChange.items.map((c) => (
+            <div key={c.title} className="border-t-[3px] border-strand-systems pt-5">
+              <h3 className="text-2xl leading-snug">{c.title}</h3>
+              <p className="mt-2 max-w-[52ch] text-lg leading-relaxed text-soft">{c.line}</p>
             </div>
-          </div>
-        </Band>
+          ))}
+        </div>
+      </Band>
 
-        <CtaBand cta={aicCta} />
-      </main>
-      <Footer />
-    </div>
+      <Band labelledBy="team-heading">
+        <Heading id="team-heading">{aicTeam.heading}</Heading>
+        <div className="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2">
+          {aicTeam.people.map((name) => {
+            const member = team.find((m) => m.name === name);
+            return member && <PersonCard key={name} member={member} />;
+          })}
+        </div>
+        <ul className="mt-10 flex flex-wrap gap-x-8 border-t border-rule pt-6">
+          {aicTeam.links.map((link) => (
+            <li key={link.href}>
+              <TextLink link={link} />
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <ClosingBand cta={aicCta} />
+    </Shell>
   );
 }

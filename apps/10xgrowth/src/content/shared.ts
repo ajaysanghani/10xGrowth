@@ -1,4 +1,4 @@
-import type { ClientLogo, EngineItem, LinkItem, Partner, Stat, Story, Studio, TeamMember } from "./types";
+import type { Addition, ClientLogo, EngineItem, LinkItem, Partner, Story, Studio, TeamMember } from "./types";
 
 import genLogo from "@/assets/trusted-logos/gen-logo-300x133-removebg-preview.png";
 import aicLogo from "@/assets/trusted-logos/aic-anushakti.png";
@@ -36,10 +36,22 @@ export const CONTACT_PHONE_HREF = "tel:+919820020753";
 export const WHATSAPP_HREF = `https://wa.me/919820020753?text=${encodeURIComponent(
   "Hi 10xGrowth, I'd like to book a Discovery Meet.",
 )}`;
-export const JOIN_US_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Joining 10xGrowth")}`;
 
+/** The positioning in one sentence: the client keeps its team, we add what is missing. */
+export const SITE_DESCRIPTION =
+  "Keep your team and your tools. 10xGrowth adds experts, systems, AI agents and Studio on Demand where you need them. Start with a free Discovery Meet.";
+
+// Two doors on every page: one for clients, one for people who want to contribute.
 export const DISCOVERY_MEET_LABEL = "Book a Discovery Meet";
 export const discoveryMeet: LinkItem = { label: DISCOVERY_MEET_LABEL, href: "/#contact" };
+export const joinEcosystem: LinkItem = { label: "Join the ecosystem", href: "/join" };
+
+export const additions: Addition[] = [
+  { strand: "experts", name: "Experts", href: "/experts", short: "Senior people who work beside yours" },
+  { strand: "systems", name: "Systems", href: "/systems", short: "Zoho, WhatsApp, cloud and project tools" },
+  { strand: "agents", name: "AI agents", href: "/ai-agents", short: "Repeat work done, your team in charge" },
+  { strand: "studio", name: "Studio on Demand", href: "/studio", short: "Vision, product, story and revenue" },
+];
 
 /**
  * Starting price of the Growth Sprint, e.g. "₹10,000 + GST". Shown on the home,
@@ -50,10 +62,8 @@ export const growthSprintTag = GROWTH_SPRINT_FROM ? `2 hours, from ${GROWTH_SPRI
 export const PRICE_LINE =
   "Priced by the value we agree to deliver and the time it takes. You'll know the price before any paid work starts.";
 
-export const stats: Stat[] = [
-  { value: "25", label: "experts" },
-  { value: "50", label: "clients" },
-];
+export const EXPERT_COUNT = 25;
+export const CLIENT_COUNT = 50;
 
 export const clientLogos: ClientLogo[] = [
   { name: "Global Ecovillage Network", logo: genLogo },
@@ -76,7 +86,7 @@ export const partners: Partner[] = [
   { name: "Yotta", line: "Sovereign cloud and AI infrastructure in India.", href: "/partner/yotta", logo: yottaLogo },
   { name: "AiSensy", line: "Official WhatsApp Business platform for campaigns and replies.", href: "/partner/aisensy", logo: aisensyLogo },
   { name: "TeamTrace", line: "Projects, time tracking and team capacity in one place.", href: "/partner/teamtrace", logo: teamtraceLogo },
-  { name: "E31", line: "Czar, a private AI appliance that runs on your own network.", href: "/e31-czar-secure-ai-appliance", logo: e31Logo },
+  { name: "Element 31", line: "Czar, a private AI appliance that runs on your own network.", href: "/e31-czar-secure-ai-appliance", logo: e31Logo },
 ];
 
 export const studios: Studio[] = [
@@ -86,9 +96,8 @@ export const studios: Studio[] = [
     altName: "Leadership Vision",
     question: "Where are we going?",
     line: "Strategy, milestones and the problems worth solving.",
-    weDo: "An ongoing thinking partner on short and long term plans, strategy, milestones, problems to solve and target audiences.",
+    weDo: "Think alongside your leaders on plans, strategy, milestones, problems to solve and who to serve.",
     youGet: "A living strategy and milestone map.",
-    accent: "blue",
     related: [{ label: "Growth Operating System", href: "/services/growth-operating-system" }],
   },
   {
@@ -97,18 +106,16 @@ export const studios: Studio[] = [
     altName: "Customer Product",
     question: "What do we offer, and to whom?",
     line: "Offers shaped around real customer problems.",
-    weDo: "Specific offerings for specific audiences, built from real problems and opportunities, through research, design thinking and MVPs.",
+    weDo: "Shape specific offers for specific people, from real problems, through research, design thinking and MVPs.",
     youGet: "Offers tested with real customers.",
-    accent: "green",
   },
   {
     slug: "story",
     name: "Story Studio",
     question: "Why should anyone care?",
     line: "Brand, content and visual communication.",
-    weDo: "Brand, content and visual communication across web, social and video.",
-    youGet: "One brand voice and a steady content engine.",
-    accent: "orange",
+    weDo: "Brand, content and design across your website, social media and video.",
+    youGet: "One brand voice and a steady flow of content.",
     related: [{ label: "Instagram Brand Story", href: "/services/instagram-brand-story" }],
   },
   {
@@ -116,9 +123,8 @@ export const studios: Studio[] = [
     name: "Revenue Studio",
     question: "How does it become money?",
     line: "Campaigns, sales and partnerships.",
-    weDo: "Campaigns, sales, WhatsApp, performance marketing and partnerships.",
+    weDo: "Campaigns, sales follow-up, WhatsApp, performance marketing and partnerships.",
     youGet: "A pipeline you can measure.",
-    accent: "yellow",
     related: [
       { label: "WhatsApp Growth Engine", href: "/services/whatsapp-growth-engine" },
       { label: "Performance Marketing", href: "/services/performance-marketing" },
@@ -127,16 +133,16 @@ export const studios: Studio[] = [
 ];
 
 export const engine: EngineItem[] = [
-  { name: "Central Memory" },
+  { name: "Central Memory", href: "/studio#memory" },
   { name: "Research" },
   { name: "Data" },
   { name: "Process", href: "/services/growth-operating-system" },
-  { name: "Project Management" },
+  { name: "Project management", href: "/partner/teamtrace" },
   { name: "HR" },
-  { name: "Operations (delivery and automation)", href: "/services/zoho-business-operating-system" },
+  { name: "Operations and automation", href: "/services/zoho-business-operating-system" },
   { name: "Finance" },
-  { name: "Tech and AI" },
-  { name: "Content and Visual production", href: "/services/instagram-brand-story" },
+  { name: "Tech and AI", href: "/ai-agents" },
+  { name: "Content and visuals", href: "/services/instagram-brand-story" },
 ];
 
 export const stories: Story[] = [
@@ -157,13 +163,15 @@ export const stories: Story[] = [
   },
 ];
 
-/** With none published, the home section and the "Stories" link are hidden too. */
+/** With none published, the home section and the "Stories" links are hidden too. */
 export const publishedStories = stories.filter((s) => !s.isPlaceholder);
 
 export const team: TeamMember[] = [
   {
     name: "Happy Ajay",
+    called: "Ajay",
     role: "Lead Accelerator",
+    line: "Founder of 10xGrowth. Growth systems, revenue strategy and going to market.",
     group: "lead",
     photo: ceoImage,
     linkedin: "https://www.linkedin.com/in/happyajay/",
@@ -172,6 +180,7 @@ export const team: TeamMember[] = [
   {
     name: "David Wittenberg",
     role: "Chief Innovation Officer",
+    line: "More than 50 years in innovation, strategy and leadership.",
     group: "lead",
     photo: davidImage,
     linkedin: "https://www.linkedin.com/in/davidfwittenberg/",
@@ -180,6 +189,7 @@ export const team: TeamMember[] = [
   {
     name: "Parth Shah",
     role: "Lead Accelerator, Performance Marketing",
+    line: "Paid ads, content, search and conversion, planned together.",
     group: "lead",
     photo: parthImage,
     linkedin: "https://www.linkedin.com/in/paarth-shah-626b6387",
@@ -188,20 +198,23 @@ export const team: TeamMember[] = [
   {
     name: "Lavanya Pathak",
     role: "Lead Accelerator, Brand & Design",
+    line: "Brand identity, packaging, campaigns and websites.",
     group: "lead",
     photo: lavanyaImage,
     profile: "/Lavanya-Pathak",
   },
   {
     name: "Santosh Pawaskar",
-    role: "Zoho",
+    role: "Zoho specialist",
+    line: "Leads Zoho delivery: CRM, custom apps, websites and online stores.",
     group: "specialist",
     photo: santoshImage,
     profile: "/Santosh-Pawaskar",
   },
   {
     name: "Karan Grover",
-    role: "Zoho and WhatsApp",
+    role: "Zoho and WhatsApp specialist",
+    line: "Zoho CRM, Zoho One and the WhatsApp Business API.",
     group: "specialist",
     photo: karanImage,
     linkedin: "https://www.linkedin.com/in/karangrover04/",
@@ -210,13 +223,15 @@ export const team: TeamMember[] = [
   {
     name: "Arnab Som",
     role: "AI Forward Deployed Engineer",
+    line: "AI assistants, AI calling, portals and cloud.",
     group: "specialist",
     photo: arnabImage,
     profile: "/Arnab-Som",
   },
   {
     name: "Spandana Reddy",
-    role: "Instagram growth",
+    role: "Instagram specialist",
+    line: "Personal brands, content and community on Instagram.",
     group: "specialist",
     photo: spandanaImage,
     profile: "/Spandana-Reddy",

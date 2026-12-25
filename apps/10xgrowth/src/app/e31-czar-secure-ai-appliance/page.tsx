@@ -1,32 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import E31Czar from "@/views/E31Czar";
-import { E31_APPLIANCE_IMAGE, E31_LOGO, E31_URL, e31Faqs } from "@/components/e31/content";
-
-const display = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "opsz"],
-  variable: "--font-e31-display",
-  display: "swap",
-});
-
-const body = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-e31-body",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-e31-mono",
-  display: "swap",
-});
+import { E31_APPLIANCE_IMAGE, E31_LOGO, E31_URL, e31Faqs, e31Hero } from "@/content/e31";
+import { SITE_URL } from "@/content/shared";
 
 const title = "Czar Secure AI Appliance by Element 31 | 10xGrowth";
 const description =
-  "Run AI on your own premises and cut AI spend by up to 82.4%. Czar by Element 31 is a sealed, air-gap capable AI appliance for BFSI and large enterprises in India, brought to you by 10xGrowth.";
+  "Run AI on your own premises and cut AI spend by up to 82.4%. Czar by Element 31 is a sealed, air-gap capable AI appliance for BFSI and large enterprises.";
+const shareDescription =
+  "Czar by Element 31: private, air-gap capable AI on hardware you own. A listed financial services firm cut its AI bill by 82.4%.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -47,21 +28,19 @@ export const metadata: Metadata = {
   openGraph: {
     url: E31_URL,
     type: "website",
-    title: "Your AI, kept close. Your bills, kept small.",
-    description:
-      "Czar by Element 31: private, air-gap capable AI on hardware you own. A listed financial services firm cut its AI bill by 82.4%.",
+    title: e31Hero.h1.join(" "),
+    description: shareDescription,
     images: [{ url: E31_APPLIANCE_IMAGE, width: 1024, height: 1024, alt: "Czar secure AI appliance by Element 31" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Your AI, kept close. Your bills, kept small.",
-    description:
-      "Czar by Element 31: private, air-gap capable AI on hardware you own. A listed financial services firm cut its AI bill by 82.4%.",
+    title: e31Hero.h1.join(" "),
+    description: shareDescription,
     images: [E31_APPLIANCE_IMAGE],
   },
 };
 
-const jsonLd = [
+const schema = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -71,15 +50,15 @@ const jsonLd = [
     about: {
       "@type": "Product",
       name: "Czar Secure AI Appliance",
-      image: `https://10xgrowth.com${E31_APPLIANCE_IMAGE}`,
+      image: `${SITE_URL}${E31_APPLIANCE_IMAGE}`,
       description:
         "A sealed, tamper-evident AI appliance that runs your models and data on hardware you own, fully air-gapped or connected only to systems you already secure.",
-      brand: { "@type": "Brand", name: "Element 31", logo: `https://10xgrowth.com${E31_LOGO}`, url: "https://e31.io" },
+      brand: { "@type": "Brand", name: "Element 31", logo: `${SITE_URL}${E31_LOGO}`, url: "https://e31.io" },
     },
     provider: {
       "@type": "Organization",
       name: "10xGrowth",
-      url: "https://10xgrowth.com",
+      url: SITE_URL,
       contactPoint: {
         "@type": "ContactPoint",
         name: "Karan Grover",
@@ -101,10 +80,5 @@ const jsonLd = [
 ];
 
 export default function Page() {
-  return (
-    <div className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <E31Czar />
-    </div>
-  );
+  return <E31Czar schema={schema} />;
 }

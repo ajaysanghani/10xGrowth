@@ -1,25 +1,29 @@
-import type { PageMeta, Step, Studio } from "./types";
+import type { FitPair, PageMeta, Step, Studio } from "./types";
 import { growthSprintTag } from "./shared";
 
 export interface StudioPageContent {
   meta: PageMeta;
   intro: string;
+  fit: FitPair[];
   deliverables: string[];
   sprint: string;
   quarter: string;
   engine: string[];
 }
 
-// Copy drafted from the brief's studio descriptions; review before launch.
 export const studioPages: Record<Studio["slug"], StudioPageContent> = {
   vision: {
     meta: {
-      title: "Vision Studio: Strategy and Milestones | 10xGrowth Studio",
+      title: "Vision Studio: Strategy and Milestones | Studio on Demand",
       description:
-        "An ongoing thinking partner for your plans, strategy, milestones and the problems worth solving. Led by one Lead Accelerator. Start with a free Discovery Meet.",
+        "A thinking partner for your leaders on plans, strategy, milestones and the problems worth solving. Start with a free Discovery Meet.",
       path: "/studio/vision",
     },
-    intro: "Leadership Vision. A thinking partner who stays with you, so the plan keeps up with the business.",
+    intro: "A thinking partner who stays with your leaders, so the plan keeps up with the business.",
+    fit: [
+      { bring: "The ambition, the numbers and the final say", add: "A thinking partner who asks the awkward questions" },
+      { bring: "What your people see every day", add: "Research on the market, and a plan that fits on one page" },
+    ],
     deliverables: [
       "A one-page strategy the whole team can read.",
       "Milestones for the next quarter and the next year.",
@@ -31,12 +35,16 @@ export const studioPages: Record<Studio["slug"], StudioPageContent> = {
   },
   product: {
     meta: {
-      title: "Product Studio: Offers Built on Real Problems | 10xGrowth Studio",
+      title: "Product Studio: Offers Built on Real Problems | Studio on Demand",
       description:
         "Specific offerings for specific audiences, built from real problems through research, design thinking and MVPs. Start with a free Discovery Meet.",
       path: "/studio/product",
     },
-    intro: "Customer Product. Offers that start from a real customer problem, not from a feature list.",
+    intro: "Offers that start from a real customer problem.",
+    fit: [
+      { bring: "What you know about your customers", add: "Research and design thinking to find the problem worth solving" },
+      { bring: "The people who make and deliver it", add: "A small version, tested with real buyers before you build the rest" },
+    ],
     deliverables: [
       "Customer problems ranked by how much they matter.",
       "Offers shaped for specific audiences.",
@@ -48,43 +56,51 @@ export const studioPages: Record<Studio["slug"], StudioPageContent> = {
   },
   story: {
     meta: {
-      title: "Story Studio: Brand, Content and Visuals | 10xGrowth Studio",
+      title: "Story Studio: Brand, Content and Visuals | Studio on Demand",
       description:
-        "Brand, content and visual communication across web, social and video. One brand voice and a steady content engine. Start with a free Discovery Meet.",
+        "Brand, content and design across web, social and video, made with your own people. Start with a free Discovery Meet.",
       path: "/studio/story",
     },
     intro: "The reason people should care, told the same way everywhere you show up.",
+    fit: [
+      { bring: "The facts, the people and the pictures only you have", add: "A clear voice, design and video" },
+      { bring: "Someone to say yes or no", add: "A calendar, and the weekly work of keeping it going" },
+    ],
     deliverables: [
       "A brand voice and messaging guide.",
       "A content calendar across web, social and video.",
       "Visual assets your team can reuse.",
     ],
     sprint: "Two hours to find the one story you want to be known for and the channels that will carry it.",
-    quarter: "A steady content engine: plans, writing, design and video, published and measured every week.",
-    engine: ["Content and Visual production", "Central Memory", "Tech and AI"],
+    quarter: "Plans, writing, design and video, published and measured every week with your team.",
+    engine: ["Content and visuals", "Central Memory", "Tech and AI"],
   },
   revenue: {
     meta: {
-      title: "Revenue Studio: Campaigns, Sales and Partnerships | 10xGrowth Studio",
+      title: "Revenue Studio: Campaigns and Sales | Studio on Demand",
       description:
         "Campaigns, sales, WhatsApp, performance marketing and partnerships, built into a pipeline you can measure. Start with a free Discovery Meet.",
       path: "/studio/revenue",
     },
     intro: "Where the plan, the offer and the story turn into money you can count.",
+    fit: [
+      { bring: "The offer and the relationships", add: "Campaigns that bring in the right people" },
+      { bring: "Your sales team", add: "Follow-ups that go out on time, and a pipeline everyone can read" },
+    ],
     deliverables: [
       "Campaigns across WhatsApp, search and social.",
       "A sales process with clear stages and follow-ups.",
       "A pipeline dashboard you can check every week.",
     ],
     sprint: "Two hours to map where leads come from today and the one campaign worth running next.",
-    quarter: "Campaigns live, a sales process in place and a weekly pipeline review with your Lead Accelerator.",
-    engine: ["Data", "Process", "Operations (delivery and automation)"],
+    quarter: "Campaigns live, a sales process your team follows and a weekly pipeline review with your Lead Accelerator.",
+    engine: ["Data", "Process", "Operations and automation"],
   },
 };
 
 export function studioPageSteps(page: StudioPageContent): Step[] {
   return [
-    { title: "Discovery Meet", tag: "Free", line: "One or more conversations to understand where you are and where you want to go." },
+    { title: "Discovery Meet", tag: "Free", line: "We ask what your team does well and where it's stretched." },
     { title: "Growth Sprint", tag: growthSprintTag, line: page.sprint },
     { title: "Quarterly Project", tag: "3 months minimum", line: page.quarter },
   ];

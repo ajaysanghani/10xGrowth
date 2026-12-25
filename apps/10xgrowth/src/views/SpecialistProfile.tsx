@@ -1,14 +1,13 @@
 import Image from "next/image";
-import { Linkedin } from "lucide-react";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { CtaBand } from "@/components/studio/sections";
-import { Band, PrimaryButton, SectionHeading, TextLink } from "@/components/studio/primitives";
+import { IntroVideo } from "@/components/site/IntroVideo";
+import { ClosingBand } from "@/components/site/ClosingBand";
+import { IconList } from "@/components/site/Lists";
+import { Shell } from "@/components/site/Shell";
+import { Band, ButtonLink, Heading, OutsideLink, Page, TextLink } from "@/components/site/ui";
 import { SITE_URL, discoveryMeet } from "@/content/shared";
 import type { Specialist } from "@/content/specialists";
-import { jsonLd } from "@/lib/json-ld";
 
-/** One profile layout for every specialist; the copy lives in content/specialists.ts. */
+/** One profile layout for everyone; the copy lives in content/specialists.ts. */
 export default function SpecialistProfile({ person }: { person: Specialist }) {
   const schema = {
     "@context": "https://schema.org",
@@ -19,100 +18,105 @@ export default function SpecialistProfile({ person }: { person: Specialist }) {
     worksFor: { "@type": "Organization", name: "10xGrowth", url: SITE_URL },
     ...(person.linkedin && { sameAs: [person.linkedin] }),
   };
+  const talk = `Talk to ${person.firstName}`;
+  const withVideo = person.expertise.some((e) => e.video);
+  const projects = person.projects ?? (person.work ? [person.work] : []);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-      <Navigation />
-      <main>
-        <section aria-labelledby="profile-name" className="bg-white pb-16 pt-28 md:pb-24 md:pt-36">
-          <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 px-4 sm:px-6 md:flex-row md:items-start md:gap-14 lg:px-8">
-            <div className="relative aspect-square w-64 flex-shrink-0 overflow-hidden rounded-3xl shadow-xl md:w-1/3">
-              <Image
-                src={person.photo}
-                alt={person.name}
-                fill
-                priority
-                sizes="(max-width: 767px) 256px, 400px"
-                className="object-cover object-top"
-              />
+    <Shell schema={schema} phoneCta={{ ...discoveryMeet, label: talk }}>
+      <section aria-labelledby="profile-name" className="bg-mist pb-14 pt-28 md:pb-20 md:pt-36">
+        <Page className="grid items-start gap-x-16 gap-y-10 md:grid-cols-[minmax(0,22rem)_1fr]">
+          {/* On this site people are the dots, so a line draws itself around the portrait. */}
+          <div className="draws relative w-44 md:mt-2 md:w-full">
+            <Image
+              src={person.photo}
+              alt={person.name}
+              priority
+              sizes="(max-width: 767px) 176px, 352px"
+              className="aspect-square w-full rounded-full object-cover object-top"
+            />
+            <svg viewBox="0 0 412 412" aria-hidden="true" className="absolute -inset-[6%] h-[112%] w-[112%] -rotate-90">
+              <circle cx={206} cy={206} r={200} pathLength={1} className="kolam-line" data-strand="experts" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="profile-name" className="text-[clamp(2.4rem,5vw,3.9rem)] leading-[1.04]">
+              {person.name}
+            </h1>
+            <p className="mt-3 text-xl font-semibold">{person.title}</p>
+            {person.tagline && <p className="mt-4 max-w-[56ch] text-xl leading-relaxed">{person.tagline}</p>}
+            <div className="mt-6 max-w-[64ch] space-y-4 text-lg leading-relaxed text-soft">
+              {person.bio.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
-            <div className="w-full md:flex-1">
-              <h1 id="profile-name" className="font-display text-4xl font-bold leading-tight text-foreground md:text-6xl">
-                {person.name}
-              </h1>
-              <p className="mt-3 text-lg font-bold uppercase tracking-wider text-[#1976d2] md:text-xl">{person.title}</p>
-              {person.tagline && <p className="mt-4 text-lg font-medium text-foreground">{person.tagline}</p>}
-              <div className="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-slate-600">
-                {person.bio.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-                <PrimaryButton link={{ ...discoveryMeet, label: `Talk to ${person.firstName}` }} />
-                {person.linkedin && (
-                  <a
-                    href={person.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#1976d2] hover:underline"
-                  >
-                    <Linkedin size={18} aria-hidden="true" />
-                    LinkedIn
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                )}
-              </div>
+            <div data-cta-zone="" className="mt-8 flex flex-col items-start gap-x-6 gap-y-3 sm:flex-row sm:items-center">
+              {person.whatsappHref ? (
+                <a href={person.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-genda">
+                  {talk}
+                  <span className="sr-only">on WhatsApp (opens in a new tab)</span>
+                </a>
+              ) : (
+                <ButtonLink link={{ ...discoveryMeet, label: talk }} />
+              )}
+              {person.linkedin && <OutsideLink link={{ label: "LinkedIn profile", href: person.linkedin }} />}
             </div>
           </div>
-        </section>
+        </Page>
+      </section>
 
-        <Band tone="tint" labelledBy="expertise-heading">
-          <SectionHeading id="expertise-heading">Areas of expertise</SectionHeading>
-          <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {person.expertise.map(({ title, icon: Icon, description }) => (
-              <li key={title} className="rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
-                <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#1976d2]">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <h3 className="text-xl font-bold">{title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-slate-600">{description}</p>
+      <Band labelledBy="expertise-heading">
+        <Heading id="expertise-heading">What {person.firstName} can add</Heading>
+        {withVideo ? (
+          <ul className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2">
+            {person.expertise.map((e) => (
+              <li key={e.title} className="grid gap-5 sm:grid-cols-[11rem_1fr]">
+                {e.video && <IntroVideo src={e.video} poster={person.photo.src} label={`${person.firstName} on ${e.title.toLowerCase()}`} className="aspect-[4/5]" />}
+                <div>
+                  <h3 className="text-2xl leading-snug">{e.title}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-soft">{e.description}</p>
+                </div>
               </li>
             ))}
           </ul>
-          <TextLink link={person.service} className="mt-8" />
+        ) : (
+          <IconList items={person.expertise.map(({ title, icon, description }) => ({ title, icon, line: description }))} />
+        )}
+      </Band>
+
+      {projects.length > 0 && (
+        <Band tone="mist" labelledBy="work-heading">
+          <Heading id="work-heading">Selected work</Heading>
+          {person.projectsNote && <p className="mt-4 text-lg text-soft">{person.projectsNote}</p>}
+          <ul className="mt-10 grid gap-x-14 md:grid-cols-2">
+            {projects.map((p) => (
+              <li key={p.title} className="border-t border-rule py-6">
+                <p className="text-base font-semibold text-soft">{p.label}</p>
+                <h3 className="mt-1 text-xl leading-snug">{p.title}</h3>
+                <p className="mt-1.5 max-w-[56ch] text-lg leading-relaxed text-soft">{p.description}</p>
+              </li>
+            ))}
+          </ul>
+          {person.work && <TextLink link={person.work.link} className="mt-2" />}
         </Band>
+      )}
 
-        {person.work && (
-          <Band tone="white" labelledBy="work-heading">
-            <SectionHeading id="work-heading">Selected work</SectionHeading>
-            <div className="mt-10 max-w-3xl rounded-3xl border border-border bg-white p-8 shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-widest text-slate-600">{person.work.label}</p>
-              <h3 className="mt-2 font-display text-2xl font-bold">{person.work.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">{person.work.description}</p>
-              <TextLink link={person.work.link} className="mt-4" />
-            </div>
-          </Band>
-        )}
+      <Band labelledBy="more-heading" className="py-12 md:py-14">
+        <div className="grid gap-x-16 gap-y-4 md:grid-cols-[1fr_1.4fr]">
+          <h2 id="more-heading" className="text-[1.75rem] leading-tight">
+            More about this work
+          </h2>
+          <ul className="space-y-1">
+            {person.links.map((link) => (
+              <li key={link.href}>
+                <TextLink link={link} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Band>
 
-        {person.projects && (
-          <Band tone="white" labelledBy="projects-heading">
-            <SectionHeading id="projects-heading">Selected work</SectionHeading>
-            <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {person.projects.map((p) => (
-                <li key={p.title} className="rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
-                  <p className="text-sm font-semibold uppercase tracking-widest text-slate-600">{p.label}</p>
-                  <h3 className="mt-2 text-xl font-bold">{p.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-600">{p.description}</p>
-                </li>
-              ))}
-            </ul>
-          </Band>
-        )}
-
-        <CtaBand cta={{ ...person.cta, primary: discoveryMeet }} />
-      </main>
-      <Footer />
-    </div>
+      <ClosingBand cta={{ ...person.cta, primary: discoveryMeet }} />
+    </Shell>
   );
 }

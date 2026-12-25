@@ -1,28 +1,17 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { Additions } from "@/components/home/Additions";
+import { GapFinder } from "@/components/home/GapFinder";
+import { Hero } from "@/components/home/Hero";
+import { JoinBand } from "@/components/home/JoinBand";
 import { ContactSection } from "@/components/sections/ContactSection";
-import {
-  AudienceCards,
-  PageHero,
-  PartnersBand,
-  ProofStrip,
-  StepTrack,
-  StoryCards,
-  StudioCardsCompact,
-  TeamGrid,
-} from "@/components/studio/sections";
-import { MobileCtaBar } from "@/components/studio/MobileCtaBar";
-import { Band, SectionHeading } from "@/components/studio/primitives";
-import {
-  homeAudiences,
-  homeHero,
-  homeMeta,
-  homeSteps,
-  homeStoriesHeading,
-  homeStudios,
-  homeTeamHeading,
-} from "@/content/home";
-import { CONTACT_EMAIL, SITE_URL, publishedStories } from "@/content/shared";
+import { FitPairs } from "@/components/site/FitPairs";
+import { MobileCtaBar } from "@/components/site/MobileCtaBar";
+import { LogoWall, Stories } from "@/components/site/Proof";
+import { StepTrack } from "@/components/site/StepTrack";
+import { Band, Heading, Intro } from "@/components/site/ui";
+import { homeAudiences, homeMeta, homeSteps } from "@/content/home";
+import { CLIENT_COUNT, CONTACT_EMAIL, EXPERT_COUNT, SITE_URL, discoveryMeet, publishedStories } from "@/content/shared";
 import { jsonLd } from "@/lib/json-ld";
 
 const organizationSchema = {
@@ -46,39 +35,43 @@ const homeSchema = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(homeSchema) }} />
-      <Navigation />
-      <main>
-        <PageHero hero={homeHero} />
-        <AudienceCards
-          heading={homeAudiences.heading}
-          items={homeAudiences.items}
-          footerLink={homeAudiences.footerLink}
-        />
-        <ProofStrip />
-        <PartnersBand />
-        <StudioCardsCompact {...homeStudios} />
-        <Band tone="tint" id="how-it-works" labelledBy="steps-heading">
-          <SectionHeading id="steps-heading">{homeSteps.heading}</SectionHeading>
-          <div className="mt-12">
-            <StepTrack steps={homeSteps.items} />
-          </div>
-          <p className="mt-10 text-lg font-medium text-slate-700">{homeSteps.priceLine}</p>
+      <Navigation onDark />
+      <main id="main">
+        <Hero />
+        <GapFinder />
+        <Additions />
+
+        <Band tone="mist" labelledBy="audiences-heading">
+          <Heading id="audiences-heading">{homeAudiences.heading}</Heading>
+          <Intro>{homeAudiences.intro}</Intro>
+          <FitPairs pairs={homeAudiences.pairs} />
         </Band>
-        {publishedStories.length > 0 && (
-          <Band tone="white" id="stories" labelledBy="stories-heading">
-            <SectionHeading id="stories-heading">{homeStoriesHeading}</SectionHeading>
-            <div className="mt-10">
-              <StoryCards />
+
+        <Band id="how-it-works" labelledBy="steps-heading">
+          <Heading id="steps-heading">{homeSteps.heading}</Heading>
+          <StepTrack steps={homeSteps.items} className="mt-12" />
+          <p className="mt-12 max-w-[60ch] text-xl leading-relaxed">{homeSteps.priceLine}</p>
+        </Band>
+
+        <Band tone="mist" id="stories" labelledBy="proof-heading">
+          <Heading id="proof-heading">
+            Trusted by {CLIENT_COUNT} clients, with {EXPERT_COUNT} experts to call on
+          </Heading>
+          <LogoWall className="mt-12" />
+          {publishedStories.length > 0 && (
+            <div className="mt-16 border-t border-rule pt-14">
+              <Stories />
             </div>
-          </Band>
-        )}
-        <TeamGrid heading={homeTeamHeading} tone={publishedStories.length > 0 ? "tint" : "white"} />
+          )}
+        </Band>
+
+        <JoinBand />
         <ContactSection />
       </main>
       <Footer />
-      <MobileCtaBar link={{ label: homeHero.cta.label, href: "#contact" }} />
-    </div>
+      <MobileCtaBar link={{ ...discoveryMeet, href: "#contact" }} />
+    </>
   );
 }

@@ -1,221 +1,201 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useRef } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useAppConfig } from "@platform/config";
-import { DISCOVERY_MEET_LABEL } from "@/content/shared";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { cn } from "@platform/ui";
+import logo from "@/assets/logo.png";
+import logoOnDark from "@/assets/logo-on-dark.png";
+import { StrandMark } from "@/components/brand/Kolam";
+import { navLinks } from "@/content/nav";
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, DISCOVERY_MEET_LABEL, WHATSAPP_HREF, additions } from "@/content/shared";
 
-// These pages show a sticky bottom CTA bar on mobile instead of the header button.
-const mobileCtaBarPages = ["/", "/studio"];
+/** Pages with their own enquiry form keep the visitor there, so the enquiry says where it came from. */
+function contactHref(pathname: string) {
+  return pathname === "/" || pathname.startsWith("/partner/") ? "#contact" : "/#contact";
+}
 
-const darkHeroPages = [
-  "/David-Innovation-Strategy-Leadership",
-  "/Happy-Ajay-Growth-Systems",
-  "/Karan-Zoho-Whatsapp",
-  "/services/growth-operating-system",
-  "/services/zoho-business-operating-system",
-  "/services/performance-marketing",
-];
+/** `onDark` is for pages that open on an indigo ground. */
+export function Navigation({ onDark = false }: { onDark?: boolean }) {
+  const pathname = usePathname() ?? "/";
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const sheetButtonRef = useRef<HTMLButtonElement>(null);
 
-export function Navigation() {
-  const appConfig = useAppConfig();
-  const navLinks = appConfig.navLinks.map((link) => ({
-    name: link.label,
-    href: link.href,
-    type: link.href.startsWith("/#") ? "hash" : /^(mailto:|https?:)/.test(link.href) ? "external" : "route",
-  }));
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const { scrollY } = useScroll();
-  const pathname = usePathname();
-  const router = useRouter();
-  const pendingHashRef = useRef<string | null>(null);
-
-  const isDarkHeroPage = darkHeroPages.includes(pathname ?? "");
-  const hasMobileCtaBar = mobileCtaBarPages.includes(pathname ?? "") || /^\/(studio|partner)\//.test(pathname ?? "");
-  const isPartnerPage = (pathname ?? "").startsWith("/partner/");
-
-  // Partner pages have their own form, so enquiries keep the partner name.
-  const openContact = () => {
-    if (isPartnerPage) {
-      setIsMobileOpen(false);
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      handleNavClick("/#contact", "hash");
-    }
-  };
-
-  // Scroll to a hash after route change settles
   useEffect(() => {
-    const handleHashScroll = () => {
-      const hash = pendingHashRef.current || window.location.hash;
-      if (hash) {
-        const id = hash.replace("#", "");
-        const element = document.getElementById(id);
-        if (element) {
-          // Delay slightly to ensure layout has settled (especially for motion components)
-          setTimeout(() => {
-            element.scrollIntoView({ behavior: "smooth" });
-            pendingHashRef.current = null;
-          }, 100);
-        }
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    handleHashScroll();
+  useEffect(() => {
+    setMenuOpen(false);
+    setSheetOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (!menuOpen && !sheetOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (menuOpen) menuRef.current?.querySelector("button")?.focus();
+      if (sheetOpen) sheetButtonRef.current?.focus();
+      setMenuOpen(false);
+      setSheetOpen(false);
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen, sheetOpen]);
 
-  const headerBackground = useTransform(
-    scrollY,
-    [0, 50],
-    ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0.8)"]
-  );
-  const headerBackdrop = useTransform(scrollY, [0, 50], ["blur(0px)", "blur(12px)"]);
-  const headerShadow = useTransform(
-    scrollY,
-    [0, 50],
-    ["none", "0 4px 6px -1px rgba(0, 0, 0, 0.05)"]
-  );
+  // The page behind the phone menu stays still.
+  useEffect(() => {
+    document.documentElement.style.overflow = sheetOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [sheetOpen]);
 
-  const handleNavClick = (href: string, type: string) => {
-    setIsMobileOpen(false);
-
-    if (type === "external") {
-      window.location.href = href;
-    } else if (type === "route") {
-      router.push(href);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      const hash = href.replace("/", "");
-      if (pathname !== "/") {
-        pendingHashRef.current = hash;
-        router.push("/");
-      } else {
-        document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
+  const light = onDark && !scrolled && !sheetOpen;
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const inMenu = additions.some((a) => isCurrent(a.href));
+  const linkClass = (current: boolean) =>
+    cn(
+      "inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium decoration-genda decoration-[3px] underline-offset-8 hover:underline",
+      current && "underline",
+    );
 
   return (
-    <motion.header
-      style={{
-        backgroundColor: headerBackground,
-        backdropFilter: headerBackdrop,
-        boxShadow: headerShadow,
-      }}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent"
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        light ? "on-indigo text-white" : "text-ink",
+        scrolled || sheetOpen ? "bg-white shadow-[0_1px_0_hsl(var(--rule))]" : "bg-transparent",
+      )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <div
-            className="flex-shrink-0 flex items-center cursor-pointer"
-            onClick={() => router.push("/")}
-          >
-            {appConfig.logo && (
-              <Image src={appConfig.logo} alt={appConfig.name} height={40} className="h-10 w-auto" />
-            )}
-          </div>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-4 focus:z-10 focus:rounded-full focus:bg-white focus:px-5 focus:py-2 focus:text-ink"
+      >
+        Skip to content
+      </a>
+      <div className="mx-auto flex h-20 w-full max-w-page items-center justify-between gap-6 px-5 sm:px-8">
+        <Link href="/" aria-label="10xGrowth home" className="flex-shrink-0">
+          <Image src={light ? logoOnDark : logo} alt="10xGrowth" height={42} priority className="h-[42px] w-auto" />
+        </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => {
-              const isActive = link.href === "/" 
-                ? pathname === "/" 
-                : pathname === link.href || pathname?.startsWith(link.href + "/");
-              
-              return (
-                <button
-                  key={link.name}
-                  onClick={() => handleNavClick(link.href, link.type)}
-                  suppressHydrationWarning
-                  className={`relative text-sm font-medium transition-colors group ${isActive
-                      ? "text-[hsl(var(--blue-tech))]"
-                      : isScrolled || !isDarkHeroPage
-                        ? "text-foreground/80 hover:text-[hsl(var(--blue-tech))]"
-                        : "text-white hover:text-[hsl(var(--blue-tech))]"
-                    }`}
-                >
-                  {link.name}
-                  <span
-                    className={`absolute -bottom-1 left-0 h-0.5 bg-[hsl(var(--blue-tech))] transition-all ${isActive ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
-                  />
-                </button>
-              );
-            })}
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          <div ref={menuRef} className="relative" onMouseLeave={() => setMenuOpen(false)}>
             <button
-              onClick={openContact}
-              suppressHydrationWarning
-              className="rounded-full bg-[#1976d2] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-[#1976d2]/90 hover:shadow-lg"
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="what-we-add"
+              // Pointers already open it on hover, so only the keyboard toggles.
+              onClick={(event) => setMenuOpen((open) => (event.detail === 0 ? !open : true))}
+              onMouseEnter={() => setMenuOpen(true)}
+              className={linkClass(inMenu)}
             >
-              {DISCOVERY_MEET_LABEL}
+              What we add
+              <ChevronDown size={18} aria-hidden="true" className={cn("transition-transform duration-200", menuOpen && "rotate-180")} />
             </button>
+            <div id="what-we-add" hidden={!menuOpen} className="absolute left-1/2 top-full w-[27rem] -translate-x-1/2 pt-3">
+              <ul className="rounded-2xl bg-white p-3 text-ink shadow-[0_24px_60px_-20px_rgb(22_28_59/0.45)] ring-1 ring-rule">
+                {additions.map((a) => (
+                  <li key={a.href}>
+                    <Link
+                      href={a.href}
+                      aria-current={isCurrent(a.href) ? "page" : undefined}
+                      className="flex items-center gap-4 rounded-xl px-3 py-3 hover:bg-mist aria-[current=page]:bg-mist"
+                    >
+                      <StrandMark strand={a.strand} />
+                      <span>
+                        <span className="block text-lg font-semibold leading-snug">{a.name}</span>
+                        <span className="block text-base leading-snug text-soft">{a.short}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} className={linkClass(isCurrent(link.href))}>
+              {link.label}
+            </Link>
+          ))}
+          <Link href={contactHref(pathname)} className="btn btn-genda min-h-[46px] px-6 py-2 text-[17px]">
+            {DISCOVERY_MEET_LABEL}
+          </Link>
+        </nav>
 
-          {/* Mobile Controls */}
-          <div className="md:hidden flex items-center gap-3">
-            {!hasMobileCtaBar && (
-              <button
-                onClick={openContact}
-                suppressHydrationWarning
-                className="min-h-[44px] rounded-full bg-[#1976d2] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-blue-500/20"
-              >
-                {DISCOVERY_MEET_LABEL}
-              </button>
-            )}
-            <button
-              onClick={() => setIsMobileOpen(!isMobileOpen)}
-              suppressHydrationWarning
-              aria-label={isMobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMobileOpen}
-              className={`${isScrolled || !isDarkHeroPage ? "text-foreground" : "text-white"} p-2 relative z-[60]`}
-            >
-              {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
+        <button
+          ref={sheetButtonRef}
+          type="button"
+          onClick={() => setSheetOpen((open) => !open)}
+          aria-expanded={sheetOpen}
+          aria-controls="phone-menu"
+          className="-mr-2 inline-flex h-12 w-12 items-center justify-center lg:hidden"
+        >
+          {sheetOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+          <span className="sr-only">{sheetOpen ? "Close menu" : "Open menu"}</span>
+        </button>
       </div>
 
-      {/* Mobile Nav */}
-      <AnimatePresence>
-        {isMobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="md:hidden bg-background border-b border-border absolute w-full"
-          >
-            <div className="px-4 pt-2 pb-6 space-y-2 shadow-xl">
-              {navLinks.map((link) => {
-                const isActive = link.href === "/" 
-                  ? pathname === "/" 
-                  : pathname === link.href || pathname?.startsWith(link.href + "/");
-                return (
-                  <button
-                    key={link.name}
-                    onClick={() => handleNavClick(link.href, link.type)}
-                    suppressHydrationWarning
-                    className={`block w-full text-left px-3 py-4 text-base font-medium hover:bg-muted rounded-lg ${isActive ? "text-[hsl(var(--blue-tech))]" : "text-foreground"
-                      }`}
-                  >
-                    {link.name}
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {sheetOpen && (
+        <nav
+          id="phone-menu"
+          aria-label="Main"
+          className="fixed inset-x-0 bottom-0 top-20 z-50 overflow-y-auto bg-white px-5 pb-10 pt-2 text-ink sm:px-8 lg:hidden"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a")) setSheetOpen(false);
+          }}
+        >
+          <p className="pt-3 text-base text-soft">What we add to your team</p>
+          <ul className="mt-1">
+            {additions.map((a) => (
+              <li key={a.href}>
+                <Link href={a.href} className="flex items-center gap-4 border-b border-rule py-3.5">
+                  <StrandMark strand={a.strand} />
+                  <span>
+                    <span className="block text-xl font-semibold leading-snug">{a.name}</span>
+                    <span className="block text-base leading-snug text-soft">{a.short}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-4">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="flex min-h-[52px] items-center text-xl font-semibold">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href={contactHref(pathname)} className="btn btn-genda mt-6 w-full">
+            {DISCOVERY_MEET_LABEL}
+          </Link>
+          <p className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="link py-2">
+              Chat on WhatsApp
+            </a>
+            <a href={CONTACT_PHONE_HREF} className="link py-2">
+              {CONTACT_PHONE_DISPLAY}
+            </a>
+          </p>
+        </nav>
+      )}
+    </header>
   );
 }

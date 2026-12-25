@@ -12,7 +12,7 @@ pnpm dev                                                    # http://localhost:3
 
 ## Forms → Notion
 
-The contact, newsletter and E31 enquiry forms save each submission as a row in a Notion database.
+The contact, Join, newsletter and E31 enquiry forms save each submission as a row in a Notion database.
 
 1. Create a Notion database with these properties: **Name** (Title), **Email** (Email), **Phone** (Phone), **Type** (Select), **Message** (Text).
 2. Create an internal integration at <https://www.notion.so/profile/integrations> and copy its secret.

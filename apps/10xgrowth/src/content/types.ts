@@ -1,7 +1,8 @@
 import type { StaticImageData } from "next/image";
 import type { LucideIcon } from "lucide-react";
 
-export type Accent = "blue" | "green" | "orange" | "yellow";
+/** The four things 10xGrowth adds. Each has its own colour everywhere on the site. */
+export type Strand = "experts" | "systems" | "agents" | "studio";
 
 export interface LinkItem {
   label: string;
@@ -14,23 +15,20 @@ export interface PageMeta {
   path: string;
 }
 
-export interface HeroContent {
-  eyebrow: string;
-  h1: string;
-  sub: string;
-  cta: LinkItem;
-  link: LinkItem;
+export interface Addition {
+  strand: Strand;
+  name: string;
+  href: string;
+  /** One line for the menu. */
+  short: string;
 }
 
-export interface Audience {
-  title: string;
-  line: string;
-  icon: LucideIcon;
-}
-
-export interface Stat {
-  value: string;
-  label: string;
+/** "You bring" on the left, "We add" on the right. */
+export interface FitPair {
+  bring: string;
+  add: string;
+  /** Shown above the pair when each row is for a different kind of reader. */
+  label?: string;
 }
 
 export interface Partner {
@@ -54,7 +52,6 @@ export interface Studio {
   line: string;
   weDo: string;
   youGet: string;
-  accent: Accent;
   related?: LinkItem[];
 }
 
@@ -69,6 +66,17 @@ export interface Step {
   line?: string;
 }
 
+export interface IconCard {
+  title: string;
+  icon: LucideIcon;
+  line: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
 export interface Story {
   client: string;
   result: string;
@@ -81,7 +89,11 @@ export interface Story {
 
 export interface TeamMember {
   name: string;
+  /** What people call them, when it isn't the first word of the name. */
+  called?: string;
   role: string;
+  /** What they are good at, in one plain line. */
+  line: string;
   group: "lead" | "specialist";
   photo: StaticImageData;
   linkedin?: string;

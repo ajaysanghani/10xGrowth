@@ -23,13 +23,7 @@ export function useContact() {
 
       return response.json();
     },
-    onSuccess: () => {
-      toast({
-        title: "Message received!",
-        description: "We'll be in touch with you shortly.",
-        variant: "default",
-      });
-    },
+    // Each form replaces itself with a confirmation, so only failures need a toast.
     onError: (error: Error) => {
       toast({
         title: "Failed to send",

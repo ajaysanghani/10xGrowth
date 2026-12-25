@@ -1,35 +1,9 @@
-import type { Metadata } from "next";
-import ceoImage from "@/assets/ceo.jpeg";
-import AjayOfferings from "@/views/AjayOfferings";
+import Offerings from "@/views/Offerings";
+import { ajayOfferings } from "@/content/offerings";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Ajay's Offerings | Growth Systems, Revenue Strategy & GTM",
-  description:
-    "Explore Happy Ajay's offerings at 10xGrowth across growth systems, revenue strategy, go-to-market, and execution frameworks — delivered through coaching, training, and projects.",
-  alternates: { canonical: "https://10xgrowth.com/ajay-offerings" },
-  openGraph: {
-    url: "https://10xgrowth.com/ajay-offerings",
-    title: "Ajay's Offerings | Growth Systems & Revenue Strategy",
-    description:
-      "Explore Happy Ajay's offerings across growth systems, revenue strategy, go-to-market, and execution frameworks.",
-    images: [
-      {
-        url: ceoImage.src,
-        width: ceoImage.width,
-        height: ceoImage.height,
-        alt: "Happy Ajay",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Ajay's Offerings | Growth Systems & Revenue Strategy",
-    description:
-      "Explore Happy Ajay's offerings across growth systems, revenue strategy, go-to-market, and execution frameworks.",
-    images: [ceoImage.src],
-  },
-};
+export const metadata = pageMetadata(ajayOfferings.meta, { src: ajayOfferings.person.photo, alt: ajayOfferings.person.name });
 
 export default function Page() {
-  return <AjayOfferings />;
+  return <Offerings offerings={ajayOfferings} />;
 }

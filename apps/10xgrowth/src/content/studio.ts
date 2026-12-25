@@ -1,79 +1,65 @@
-import { Building2, HeartHandshake, Rocket, Sprout } from "lucide-react";
-import type { Audience, CtaContent, HeroContent, LadderStep, LinkItem, PageMeta, Step } from "./types";
+import type { CtaContent, FitPair, LadderStep, LinkItem, PageMeta, Step } from "./types";
 import { PRICE_LINE, discoveryMeet, growthSprintTag } from "./shared";
 
 export const studioMeta: PageMeta = {
-  title: "10xGrowth Studio: Vision, Product, Story and Revenue",
+  title: "Studio on Demand: Vision, Product, Story and Revenue | 10xGrowth",
   description:
-    "Plug in a growth studio led by one Lead Accelerator. Sprints and quarterly projects, priced by value. 25 experts, 50 clients.",
+    "Four studios your own team can call on for a two-hour sprint or a full quarter: vision, product, story and revenue. Start with a free Discovery Meet.",
   path: "/studio",
 };
 
-export const studioHero: HeroContent = {
-  eyebrow: "10xGrowth Studio",
-  h1: "One Lead Accelerator. A whole growth team behind them.",
-  sub: "Plug in a studio that thinks, builds and sells with you, a sprint or a quarter at a time, without adding headcount.",
-  cta: discoveryMeet,
-  link: { label: "How it works ↓", href: "#how-it-works" },
+export const studioHero = {
+  h1: "A studio your own team can call on",
+  sub: "Studio on Demand is four studios, for vision, product, story and revenue. Bring one in for a two-hour sprint or a full quarter. They work with your people, and the plans, files and know-how stay with you.",
+  moreLink: { label: "How it works", href: "#how-it-works" } satisfies LinkItem,
 };
 
-export const studioSubnav: LinkItem[] = [
-  { label: "Studios", href: "#studios" },
-  { label: "Engine", href: "#engine" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Journey", href: "#journey" },
-  { label: "Proof", href: "#proof" },
-];
+export const studioList = {
+  heading: "Four studios, each with one question to answer",
+};
 
-export const studioAudiences: Audience[] = [
-  { title: "Startups", line: "From idea to first revenue, with a team you couldn't hire yet.", icon: Rocket },
-  { title: "SMEs", line: "A senior growth team on tap, for the next stage of the business.", icon: Building2 },
-  { title: "Non-profits", line: "Clearer programmes, a stronger story and steadier funding.", icon: HeartHandshake },
-  { title: "Incubators", line: "Offer the Studio to your whole cohort, through one partner.", icon: Sprout },
-];
+export const studioFit: { heading: string; pairs: FitPair[] } = {
+  heading: "How we work beside your team",
+  pairs: [
+    { bring: "Knowledge of your customers, market and people", add: "Methods and experience from other sectors" },
+    { bring: "The decisions", add: "Options, numbers and a clear recommendation" },
+    { bring: "One person who works with us each week", add: "A Lead Accelerator who owns the outcome" },
+    { bring: "The relationships", add: "Specialists and AI agents for the work around them" },
+  ],
+};
 
 export const studioEngine = {
-  heading: "Every studio runs on the same engine.",
-  line: "Specialists join when the work needs them and step back when it doesn't.",
-};
-
-export const studioHowItWorks = {
-  heading: "One lead. The right team. Every time.",
-  items: [
-    { title: "Your Lead Accelerator owns the outcome, from the first meet to the last report." },
-    { title: "They bring in the studios and specialists the work needs." },
-    { title: "AI tools take the repeat work, so people spend their time on thinking." },
-    { title: "Every decision and asset goes into your Central Memory." },
-  ] satisfies Step[],
+  heading: "Every studio runs on the same engine",
+  line: "Specialists join when the work needs them and step back when it doesn't. AI agents take the repeat work.",
 };
 
 export const studioJourney = {
-  heading: "Start with a conversation. Stay for the results.",
+  heading: "Start with a conversation, stay for the results",
   items: [
-    { title: "Discovery Meet", tag: "Free", line: "Free, one or more, to understand where you are." },
-    { title: "Growth Sprint", tag: growthSprintTag, line: "Priorities and a plan you can act on next week." },
-    { title: "Quarterly Project", tag: "3 months+", line: "3 months minimum. Your studio team builds, ships and measures." },
-    { title: "Renew", tag: "Renew", line: "Quarter by quarter, as long as it's working." },
+    { title: "Discovery Meet", tag: "Free", line: "One meeting or more, to understand where you are." },
+    { title: "Growth Sprint", tag: growthSprintTag, line: "Priorities and a plan your team can act on next week." },
+    { title: "Quarterly Project", tag: "3 months+", line: "Our people and yours build, ship and measure." },
+    { title: "Renew", line: "Quarter by quarter, as long as it's working." },
   ] satisfies Step[],
   priceLine: PRICE_LINE,
 };
 
 export const studioMemory = {
-  heading: "Your Central Memory stays yours.",
-  body: "Every plan, decision, asset and lesson goes into one shared record, kept in tools you already use, like Notion. When a quarter ends, the memory stays with you, so nothing has to be explained twice.",
+  heading: "Your Central Memory stays yours",
+  body: "Every plan, decision, file and lesson goes into one shared record, kept in tools you already use, like Notion. When a quarter ends, the memory stays with your team, so nothing has to be explained twice.",
 };
 
 export const studioLadder = {
-  heading: "Wherever you are, there's a next step.",
+  heading: "Wherever you are, there's a next step",
   items: [
     { name: "Bharat SaSarjan", line: "For student teams launching their own business." },
     { name: "Incubator.in", line: "For startups getting off the ground." },
-    { name: "10xGrowth Studio", line: "For organisations ready to scale.", current: true },
+    { name: "10xGrowth", line: "For organisations with a team, ready for the next stage.", current: true },
   ] satisfies LadderStep[],
 };
 
 export const studioCta: CtaContent = {
-  heading: "Let's co-create your growth.",
+  heading: "Which question is your team stuck on?",
   body: "Start with a free Discovery Meet. We'll tell you honestly whether a Sprint makes sense.",
   primary: discoveryMeet,
 };

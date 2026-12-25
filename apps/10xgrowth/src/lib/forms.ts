@@ -21,10 +21,7 @@ export const leadSourceSchema = z.object({
     .optional(),
 });
 
-export const ORG_TYPES = ["Startup", "SME", "Non-profit", "Incubator"] as const;
-// Partner pages also offer "Enterprise".
-export const PARTNER_ORG_TYPES = [...ORG_TYPES, "Enterprise"] as const;
-export type OrgType = (typeof PARTNER_ORG_TYPES)[number];
+export const ORG_TYPES = ["Startup", "SME", "Enterprise", "Non-profit", "Incubator"] as const;
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please tell us your name"),
@@ -32,7 +29,7 @@ export const contactSchema = z.object({
   phone: z.string().trim().optional(),
   subject: z.string().trim().optional(),
   organisation: z.string().trim().max(200).optional(),
-  orgType: z.enum(PARTNER_ORG_TYPES).optional(),
+  orgType: z.enum(ORG_TYPES).optional(),
   message: z.string().trim().optional(),
   source: leadSourceSchema.optional(),
 });
@@ -40,8 +37,23 @@ export const contactSchema = z.object({
 // The Discovery Meet form on the home page asks for the organisation and its type.
 export const discoveryMeetSchema = contactSchema.extend({
   organisation: z.string().trim().min(1, "Please tell us your organisation").max(200),
-  orgType: z.enum(PARTNER_ORG_TYPES, { errorMap: () => ({ message: "Please choose a type" }) }),
+  orgType: z.enum(ORG_TYPES, { errorMap: () => ({ message: "Please choose a type" }) }),
   message: z.string().trim().min(1, "Please tell us what you need"),
+});
+
+// The Join page. Sent as a contact with `subject: "Join: <role>"`, see formatJoin().
+export const joinSchema = contactSchema.extend({
+  role: z.string().min(1, "Please choose one"),
+  city: z.string().trim().min(1, "Please tell us your city and country").max(200),
+  link: z.string().trim().max(500).optional(),
+  message: z.string().trim().min(1, "Please tell us a little about what you do"),
+});
+
+// The Element 31 page. Karan calls back, so a phone number is needed there.
+export const applianceSchema = contactSchema.extend({
+  organisation: z.string().trim().min(1, "Which organisation are you with?").max(200),
+  role: z.string().trim().max(200).optional(),
+  phone: z.string().trim().min(7, "A phone number helps Karan reach you"),
 });
 
 export const newsletterSchema = z.object({
@@ -52,6 +64,8 @@ export const newsletterSchema = z.object({
 export type LeadSource = z.infer<typeof leadSourceSchema>;
 export type ContactInput = z.infer<typeof contactSchema>;
 export type DiscoveryMeetInput = z.infer<typeof discoveryMeetSchema>;
+export type JoinInput = z.infer<typeof joinSchema>;
+export type ApplianceInput = z.infer<typeof applianceSchema>;
 export type NewsletterInput = z.infer<typeof newsletterSchema>;
 
 /** Plain-text summary of a lead's source, appended to the Notion "Message" field. */
@@ -75,6 +89,12 @@ export function formatOrganisation(input: Pick<ContactInput, "organisation" | "o
   if (input.organisation) lines.push(`Organisation: ${input.organisation}`);
   if (input.orgType) lines.push(`Organisation type: ${input.orgType}`);
   return lines.length ? lines.join("\n") : undefined;
+}
+
+/** A Join form as a contact: the role becomes the Notion "Type", the rest goes in the "Message". */
+export function formatJoin({ role, city, link, message, ...person }: JoinInput): ContactInput {
+  const details = [`City and country: ${city}`, link ? `Link: ${link}` : undefined].filter(Boolean).join("\n");
+  return { ...person, subject: `Join: ${role}`, message: `${details}\n\n${message}` };
 }
 
 /** Joins the visitor's message and the source summary, skipping empty parts. */

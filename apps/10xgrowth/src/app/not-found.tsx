@@ -1,23 +1,26 @@
-'use client';
+import type { Metadata } from "next";
+import { LinkRows } from "@/components/site/LinkRows";
+import { PageHero } from "@/components/site/PageHero";
+import { Shell } from "@/components/site/Shell";
+import { Band, Heading } from "@/components/site/ui";
+import { additions } from "@/content/shared";
 
-import { Card, CardContent } from "@platform/ui/components/card";
-import { AlertCircle } from "lucide-react";
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Sorry, this page doesn&apos;t exist or has moved.
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <Shell>
+      <PageHero
+        title="We can't find that page"
+        sub="It may have moved, or the link may be an old one."
+        actions={[{ label: "Go to the home page", href: "/" }]}
+        moreLink={{ label: "Tell us what you were looking for", href: "/#contact" }}
+        pattern="hooks"
+      />
+      <Band labelledBy="instead-heading">
+        <Heading id="instead-heading">What most people come for</Heading>
+        <LinkRows items={additions.map((a) => ({ title: a.name, line: a.short, link: { label: `See ${a.name}`, href: a.href } }))} />
+      </Band>
+    </Shell>
   );
 }

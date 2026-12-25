@@ -1,107 +1,96 @@
-'use client';
+"use client";
 
 import { useState } from "react";
-import { ArrowDown } from "lucide-react";
+import { cn } from "@platform/ui";
+import { suggestEnquiry } from "@/lib/enquiry";
 
 const CASE_STUDY_REDUCTION = 0.824;
 
 type Currency = "INR" | "USD";
 
-const currencyConfig: Record<Currency, { symbol: string; placeholder: string; locale: string }> = {
-    INR: { symbol: "₹", placeholder: "25,00,000", locale: "en-IN" },
-    USD: { symbol: "$", placeholder: "45,000", locale: "en-US" },
+const currencies: Record<Currency, { symbol: string; name: string; locale: string; example: number }> = {
+  INR: { symbol: "₹", name: "Rupees", locale: "en-IN", example: 2500000 },
+  USD: { symbol: "$", name: "US dollars", locale: "en-US", example: 45000 },
 };
 
-function format(value: number, currency: Currency) {
-    const { symbol, locale } = currencyConfig[currency];
-    return `${symbol}${Math.round(value).toLocaleString(locale)}`;
-}
+/** Applies the case study's saving to the visitor's own monthly spend. Worked out in the browser. */
+export function SavingsEstimator() {
+  const [currency, setCurrency] = useState<Currency>("INR");
+  const [raw, setRaw] = useState("");
 
-export function SavingsEstimator({ onShare }: { onShare: (summary: string) => void }) {
-    const [currency, setCurrency] = useState<Currency>("INR");
-    const [raw, setRaw] = useState("");
+  const { symbol, locale, example } = currencies[currency];
+  const money = (value: number) => `${symbol}${Math.round(value).toLocaleString(locale)}`;
 
-    const monthly = Number(raw.replace(/[^0-9.]/g, "")) || 0;
-    const after = monthly * (1 - CASE_STUDY_REDUCTION);
-    const yearlySaving = (monthly - after) * 12;
-    const hasValue = monthly > 0;
+  const typed = Number(raw.replace(/[^0-9.]/g, "")) || 0;
+  const monthly = typed || example;
+  const after = monthly * (1 - CASE_STUDY_REDUCTION);
 
-    return (
-        <div className="relative rounded-[28px] border border-[var(--e31-line)] bg-white/70 p-6 shadow-[0_30px_80px_-50px_rgba(15,27,45,0.45)] backdrop-blur md:p-8">
-            <p className="e31-mono mb-2 text-[11px] uppercase tracking-[0.28em] text-[var(--e31-brass)]">
-                A gentle back-of-envelope
-            </p>
-            <h3 className="e31-display mb-6 text-2xl text-[var(--e31-ink)] md:text-[28px]">
-                What would 82.4% look like for you?
-            </h3>
+  const ask = () => {
+    suggestEnquiry(`We spend about ${money(typed)} a month on cloud AI. Would an appliance make sense for us?`);
+    document.getElementById("talk")?.scrollIntoView();
+  };
 
-            <label htmlFor="e31-spend" className="mb-2 block text-sm text-[var(--e31-ink-soft)]">
-                Your current monthly spend on cloud AI (APIs, tokens, GPU hours)
-            </label>
-            <div className="flex overflow-hidden rounded-2xl border border-[var(--e31-line)] bg-white focus-within:border-[var(--e31-brass)]">
-                <div className="flex border-r border-[var(--e31-line)]" role="group" aria-label="Currency">
-                    {(Object.keys(currencyConfig) as Currency[]).map((c) => (
-                        <button
-                            key={c}
-                            type="button"
-                            onClick={() => setCurrency(c)}
-                            aria-pressed={currency === c}
-                            className={`e31-mono px-3 text-sm transition-colors ${currency === c
-                                ? "bg-[var(--e31-ink)] text-[var(--e31-paper)]"
-                                : "text-[var(--e31-ink-soft)] hover:bg-[var(--e31-paper)]"
-                                }`}
-                        >
-                            {currencyConfig[c].symbol}
-                        </button>
-                    ))}
-                </div>
-                <input
-                    id="e31-spend"
-                    inputMode="decimal"
-                    value={raw}
-                    onChange={(e) => setRaw(e.target.value)}
-                    placeholder={currencyConfig[currency].placeholder}
-                    className="e31-mono min-w-0 flex-1 bg-transparent px-4 py-4 text-lg text-[var(--e31-ink)] outline-none placeholder:text-[var(--e31-ink-faint)]"
-                />
-            </div>
-
-            <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
-                <div className="rounded-2xl bg-[var(--e31-paper)] p-4">
-                    <p className="text-xs text-[var(--e31-ink-soft)]">Today, per month</p>
-                    <p className="e31-mono mt-1 truncate text-lg text-[var(--e31-ink)]">{hasValue ? format(monthly, currency) : "—"}</p>
-                </div>
-                <ArrowDown className="h-4 w-4 -rotate-90 text-[var(--e31-brass)]" />
-                <div className="rounded-2xl bg-[var(--e31-ink)] p-4">
-                    <p className="text-xs text-[#f6f1e8]/70">With an appliance*</p>
-                    <p className="e31-mono mt-1 truncate text-lg text-[var(--e31-paper)]">{hasValue ? format(after, currency) : "—"}</p>
-                </div>
-            </div>
-
-            <div className="mt-4 rounded-2xl border border-dashed border-[#b08d57]/50 p-4 text-center">
-                <p className="text-sm text-[var(--e31-ink-soft)]">Potential saving in a year</p>
-                <p className="e31-display mt-1 text-3xl text-[var(--e31-brass-deep)] md:text-4xl">
-                    {hasValue ? format(yearlySaving, currency) : "—"}
-                </p>
-            </div>
-
-            <p className="mt-4 text-xs leading-relaxed text-[var(--e31-ink-faint)]">
-                *Applies the 82.4% reduction from the case study above. It&apos;s a starting point for a
-                conversation, not a quote. Your real number depends on your workloads and models.
-            </p>
-
-            {hasValue && (
-                <button
-                    type="button"
-                    onClick={() =>
-                        onShare(
-                            `Current cloud AI spend: about ${format(monthly, currency)} per month. Curious whether an appliance would make sense for us.`
-                        )
-                    }
-                    className="mt-5 w-full rounded-full border border-[var(--e31-ink)] px-5 py-3 text-sm font-medium text-[var(--e31-ink)] transition-colors hover:bg-[var(--e31-ink)] hover:text-[var(--e31-paper)]"
-                >
-                    Ask Karan for a proper estimate
-                </button>
-            )}
+  return (
+    // The mask keeps the visitor's figures out of session recordings.
+    <div data-clarity-mask="true" className="min-w-0 rounded-3xl bg-white p-6 sm:p-9">
+      <label htmlFor="e31-spend" className="block text-lg font-semibold leading-snug">
+        What you spend on cloud AI in a month
+      </label>
+      <p className="mt-1 text-base text-soft">APIs, tokens and GPU hours together.</p>
+      <div className="mt-4 flex gap-3">
+        <div role="group" aria-label="Currency" className="flex overflow-hidden rounded-xl border border-input">
+          {(Object.keys(currencies) as Currency[]).map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCurrency(c)}
+              aria-pressed={currency === c}
+              aria-label={currencies[c].name}
+              className={cn(
+                "w-12 text-xl font-semibold transition-colors focus-visible:-outline-offset-4",
+                currency === c ? "bg-neel text-white focus-visible:outline-genda" : "bg-white hover:bg-mist",
+              )}
+            >
+              {currencies[c].symbol}
+            </button>
+          ))}
         </div>
-    );
+        <input
+          id="e31-spend"
+          inputMode="decimal"
+          autoComplete="off"
+          value={raw}
+          onChange={(e) => setRaw(e.target.value)}
+          placeholder={example.toLocaleString(locale)}
+          className="h-[52px] min-w-0 flex-1 rounded-xl border border-input bg-white px-4 text-xl text-ink placeholder:text-soft/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+      </div>
+
+      <dl aria-live="polite" className="mt-7">
+        {[
+          [typed ? "Today, in a month" : "Today, in a month (example)", money(monthly)],
+          ["With an appliance, in a month", money(after)],
+        ].map(([label, value]) => (
+          <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-rule py-3.5 text-lg">
+            <dt className="text-soft">{label}</dt>
+            <dd className="font-semibold tabular-nums">{value}</dd>
+          </div>
+        ))}
+        <div className="border-y border-rule py-5">
+          <dt className="text-lg text-soft">Possible saving in a year</dt>
+          <dd className="text-[clamp(2rem,4.5vw,2.75rem)] font-semibold leading-tight tabular-nums [font-stretch:112%]">{money((monthly - after) * 12)}</dd>
+        </div>
+      </dl>
+
+      <p className="mt-4 text-base leading-relaxed text-soft">
+        This applies the 82.4% reduction from the case study. Your real number depends on your workloads and models, so please don&apos;t read it as a
+        quote.
+      </p>
+      {typed > 0 && (
+        <button type="button" onClick={ask} className="btn btn-neel mt-6 w-full">
+          Ask Karan for a proper estimate
+        </button>
+      )}
+    </div>
+  );
 }

@@ -1,19 +1,13 @@
 import type { StaticImageData } from "next/image";
 import {
   Boxes, CalendarClock, ClipboardList, Cloud, Cpu, Database, Gauge, GraduationCap, LayoutDashboard, Megaphone,
-  MessagesSquare, ShieldCheck, Timer, Users, Workflow, type LucideIcon,
+  MessagesSquare, ShieldCheck, Timer, Users, Workflow,
 } from "lucide-react";
-import type { LinkItem, PageMeta } from "./types";
+import type { Faq, FitPair, IconCard, LinkItem, PageMeta } from "./types";
 import aisensyLogo from "@/assets/partner-logos/aisensy.png";
 import teamtraceLogo from "@/assets/partner-logos/teamtrace.webp";
 import yottaLogo from "@/assets/partner-logos/yotta.svg";
 import zohoLogo from "@/assets/partner-logos/zoho.svg";
-
-interface Card {
-  title: string;
-  icon: LucideIcon;
-  line: string;
-}
 
 export interface PartnerPage {
   slug: string;
@@ -24,17 +18,19 @@ export interface PartnerPage {
   subject: string;
   /** schema.org serviceType. */
   serviceType: string;
-  eyebrow: string;
+  /** Our relationship with them, said before the opening paragraph. */
+  standing: string;
   h1: string;
   sub: string;
   problems: { heading: string; items: string[] };
-  work: { heading: string; items: Card[] };
+  fit: { heading: string; pairs: FitPair[] };
+  work: { heading: string; items: IconCard[] };
   product: { heading: string; intro: string; items: { name: string; line: string }[] };
-  proof?: { label: string; title: string; line: string; link: LinkItem };
+  proof?: { title: string; line: string; link: LinkItem };
   /** What Karan and Arnab each bring to this product. */
   people: { karan: string; arnab: string };
   related?: LinkItem;
-  faqs: { q: string; a: string }[];
+  faqs: Faq[];
   cta: { heading: string; body: string; question: string };
 }
 
@@ -54,8 +50,8 @@ export const partnerPages: PartnerPage[] = [
     },
     subject: "Partner: Zoho",
     serviceType: "Zoho implementation and support",
-    eyebrow: "Zoho Authorized Partner",
-    h1: "Zoho, set up around how your team works.",
+    standing: "Zoho Authorized Partner",
+    h1: "Zoho, set up around how your team works",
     sub: "We help you pick the right Zoho apps, move your data in and connect them, so sales, accounts and support work from the same customer record.",
     problems: {
       heading: "When Zoho is worth a look",
@@ -64,6 +60,13 @@ export const partnerPages: PartnerPage[] = [
         "Sales closes a deal, then accounts types the same details again.",
         "You already pay for Zoho, but the team uses only a small part of it.",
         "Nobody can say what is in the pipeline without calling a meeting.",
+      ],
+    },
+    fit: {
+      heading: "Zoho fits around your process",
+      pairs: [
+        { bring: "How your team sells, bills and supports today", add: "The right Zoho apps, connected to each other" },
+        { bring: "Customer details in five different places", add: "A clean move into one record" },
       ],
     },
     work: {
@@ -88,16 +91,15 @@ export const partnerPages: PartnerPage[] = [
       ],
     },
     proof: {
-      label: "Case study",
-      title: "AIC Anushakti: website and Zoho",
+      title: "What we built for AIC Anushakti",
       line: "A technology catalogue, online applications, payments, bookings, CRM and accounts for the Atal Incubation Centre at BARC.",
-      link: { label: "Read the case study →", href: "/case-studies/aic-anushakti" },
+      link: { label: "Read the case study", href: "/case-studies/aic-anushakti" },
     },
     people: {
       karan: "Zoho CRM and Zoho One, from pipeline design to automation and dashboards.",
       arnab: "Integrations, portals and AI assistants that connect to your Zoho data.",
     },
-    related: { label: "See our Zoho Business Operating System →", href: "/services/zoho-business-operating-system" },
+    related: { label: "Zoho Business Operating System", href: "/services/zoho-business-operating-system" },
     faqs: [
       { q: "Do we need Zoho One, or just Zoho CRM?", a: "It depends on how many teams will use it. If only sales needs a system, CRM or Bigin is often enough. If sales, accounts, support and HR all need one, it makes sense to compare Zoho One. We go through this in the free Discovery Meet." },
       { q: "Can you fix a Zoho account that is already set up?", a: "Yes. We review what you have, find what the team avoids and why, then repair or simplify it. You don't have to start again." },
@@ -105,7 +107,7 @@ export const partnerPages: PartnerPage[] = [
       { q: "Can Zoho connect to WhatsApp and our website?", a: "Yes. Website forms can create leads in Zoho CRM, and WhatsApp can be connected so conversations and follow-ups are linked to the customer." },
     ],
     cta: {
-      heading: "Tell us what you want Zoho to fix.",
+      heading: "Tell us what you want Zoho to fix",
       body: "Start with a free Discovery Meet. Show us how work moves today, and we'll tell you where Zoho fits and where it doesn't.",
       question: "What do you want Zoho to do for you?",
     },
@@ -123,8 +125,8 @@ export const partnerPages: PartnerPage[] = [
     },
     subject: "Partner: Yotta",
     serviceType: "Cloud and AI infrastructure consulting",
-    eyebrow: "Our partner for cloud and AI infrastructure",
-    h1: "Run your cloud and AI in India, on Yotta.",
+    standing: "Our partner for cloud and AI infrastructure",
+    h1: "Run your cloud and AI in India, on Yotta",
     sub: "Yotta runs cloud, GPUs and data centres in India. We help you work out what you need, plan the move and get your applications running on it.",
     problems: {
       heading: "Questions that bring teams to Yotta",
@@ -133,6 +135,13 @@ export const partnerPages: PartnerPage[] = [
         "You need GPUs for an AI project, without buying the hardware.",
         "The cloud bill keeps rising and nobody can explain why.",
         "Your servers are ageing, and the next step isn't clear.",
+      ],
+    },
+    fit: {
+      heading: "You decide what runs where",
+      pairs: [
+        { bring: "Your applications and your data", add: "Sizing, a plan for the move, and the setup" },
+        { bring: "Your rules on where data lives", add: "Cloud, GPUs and data centres in India" },
       ],
     },
     work: {
@@ -165,7 +174,7 @@ export const partnerPages: PartnerPage[] = [
       { q: "We already use another cloud. Is it worth switching?", a: "Sometimes, and sometimes not. We compare your current cost, performance and data location with what Yotta offers. If staying put is the better choice, we'll say so." },
     ],
     cta: {
-      heading: "Tell us what you need to run.",
+      heading: "Tell us what you need to run",
       body: "An AI project, a cloud move or a data centre decision: start with a free Discovery Meet and we'll help you size it.",
       question: "What do you want to run, and where does it run today?",
     },
@@ -183,8 +192,8 @@ export const partnerPages: PartnerPage[] = [
     },
     subject: "Partner: AiSensy",
     serviceType: "AiSensy and WhatsApp Business API setup",
-    eyebrow: "Our partner for WhatsApp",
-    h1: "Sell and support on WhatsApp, with AiSensy.",
+    standing: "Our partner for WhatsApp",
+    h1: "Sell and support on WhatsApp, with AiSensy",
     sub: "AiSensy is a platform built on the official WhatsApp Business API. We set it up, write the first campaigns with you and connect it to the tools you already use.",
     problems: {
       heading: "Signs you've outgrown the WhatsApp app",
@@ -193,6 +202,13 @@ export const partnerPages: PartnerPage[] = [
         "Messages go unanswered in the evening and on Sundays.",
         "You send offers by hand, one broadcast list at a time.",
         "You can't tell which WhatsApp message led to a sale.",
+      ],
+    },
+    fit: {
+      heading: "Your customers still talk to your people",
+      pairs: [
+        { bring: "Customers who've agreed to hear from you", add: "The official API, templates and the first campaigns" },
+        { bring: "The people who reply", add: "One inbox, with bots for the simple questions" },
       ],
     },
     work: {
@@ -220,7 +236,7 @@ export const partnerPages: PartnerPage[] = [
       karan: "WhatsApp Business API setup, broadcasts, support bots and lead follow-up.",
       arnab: "AI assistants and custom integrations for conversations that need more than a simple bot.",
     },
-    related: { label: "See our WhatsApp Growth Engine →", href: "/services/whatsapp-growth-engine" },
+    related: { label: "WhatsApp Growth Engine", href: "/services/whatsapp-growth-engine" },
     faqs: [
       { q: "How is this different from the WhatsApp Business app?", a: "The app suits one person or a small team replying by hand. The API, used through a platform like AiSensy, adds a shared inbox, automation, larger campaigns and connections to your other software." },
       { q: "Can we message anyone whose number we have?", a: "No. WhatsApp expects people to have agreed to hear from you, and campaign messages need an approved template. We help you collect consent properly, which also protects your number from being blocked." },
@@ -228,7 +244,7 @@ export const partnerPages: PartnerPage[] = [
       { q: "What does it cost?", a: "There are three parts: the AiSensy plan, WhatsApp's own message charges and our setup work. The first two depend on how much you send, so we estimate them with you before you start." },
     ],
     cta: {
-      heading: "Tell us how you use WhatsApp today.",
+      heading: "Tell us how you use WhatsApp today",
       body: "Start with a free Discovery Meet. We'll look at your chats, your customer list and what should happen automatically.",
       question: "What do you want WhatsApp to do for your business?",
     },
@@ -246,8 +262,8 @@ export const partnerPages: PartnerPage[] = [
     },
     subject: "Partner: TeamTrace",
     serviceType: "TeamTrace setup and rollout",
-    eyebrow: "Our partner for projects and time",
-    h1: "See where your team's time goes, with TeamTrace.",
+    standing: "Our partner for projects and time",
+    h1: "See where your team's time goes, with TeamTrace",
     sub: "TeamTrace brings projects, timesheets and capacity into one place. We set it up around your projects and help your team get used to it.",
     problems: {
       heading: "What it helps you answer",
@@ -256,6 +272,13 @@ export const partnerPages: PartnerPage[] = [
         "Who has room for new work next week, and who is overloaded?",
         "Why do timesheets take days to collect before every invoice?",
         "Can we promise this delivery date with the team we have?",
+      ],
+    },
+    fit: {
+      heading: "Your projects, easier to see",
+      pairs: [
+        { bring: "Projects as they really run", add: "Boards and timesheets that match" },
+        { bring: "A team that has to trust it", add: "A rollout that explains what's recorded, and why" },
       ],
     },
     work: {
@@ -289,7 +312,7 @@ export const partnerPages: PartnerPage[] = [
       { q: "We already use Zoho. Do we need TeamTrace too?", a: "Maybe not. Zoho has its own project tools. We'll compare both against how you plan and bill your work, and suggest the simpler option." },
     ],
     cta: {
-      heading: "Tell us how you track projects today.",
+      heading: "Tell us how you track projects today",
       body: "Start with a free Discovery Meet. We'll look at how you plan, record and bill time, and whether TeamTrace fits.",
       question: "What do you want to see more clearly in your team's work?",
     },

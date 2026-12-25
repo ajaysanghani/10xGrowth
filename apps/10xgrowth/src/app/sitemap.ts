@@ -8,11 +8,19 @@ type Entry = [path: string, changeFrequency: "weekly" | "monthly" | "yearly", pr
 // create them.
 const pages: Entry[] = [
   ["", "weekly", 1],
+
+  // What we add
+  ["/experts", "weekly", 0.9],
+  ["/systems", "weekly", 0.9],
+  ["/ai-agents", "weekly", 0.9],
   ["/studio", "weekly", 0.9],
   ["/studio/vision", "monthly", 0.8],
   ["/studio/product", "monthly", 0.8],
   ["/studio/story", "monthly", 0.8],
   ["/studio/revenue", "monthly", 0.8],
+
+  // Company
+  ["/join", "weekly", 0.9],
   ["/about", "monthly", 0.8],
   ["/ecosystem", "monthly", 0.6],
 
