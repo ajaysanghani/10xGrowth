@@ -163,18 +163,18 @@ export const lavanya: Specialist = {
 
 export const ajay: Specialist = {
   meta: {
-    title: "Happy Ajay | Founder and Lead Accelerator",
+    title: "Ajay Sanghani | Founder and Lead Accelerator",
     description:
-      "Meet Happy Ajay, founder of 10xGrowth and Lead Accelerator. He helps founders build growth systems and revenue strategy with the team they have.",
-    path: "/Happy-Ajay",
+      "Meet Ajay Sanghani, founder of 10xGrowth and Lead Accelerator. He helps founders build growth systems and revenue strategy with the team they have.",
+    path: "/Ajay-Sanghani",
   },
-  name: "Happy Ajay",
+  name: "Ajay Sanghani",
   firstName: "Ajay",
   title: "Founder and Lead Accelerator",
   photo: ceoImage,
   linkedin: "https://www.linkedin.com/in/happyajay/",
   bio: [
-    "Happy Ajay is the founder of 10xGrowth. He works hands-on with founders, startups and growth-stage companies to build the systems and habits that keep a good business growing.",
+    "Ajay Sanghani is the founder of 10xGrowth. He works hands-on with founders, startups and growth-stage companies to build the systems and habits that keep a good business growing.",
     "Over the past decade, Ajay has worked with founders across industries, from D2C brands and SaaS companies to professional services firms. He has helped them get past revenue plateaus, design their first repeatable way to market, and put in place the operating systems that let growth carry on without heroic effort.",
     "Every engagement starts by finding the real constraint on growth. Then Ajay builds the smallest complete system that removes it, together with your team. The goal is a new number on the scoreboard.",
   ],
@@ -185,7 +185,7 @@ export const ajay: Specialist = {
     { title: "Execution", icon: Compass, description: "Turning strategy into week-by-week work, with the right numbers and someone accountable for each." },
   ],
   links: [
-    { label: "How Ajay builds growth systems", href: "/Happy-Ajay-Growth-Systems" },
+    { label: "How Ajay builds growth systems", href: "/Ajay-Sanghani-Growth-Systems" },
     { label: "All of Ajay's offerings", href: "/ajay-offerings" },
   ],
   cta: {

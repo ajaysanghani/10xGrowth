@@ -2,6 +2,7 @@ import { Planner } from "@/components/plan/Planner";
 import { EnquiryBand } from "@/components/sections/EnquiryBand";
 import { PageHero } from "@/components/site/PageHero";
 import { Shell } from "@/components/site/Shell";
+import { WhatsAppQr } from "@/components/site/WhatsAppQr";
 import { Band, TextLink } from "@/components/site/ui";
 import { planForm, planHero, planTool } from "@/content/first-90-days";
 import { DISCOVERY_MEET_LABEL, joinEcosystem } from "@/content/shared";
@@ -23,6 +24,7 @@ export default function First90Days() {
         <p className="mt-6 text-lg text-neel-pale">
           Would you rather be one of the people who do this work? <TextLink link={joinEcosystem} className="ml-1 text-white" />
         </p>
+        <WhatsAppQr className="mt-8" />
       </EnquiryBand>
     </Shell>
   );

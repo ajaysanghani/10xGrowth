@@ -48,7 +48,8 @@ function NewsletterForm() {
 
 const contactLink = "inline-flex min-h-[44px] items-center gap-3 text-lg underline-offset-4 hover:underline";
 
-export function ContactSection() {
+/** `qr` comes from the page, which draws it on the server. */
+export function ContactSection({ qr }: { qr: React.ReactNode }) {
   return (
     <section id="contact" data-cta-zone="" aria-labelledby="contact-heading" className="on-indigo bg-neel py-14 text-white md:py-20">
       {/* On phones the form follows the heading directly; the other ways to reach us come after it. */}
@@ -65,26 +66,29 @@ export function ContactSection() {
 
         <div>
           <Together className="max-w-[32rem] text-neel-pale" />
-          <ul className="mt-8">
-            {homeCta.secondary && (
+          <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-6">
+            <ul>
+              {homeCta.secondary && (
+                <li>
+                  <a href={homeCta.secondary.href} target="_blank" rel="noopener noreferrer" className={contactLink}>
+                    <MessageCircle size={20} aria-hidden="true" /> {homeCta.secondary.label}
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
               <li>
-                <a href={homeCta.secondary.href} target="_blank" rel="noopener noreferrer" className={contactLink}>
-                  <MessageCircle size={20} aria-hidden="true" /> {homeCta.secondary.label}
-                  <span className="sr-only">(opens in a new tab)</span>
+                <a href={`mailto:${homeCta.email}`} className={contactLink}>
+                  <Mail size={20} aria-hidden="true" /> {homeCta.email}
                 </a>
               </li>
-            )}
-            <li>
-              <a href={`mailto:${homeCta.email}`} className={contactLink}>
-                <Mail size={20} aria-hidden="true" /> {homeCta.email}
-              </a>
-            </li>
-            <li>
-              <a href={CONTACT_PHONE_HREF} className={contactLink}>
-                <Phone size={20} aria-hidden="true" /> {CONTACT_PHONE_DISPLAY}
-              </a>
-            </li>
-          </ul>
+              <li>
+                <a href={CONTACT_PHONE_HREF} className={contactLink}>
+                  <Phone size={20} aria-hidden="true" /> {CONTACT_PHONE_DISPLAY}
+                </a>
+              </li>
+            </ul>
+            {qr}
+          </div>
 
           <div className="mt-9 border-t border-white/20 pt-7">
             <p className="text-lg text-neel-pale">{homeCta.newsletterLine}</p>

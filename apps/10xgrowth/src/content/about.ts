@@ -46,8 +46,8 @@ export const aboutFounder = {
   heading: "Who started it",
   name: "Ajay Sanghani",
   role: "Founder and CEO",
-  line: "Better known as Happy Ajay. He still leads client work as a Lead Accelerator, and is building the ecosystem around it.",
-  link: { label: "About Ajay", href: "/Happy-Ajay" },
+  line: "Ajay still leads client work as a Lead Accelerator, and is building the ecosystem around it.",
+  link: { label: "About Ajay", href: "/Ajay-Sanghani" },
 };
 
 export const aboutCta: CtaContent = {

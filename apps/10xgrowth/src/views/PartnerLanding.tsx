@@ -11,6 +11,7 @@ import { StepTrack } from "@/components/site/StepTrack";
 import { Band, Heading, Intro, TextLink } from "@/components/site/ui";
 import { homeSteps } from "@/content/home";
 import type { PartnerPage } from "@/content/partner-pages";
+import { WhatsAppQr } from "@/components/site/WhatsAppQr";
 import { CONTACT_PHONE_HREF, DISCOVERY_MEET_LABEL, SITE_URL, team } from "@/content/shared";
 
 const formLink = { label: DISCOVERY_MEET_LABEL, href: "#contact" };
@@ -152,6 +153,7 @@ export default function PartnerLanding({ partner }: { partner: PartnerPage }) {
           Chat on WhatsApp
           <span className="sr-only">(opens in a new tab)</span>
         </a>
+        <WhatsAppQr href={whatsappHref} className="mt-8" />
       </EnquiryBand>
     </Shell>
   );

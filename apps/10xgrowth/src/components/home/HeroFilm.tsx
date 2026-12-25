@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Play, X } from "lucide-react";
 import { SiteLink } from "@/components/site/SiteLink";
 import { homeFilm } from "@/content/home";
-import { DISCOVERY_MEET_LABEL } from "@/content/shared";
+import { DISCOVERY_MEET_LABEL, WHATSAPP_HREF } from "@/content/shared";
 
 /**
  * Makes the hero drawing a play button. The film opens in a dialog and only
@@ -68,7 +68,11 @@ export function HeroFilm({ children }: { children: React.ReactNode }) {
             <SiteLink href="#contact" onClick={close} className="btn btn-genda min-h-[48px] py-2">
               {DISCOVERY_MEET_LABEL}
             </SiteLink>
-            <Link href={homeFilm.next.href} className="link py-2">
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="link py-2">
+              Chat on WhatsApp
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <Link href={homeFilm.next.href} className="link hidden py-2 sm:inline-block">
               {homeFilm.next.label}
             </Link>
           </div>

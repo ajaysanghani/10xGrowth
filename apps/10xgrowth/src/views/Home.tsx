@@ -4,6 +4,7 @@ import { Additions } from "@/components/home/Additions";
 import { GapFinder } from "@/components/home/GapFinder";
 import { Hero } from "@/components/home/Hero";
 import { JoinBand } from "@/components/home/JoinBand";
+import { WhatsAppQr } from "@/components/site/WhatsAppQr";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FitPairs } from "@/components/site/FitPairs";
 import { MobileCtaBar } from "@/components/site/MobileCtaBar";
@@ -69,7 +70,7 @@ export default function Home() {
         </Band>
 
         <JoinBand />
-        <ContactSection />
+        <ContactSection qr={<WhatsAppQr />} />
       </main>
       <Footer />
       <MobileCtaBar link={{ ...discoveryMeet, href: "#contact" }} />

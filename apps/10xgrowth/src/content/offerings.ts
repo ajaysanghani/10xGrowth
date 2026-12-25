@@ -27,10 +27,10 @@ export const ajayOfferings: Offerings = {
   meta: {
     title: "Ajay's Offerings: Growth Systems and Revenue | 10xGrowth",
     description:
-      "Happy Ajay's offerings at 10xGrowth: growth systems, revenue strategy and going to market, delivered as coaching, training or projects alongside your team.",
+      "Ajay Sanghani's offerings at 10xGrowth: growth systems, revenue strategy and going to market, delivered as coaching, training or projects alongside your team.",
     path: "/ajay-offerings",
   },
-  person: { name: "Happy Ajay", firstName: "Ajay", photo: ceoImage, href: "/Happy-Ajay" },
+  person: { name: "Ajay Sanghani", firstName: "Ajay", photo: ceoImage, href: "/Ajay-Sanghani" },
   h1: "Growth systems for ambitious businesses",
   sub: "Lasting growth comes from systems. Pick the area where your team needs help, and the way of working that suits your stage.",
   focus: [
@@ -68,7 +68,7 @@ export const ajayOfferings: Offerings = {
     },
   ],
   contact: { email: "ajay@10xGrowth.com" },
-  link: { label: "How Ajay builds growth systems", href: "/Happy-Ajay-Growth-Systems" },
+  link: { label: "How Ajay builds growth systems", href: "/Ajay-Sanghani-Growth-Systems" },
   cta: {
     heading: "Where are you, and where do you want to go?",
     body: "Whether you need a system, a strategy or clarity on what to do next, start with a free Discovery Meet.",

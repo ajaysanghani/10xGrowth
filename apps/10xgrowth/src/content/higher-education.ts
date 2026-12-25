@@ -96,7 +96,7 @@ export const higherEdQuotes = {
   ],
 };
 
-export const higherEdWhatsapp = `https://wa.me/919820020753?text=${encodeURIComponent(
+export const higherEdWhatsapp = `https://wa.me/919987001201?text=${encodeURIComponent(
   "Hi, I'm interested in learning how 10xGrowth can help our Higher Education Institution. Could we schedule a conversation?",
 )}`;
 

@@ -22,10 +22,11 @@ const [W, H, DPR] = tall ? [405, 720, 1080 / 405] : [1280, 720, 1.5];
 const dir = `${OUT}/${cut}`;
 const CSS = `html{scroll-behavior:auto!important;overflow:hidden!important} header,footer,.mobile-cta-bar,.hero-play,.hero-play-hint,main .link,main .btn{display:none!important}
 .hero-kolam{min-height:100vh;padding:0!important;${tall ? "padding-top:44px!important;padding-bottom:40px!important" : "display:flex;align-items:center"}} #how-it-works{min-height:100vh;${tall ? "padding-top:56px!important" : "display:flex;align-items:center"}}
-#cur{position:fixed;z-index:80;width:30px;height:30px;margin:-15px;border-radius:50%;background:hsl(37 100% 58% / .55);border:3px solid hsl(231 58% 30%);left:-80px;top:-80px;pointer-events:none}
-#end{position:fixed;inset:0;z-index:90;background:hsl(231 58% 30%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none}
-#end h2{font-size:${tall ? 46 : 84}px;line-height:1.05;max-width:none} #end .words{justify-content:center;gap:${tall ? "16px 26px" : "24px 44px"}!important;max-width:${tall ? 350 : 1000}px;margin-top:${tall ? 40 : 52}px}
-#end .words svg{height:${tall ? 38 : 50}px!important} #end .words span{font-size:${tall ? 24 : 32}px!important} #end .words>*{opacity:0} #end .site{margin-top:${tall ? 44 : 52}px;font-size:${tall ? 22 : 28}px;font-weight:600;color:hsl(229 62% 88%)} #end img{height:${tall ? 40 : 46}px;width:auto;margin-bottom:${tall ? 40 : 44}px}`;
+#cur{position:fixed;z-index:80;width:30px;height:30px;margin:-15px;border-radius:50%;background:hsl(37 100% 58% / .55);border:3px solid hsl(var(--neel));left:-80px;top:-80px;pointer-events:none}
+#end{position:fixed;inset:0;z-index:90;background:hsl(var(--neel));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none}
+#end h2{font-size:${tall ? 46 : 84}px;line-height:1.05;max-width:none}
+#end .whatsapp-qr{width:${tall ? 170 : 190}px;height:${tall ? 170 : 190}px;border-radius:20px;margin-top:${tall ? 40 : 36}px} #end .scan{margin-top:14px;font-size:${tall ? 16 : 18}px;color:hsl(229 62% 88%)} #end .reach{margin-top:${tall ? 36 : 28}px;display:flex;flex-direction:${tall ? "column" : "row"};gap:${tall ? 8 : 40}px;font-size:${tall ? 24 : 26}px;font-weight:600} #end .late{opacity:0}
+#welcome{position:fixed;inset:0;z-index:95;background:hsl(var(--neel));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center} #welcome img{height:${tall ? 72 : 104}px;width:auto;margin-bottom:${tall ? 40 : 48}px} #welcome p{font-size:${tall ? 36 : 60}px;line-height:1.1;font-weight:650;font-stretch:112%} #end img{height:${tall ? 40 : 46}px;width:auto;margin-bottom:${tall ? 40 : 44}px}`;
 (async () => {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -115,7 +116,31 @@ const CSS = `html{scroll-behavior:auto!important;overflow:hidden!important} head
     );
   const word = (i) => p.locator("#gaps button[aria-pressed]").nth(i);
 
-  await hold(tall ? 3.7 : 4.2, "hero");
+  // The welcome card, then the page starts its own drawing again underneath as the card fades.
+  await p.waitForTimeout(1500);
+  await p.evaluate(() => {
+    const card = document.createElement("div");
+    card.id = "welcome";
+    const logo = document.querySelector("header img").cloneNode();
+    logo.removeAttribute("class");
+    logo.removeAttribute("style");
+    const words = document.createElement("p");
+    words.textContent = "Welcome to 10xGrowth";
+    card.append(logo, words);
+    document.body.append(card);
+    window.opening = document.querySelector(".hero-kolam").getAnimations({ subtree: true });
+    window.opening.forEach((a) => {
+      a.pause();
+      a.currentTime = 0;
+    });
+  });
+  await p.waitForTimeout(300);
+  last = Date.now();
+  await hold(1.6, "welcome");
+  await p.evaluate(() => window.opening.forEach((a) => a.play()));
+  await over(0.5, (k) => p.evaluate((v) => (document.getElementById("welcome").style.opacity = 1 - v), k), line);
+  await p.evaluate(() => document.getElementById("welcome").remove());
+  await hold(tall ? 3.4 : 3.9, "hero");
   // Added once React has taken over the page, or it would remove them.
   await p.evaluate(() => {
     const cur = document.createElement("div");
@@ -125,15 +150,22 @@ const CSS = `html{scroll-behavior:auto!important;overflow:hidden!important} head
     end.id = "end";
     const h = document.createElement("h2");
     h.textContent = document.querySelector("#contact-heading").textContent;
-    const words = document.querySelector('#contact p[role="img"]').cloneNode(true);
-    words.className = "words flex flex-wrap items-center";
     const logo = document.querySelector("header img").cloneNode();
     logo.removeAttribute("class");
     logo.style.color = "";
-    const site = document.createElement("div");
-    site.className = "site";
-    site.textContent = "10xgrowth.com";
-    end.append(logo, h, words, site);
+    const qr = document.querySelector("#contact .whatsapp-qr").cloneNode(true);
+    const scan = document.createElement("p");
+    scan.className = "scan";
+    scan.textContent = "Scan to chat on WhatsApp";
+    const reach = document.createElement("p");
+    reach.className = "reach";
+    for (const start of ["tel:", "mailto:"]) {
+      const line = document.createElement("span");
+      line.textContent = document.querySelector(`#contact a[href^="${start}"]`).textContent.trim();
+      reach.append(line);
+    }
+    [qr, scan, reach].forEach((e) => e.classList.add("late"));
+    end.append(logo, h, qr, scan, reach);
     document.body.append(end);
   });
   if (tall) {
@@ -161,22 +193,8 @@ const CSS = `html{scroll-behavior:auto!important;overflow:hidden!important} head
   await scrollTo(await y("#how-it-works", 0), 1.2);
   await hold(1.9, "steps");
   await over(0.45, (k) => p.evaluate((v) => (document.getElementById("end").style.opacity = v), k), line);
-  const count = await p.evaluate(() => document.querySelectorAll("#end .words>*").length);
-  await over(
-    1.5,
-    (k) =>
-      p.evaluate(
-        ([v, m]) =>
-          document.querySelectorAll("#end .words>*").forEach((e, i) => {
-            const t = Math.max(0, Math.min(1, v * (m + 4) - i) / 1);
-            e.style.opacity = String((e.tagName === "SPAN" ? 0.75 : 1) * Math.min(1, t));
-            e.style.transform = `translateY(${(1 - Math.min(1, t)) * 10}px)`;
-          }),
-        [k, count],
-      ),
-    line,
-  );
-  await hold(2.6, "end");
+  await over(0.7, (k) => p.evaluate((v) => document.querySelectorAll("#end .late").forEach((e) => (e.style.opacity = v)), k), line);
+  await hold(4.5, "end");
   if (!stills) {
     fs.writeFileSync(`${OUT}/${cut}.txt`, list.map(([f, d]) => `file '${f}'\nduration ${d.toFixed(4)}`).join("\n") + `\nfile '${list.at(-1)[0]}'\n`);
   }

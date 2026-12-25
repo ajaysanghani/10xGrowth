@@ -23,12 +23,12 @@ export interface Approach {
 
 export const ajayApproach: Approach = {
   meta: {
-    title: "Growth Systems for Founders | Happy Ajay, 10xGrowth",
+    title: "Growth Systems for Founders | Ajay Sanghani, 10xGrowth",
     description:
-      "How Happy Ajay builds growth systems, revenue strategy and a repeatable way to market alongside your own team, through coaching, workshops and projects.",
-    path: "/Happy-Ajay-Growth-Systems",
+      "How Ajay Sanghani builds growth systems, revenue strategy and a repeatable way to market alongside your own team, through coaching, workshops and projects.",
+    path: "/Ajay-Sanghani-Growth-Systems",
   },
-  person: { name: "Happy Ajay", firstName: "Ajay", title: "Founder and Lead Accelerator", photo: ceoImage, href: "/Happy-Ajay" },
+  person: { name: "Ajay Sanghani", firstName: "Ajay", title: "Founder and Lead Accelerator", photo: ceoImage, href: "/Ajay-Sanghani" },
   h1: "Systems beat hustle",
   sub: "I help founders build growth engines that can scale, so revenue compounds on its own momentum and doesn't need heroic effort.",
   challenge: {
@@ -115,7 +115,7 @@ export const ajayApproach: Approach = {
     notFor: "If you're looking for a quick-fix campaign, or a deck of ideas with no one to carry them out, this isn't the right fit.",
   },
   links: [
-    { label: "About Ajay", href: "/Happy-Ajay" },
+    { label: "About Ajay", href: "/Ajay-Sanghani" },
     { label: "All of Ajay's offerings", href: "/ajay-offerings" },
   ],
   cta: {

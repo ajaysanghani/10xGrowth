@@ -28,7 +28,7 @@ export const homeFilm = {
   tall: "/film/10xgrowth-tall.mp4",
   /** What happens in it, for people who can't see it. */
   description:
-    "A silent film. Lines for experts, systems, AI agents and Studio on Demand draw themselves around the dots of a client's own team. Someone taps what their team is short of, and sees who would join. Then: the four things we add, what each kind of client already knows, and the three steps to start. It ends with the word together, in twelve Indian languages and six from elsewhere.",
+    "A silent film. It opens with the 10xGrowth logo and the words Welcome to 10xGrowth. Lines for experts, systems, AI agents and Studio on Demand draw themselves around the dots of a client's own team. Someone taps what their team is short of, and sees who would join. Then: the four things we add, what each kind of client already knows, and the three steps to start. It ends with a QR code that opens WhatsApp, the number +91 99870 01201 and the email team@10xgrowth.com.",
   next: { label: "Plan your first 90 days", href: "/first-90-days" },
 };
 
@@ -87,7 +87,7 @@ export const gaps: Gap[] = [
     say: "direction",
     strand: "studio",
     name: "Vision Studio",
-    line: "Happy Ajay or David Wittenberg works with you on a strategy the whole team can read on one page.",
+    line: "Ajay Sanghani or David Wittenberg works with you on a strategy the whole team can read on one page.",
     href: "/studio/vision",
   },
   {

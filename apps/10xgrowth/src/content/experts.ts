@@ -32,9 +32,9 @@ export const expertsWays: { heading: string; items: { title: string; line: strin
   heading: "Go deeper with one of them",
   items: [
     {
-      title: "Growth systems with Happy Ajay",
+      title: "Growth systems with Ajay Sanghani",
       line: "Founder coaching, team workshops and hands-on growth projects.",
-      link: { label: "How Ajay works", href: "/Happy-Ajay-Growth-Systems" },
+      link: { label: "How Ajay works", href: "/Ajay-Sanghani-Growth-Systems" },
     },
     {
       title: "Innovation, strategy and leadership with David Wittenberg",

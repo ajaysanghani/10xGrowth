@@ -11,18 +11,18 @@
    */
   --ink: 232 46% 16%;
   --soft: 230 19% 36%;
-  --neel: 231 58% 30%;
-  --neel-night: 233 55% 17%;
+  --neel: 232 58% 22%; /* dark enough for the logo colours to stand out */
+  --neel-night: 233 55% 15%;
   --neel-pale: 229 62% 88%; /* body text on indigo */
   --genda: 37 100% 58%;
   --genda-pale: 40 100% 92%;
   --mist: 227 53% 97%;
   --rule: 228 34% 88%;
 
-  --strand-experts: 33 94% 54%;
-  --strand-systems: 216 44% 52%;
-  --strand-agents: 128 46% 44%;
-  --strand-studio: 6 79% 56%;
+  --strand-experts: 32.9 93.1% 54.3%;
+  --strand-systems: 217.2 45.0% 52.9%;
+  --strand-agents: 127.4 47.1% 43.7%;
+  --strand-studio: 4.7 80.4% 56.1%;
 
   /* shadcn UI system colours */
   --background: 0 0% 100%;
@@ -51,14 +51,6 @@
   --font-display: var(--font-anek), system-ui, sans-serif;
 
   --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
-}
-
-/* Brighter strands on dark grounds. */
-.on-indigo {
-  --strand-experts: 36 100% 61%;
-  --strand-systems: 218 84% 76%;
-  --strand-agents: 126 50% 60%;
-  --strand-studio: 8 100% 71%;
 }
 
 /* @sasarjan/web-core: shared ecosystem footer band and /ecosystem page */

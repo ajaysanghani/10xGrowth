@@ -46,7 +46,7 @@ export interface GapPlan {
 
 export const gapPlans: Record<GapId, GapPlan> = {
   direction: {
-    who: "Happy Ajay or David Wittenberg",
+    who: "Ajay Sanghani or David Wittenberg",
     months: [
       ["Share the numbers, and what people see every day", "Ask the awkward questions and map where growth is stuck"],
       ["Choose three priorities, and pause the rest", "Write a one-page strategy with milestones for the quarter and the year"],
@@ -55,7 +55,7 @@ export const gapPlans: Record<GapId, GapPlan> = {
     sign: "Anyone on the team can name the three priorities.",
   },
   offer: {
-    who: "Happy Ajay or David Wittenberg",
+    who: "Ajay Sanghani or David Wittenberg",
     months: [
       ["Introduce us to a few of your customers", "Talk to them and rank their problems"],
       ["Pick one problem and one audience", "Shape the offer and build a small version of it"],

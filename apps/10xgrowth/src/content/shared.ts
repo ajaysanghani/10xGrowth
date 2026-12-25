@@ -30,10 +30,10 @@ import spandanaImage from "@/assets/spandana.jpeg";
 import lavanyaImage from "@/assets/lavanya.jpeg";
 
 export const SITE_URL = "https://10xgrowth.com";
-export const CONTACT_EMAIL = "info@10xgrowth.com";
-export const CONTACT_PHONE_DISPLAY = "+91 98200 20753";
-export const CONTACT_PHONE_HREF = "tel:+919820020753";
-export const WHATSAPP_HREF = `https://wa.me/919820020753?text=${encodeURIComponent(
+export const CONTACT_EMAIL = "team@10xgrowth.com";
+export const CONTACT_PHONE_DISPLAY = "+91 99870 01201";
+export const CONTACT_PHONE_HREF = "tel:+919987001201";
+export const WHATSAPP_HREF = `https://wa.me/919987001201?text=${encodeURIComponent(
   "Hi 10xGrowth, I'd like to book a Discovery Meet.",
 )}`;
 
@@ -168,14 +168,14 @@ export const publishedStories = stories.filter((s) => !s.isPlaceholder);
 
 export const team: TeamMember[] = [
   {
-    name: "Happy Ajay",
+    name: "Ajay Sanghani",
     called: "Ajay",
     role: "Lead Accelerator",
     line: "Founder of 10xGrowth. Growth systems, revenue strategy and going to market.",
     group: "lead",
     photo: ceoImage,
     linkedin: "https://www.linkedin.com/in/happyajay/",
-    profile: "/Happy-Ajay",
+    profile: "/Ajay-Sanghani",
   },
   {
     name: "David Wittenberg",

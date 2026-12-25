@@ -274,10 +274,10 @@ export const servicePages: ServicePage[] = [
         },
       ],
     },
-    person: "Happy Ajay",
+    person: "Ajay Sanghani",
     links: [
       { label: "Vision Studio", href: "/studio/vision" },
-      { label: "How Ajay builds growth systems", href: "/Happy-Ajay-Growth-Systems" },
+      { label: "How Ajay builds growth systems", href: "/Ajay-Sanghani-Growth-Systems" },
     ],
     cta: {
       heading: "Ready to grow without the chaos?",

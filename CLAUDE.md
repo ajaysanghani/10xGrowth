@@ -63,7 +63,8 @@ Read `docs/positioning.md` before writing or changing copy. In short: clients ke
 - **90-day planner** (`/first-90-days`): plans and wording in `src/content/first-90-days.ts`, the tool in `components/plan/Planner.tsx`. It uses the same nine gaps as the home page gap finder (`gaps` in `src/content/home.ts`), so a new gap needs a plan too. The answers live in the address (`?gaps=leads,crm&org=sme&goal=sales`), which is how a plan is shared.
 - **Client stories**: `stories` in `src/content/shared.ts`; entries with `isPlaceholder: true` are never shown. Case study pages live under `src/app/case-studies/`.
 - **Growth Sprint price**: set `GROWTH_SPRINT_FROM` in `src/content/shared.ts` to show a starting price everywhere.
-- **Home page film**: the play button in the hero drawing (`components/home/HeroFilm.tsx`, words in `homeFilm`) opens `public/film/10xgrowth-wide.mp4`, or `-tall.mp4` on a phone held upright. Nothing is downloaded before the press. Both are filmed from the home page itself with `scripts/film-home.cjs`, so film again when the page changes.
+- **Home page film**: the play button in the hero drawing (`components/home/HeroFilm.tsx`, words in `homeFilm`) opens `public/film/10xgrowth-wide.mp4`, or `-tall.mp4` on a phone held upright. Nothing is downloaded before the press. Both are filmed from the home page itself with `scripts/film-home.cjs`, so film again when the page, the phone number or the email changes. The welcome and closing cards are written in that script.
+- **WhatsApp QR code** (`components/site/WhatsAppQr.tsx`): beside the contact forms, only on wide screens. It is drawn from the link, so it follows `WHATSAPP_HREF`.
 - **Share image**: `defaultShareImage` in `src/lib/page-metadata.ts`. It shows the headline, so make a new one if the headline changes. A page that sets its own `openGraph` must list `images`, or it gets none.
 - **Team**: `group: "lead"` or `"specialist"` in `team`.
 - **Sticky mobile button** (`MobileCtaBar`): hidden while any `[data-cta-zone]` element is on screen.
@@ -99,7 +100,7 @@ Site-specific components live in `apps/10xgrowth/src/components/`: `brand/` (kol
 
 Tailwind CSS v3 with shared preset from `@platform/tailwind-config`. The palette is explained at the top of the app's `globals.css`; the Tailwind names are in `apps/10xgrowth/tailwind.config.ts`.
 
-- **Colour means something**: orange is experts, blue is systems, green is AI agents, red is Studio on Demand (the logo's four colours). Use them for lines and marks, never for text. Indigo (`neel`) is the ground, marigold (`genda`) is the main button and the contributor band. Inside `.on-indigo` the four turn brighter.
+- **Colour means something**: orange is experts, blue is systems, green is AI agents, red is Studio on Demand (the logo's four colours). Use them for lines and marks, never for text. Indigo (`neel`) is the ground, marigold (`genda`) is the main button and the contributor band. They are the exact colours of the logo, so keep the indigo dark enough for them.
 - **Type**: one self-hosted variable font, Anek Latin (`src/fonts/`). Headings use its wider cut. The file holds Latin letters, common punctuation and ₹, so other scripts need another font; the Indian-language words are drawn shapes in `public/together.svg` (source in `src/content/together.ts`).
 - **Kolam**: `src/lib/kolam.ts` draws every pattern from rules (dots first, closed lines around them); `components/brand/Kolam.tsx` renders it.
 - **Motion is light**: a drawing draws itself once (`.draws` on load, `DrawOnView` on scroll) and then stays still. No loops, no fade-in on every section. Everything is visible without JavaScript and with reduced motion.
