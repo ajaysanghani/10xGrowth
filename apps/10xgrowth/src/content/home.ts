@@ -15,8 +15,21 @@ export const homeHero = {
   after:
     "around your own people and tools. You keep what works, and one Lead Accelerator holds the rest together.",
   caption: "The dots are your people and tools. The lines are what we add.",
+  playHint: "Press play to see how it works.",
   drawing:
     "A kolam: sixteen dots stand for a client's own people and tools, from sales and accounts to email and WhatsApp. Four coloured lines, for experts, systems, AI agents and Studio on Demand, weave around every dot.",
+};
+
+/** The film behind the play button. Both cuts are filmed from this page with scripts/film-home.cjs: film again when the page changes. */
+export const homeFilm = {
+  title: "The idea in half a minute",
+  button: "Watch the film, half a minute long",
+  wide: "/film/10xgrowth-wide.mp4",
+  tall: "/film/10xgrowth-tall.mp4",
+  /** What happens in it, for people who can't see it. */
+  description:
+    "A silent film. Lines for experts, systems, AI agents and Studio on Demand draw themselves around the dots of a client's own team. Someone taps what their team is short of, and sees who would join. Then: the four things we add, what each kind of client already knows, and the three steps to start. It ends with the word together, in twelve Indian languages and six from elsewhere.",
+  next: { label: "Plan your first 90 days", href: "/first-90-days" },
 };
 
 /** One label per dot in the hero, row by row. Eight letters is the most that fits between the lines. */

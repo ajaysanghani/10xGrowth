@@ -298,6 +298,36 @@
   opacity: 0.18 !important;
 }
 
+/* The play button in the hero drawing, which arrives once the lines are drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-play > span {
+    animation: dot-in 0.45s var(--ease-out) 3s both;
+  }
+}
+
+.film-dialog::backdrop {
+  background: hsl(233 55% 10% / 0.82);
+}
+
+html:has(.film-dialog[open]) {
+  overflow: hidden;
+}
+
+/* As large as the window allows, with room for the title and the buttons. */
+.film {
+  margin-inline: auto;
+}
+
+.film[data-cut="wide"] {
+  aspect-ratio: 16 / 9;
+  width: min(92vw - 2rem, 1200px, (100dvh - 12rem) * 16 / 9);
+}
+
+.film[data-cut="tall"] {
+  aspect-ratio: 9 / 16;
+  width: min(100vw - 3rem, (100dvh - 14rem) * 9 / 16);
+}
+
 /* Keep the sticky mobile button from covering the end of the footer. */
 @media (max-width: 767px) {
   body:has(.mobile-cta-bar) .swc-footer::after {

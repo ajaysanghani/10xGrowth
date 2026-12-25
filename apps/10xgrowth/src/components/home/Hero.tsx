@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { Kolam } from "@/components/brand/Kolam";
+import { HeroFilm } from "@/components/home/HeroFilm";
 import { ButtonLink, Page } from "@/components/site/ui";
 import { heroDots, homeHero } from "@/content/home";
 import { additions, discoveryMeet, joinEcosystem } from "@/content/shared";
@@ -49,8 +50,12 @@ export function Hero() {
         </div>
 
         <figure className="draws mx-auto w-full max-w-[33rem] [--draw-after:0.5s]">
-          <Kolam pattern="weave" labels={heroDots} title={homeHero.drawing} />
-          <figcaption className="mt-6 text-center text-base text-neel-pale">{homeHero.caption}</figcaption>
+          <HeroFilm>
+            <Kolam pattern="weave" labels={heroDots} title={homeHero.drawing} />
+          </HeroFilm>
+          <figcaption className="mt-6 text-balance text-center text-base text-neel-pale">
+            {homeHero.caption} <span className="hero-play-hint">{homeHero.playHint}</span>
+          </figcaption>
         </figure>
       </Page>
     </section>

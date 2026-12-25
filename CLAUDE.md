@@ -63,6 +63,7 @@ Read `docs/positioning.md` before writing or changing copy. In short: clients ke
 - **90-day planner** (`/first-90-days`): plans and wording in `src/content/first-90-days.ts`, the tool in `components/plan/Planner.tsx`. It uses the same nine gaps as the home page gap finder (`gaps` in `src/content/home.ts`), so a new gap needs a plan too. The answers live in the address (`?gaps=leads,crm&org=sme&goal=sales`), which is how a plan is shared.
 - **Client stories**: `stories` in `src/content/shared.ts`; entries with `isPlaceholder: true` are never shown. Case study pages live under `src/app/case-studies/`.
 - **Growth Sprint price**: set `GROWTH_SPRINT_FROM` in `src/content/shared.ts` to show a starting price everywhere.
+- **Home page film**: the play button in the hero drawing (`components/home/HeroFilm.tsx`, words in `homeFilm`) opens `public/film/10xgrowth-wide.mp4`, or `-tall.mp4` on a phone held upright. Nothing is downloaded before the press. Both are filmed from the home page itself with `scripts/film-home.cjs`, so film again when the page changes.
 - **Share image**: `defaultShareImage` in `src/lib/page-metadata.ts`. It shows the headline, so make a new one if the headline changes. A page that sets its own `openGraph` must list `images`, or it gets none.
 - **Team**: `group: "lead"` or `"specialist"` in `team`.
 - **Sticky mobile button** (`MobileCtaBar`): hidden while any `[data-cta-zone]` element is on screen.
