@@ -98,6 +98,15 @@ export default function RootLayout({
             gtag('config', 'G-LLPPZYY1SV');
           `}
         </Script>
+        <Script id="microsoft-clarity-10xgrowth" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "zypg4ky0kg");
+          `}
+        </Script>
       </head>
       <body className="overflow-x-clip" suppressHydrationWarning>
         <AppProviders>
