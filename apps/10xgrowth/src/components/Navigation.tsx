@@ -9,12 +9,13 @@ import { cn } from "@platform/ui";
 import logo from "@/assets/logo.png";
 import logoOnDark from "@/assets/logo-on-dark.png";
 import { StrandMark } from "@/components/brand/Kolam";
+import { SiteLink } from "@/components/site/SiteLink";
 import { navLinks } from "@/content/nav";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, DISCOVERY_MEET_LABEL, WHATSAPP_HREF, additions } from "@/content/shared";
 
 /** Pages with their own enquiry form keep the visitor there, so the enquiry says where it came from. */
 function contactHref(pathname: string) {
-  return pathname === "/" || pathname.startsWith("/partner/") ? "#contact" : "/#contact";
+  return pathname === "/" || pathname === "/first-90-days" || pathname.startsWith("/partner/") ? "#contact" : "/#contact";
 }
 
 /** `onDark` is for pages that open on an indigo ground. */
@@ -83,12 +84,12 @@ export function Navigation({ onDark = false }: { onDark?: boolean }) {
         scrolled || sheetOpen ? "bg-white shadow-[0_1px_0_hsl(var(--rule))]" : "bg-transparent",
       )}
     >
-      <a
+      <SiteLink
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-4 focus:z-10 focus:rounded-full focus:bg-white focus:px-5 focus:py-2 focus:text-ink"
       >
         Skip to content
-      </a>
+      </SiteLink>
       <div className="mx-auto flex h-20 w-full max-w-page items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="10xGrowth home" className="flex-shrink-0">
           <Image src={light ? logoOnDark : logo} alt="10xGrowth" height={42} priority className="h-[42px] w-auto" />
@@ -129,13 +130,13 @@ export function Navigation({ onDark = false }: { onDark?: boolean }) {
             </div>
           </div>
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} className={linkClass(isCurrent(link.href))}>
+            <SiteLink key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} className={linkClass(isCurrent(link.href))}>
               {link.label}
-            </Link>
+            </SiteLink>
           ))}
-          <Link href={contactHref(pathname)} className="btn btn-genda min-h-[46px] px-6 py-2 text-[17px]">
+          <SiteLink href={contactHref(pathname)} className="btn btn-genda min-h-[46px] px-6 py-2 text-[17px]">
             {DISCOVERY_MEET_LABEL}
-          </Link>
+          </SiteLink>
         </nav>
 
         <button
@@ -177,15 +178,15 @@ export function Navigation({ onDark = false }: { onDark?: boolean }) {
           <ul className="mt-4">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="flex min-h-[52px] items-center text-xl font-semibold">
+                <SiteLink href={link.href} className="flex min-h-[52px] items-center text-xl font-semibold">
                   {link.label}
-                </Link>
+                </SiteLink>
               </li>
             ))}
           </ul>
-          <Link href={contactHref(pathname)} className="btn btn-genda mt-6 w-full">
+          <SiteLink href={contactHref(pathname)} className="btn btn-genda mt-6 w-full">
             {DISCOVERY_MEET_LABEL}
-          </Link>
+          </SiteLink>
           <p className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
             <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="link py-2">
               Chat on WhatsApp

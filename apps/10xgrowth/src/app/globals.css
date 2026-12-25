@@ -129,6 +129,11 @@
   .on-indigo :focus-visible {
     outline-color: hsl(var(--genda));
   }
+
+  /* Sections take the focus when a link leads to them, and need no outline. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 }
 
 @layer components {

@@ -6,6 +6,7 @@ import { cn } from "@platform/ui";
 import { StrandMark } from "@/components/brand/Kolam";
 import { FitPairs } from "@/components/site/FitPairs";
 import { DotList } from "@/components/site/Lists";
+import { SiteLink } from "@/components/site/SiteLink";
 import { gapPlans, planGoals, planMonths, planOrgs, planTool } from "@/content/first-90-days";
 import { gaps, type GapId } from "@/content/home";
 import { SITE_URL } from "@/content/shared";
@@ -232,9 +233,9 @@ export function Planner() {
             </div>
 
             <div data-cta-zone="" className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a href="#contact" className="btn btn-genda">
+              <SiteLink href="#contact" className="btn btn-genda">
                 Talk it through with us
-              </a>
+              </SiteLink>
               <button type="button" onClick={copy} className="btn btn-outline">
                 {copied === "yes" ? <Check size={20} aria-hidden="true" /> : <Copy size={20} aria-hidden="true" />}
                 {copied === "yes" ? "Copied" : "Copy the plan"}

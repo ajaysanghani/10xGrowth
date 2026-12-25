@@ -9,6 +9,7 @@ import {
   WHATSAPP_HREF,
   additions,
 } from "@/content/shared";
+import { SiteLink } from "./site/SiteLink";
 import { Page } from "./site/ui";
 
 const linkClass = "inline-block py-1.5 text-neel-pale underline-offset-4 hover:text-white hover:underline";
@@ -43,9 +44,9 @@ export function Footer() {
               <ul>
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={linkClass}>
+                    <SiteLink href={link.href} className={linkClass}>
                       {link.label}
-                    </Link>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>

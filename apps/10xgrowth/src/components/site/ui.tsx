@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { cn } from "@platform/ui";
 import type { LinkItem } from "@/content/types";
+import { SiteLink } from "./SiteLink";
 
 const tones = {
   white: "bg-white text-ink",
@@ -63,17 +63,17 @@ export function ButtonLink({
   className?: string;
 }) {
   return (
-    <Link href={link.href} className={cn(buttons[kind], className)}>
+    <SiteLink href={link.href} className={cn(buttons[kind], className)}>
       {link.label}
-    </Link>
+    </SiteLink>
   );
 }
 
 export function TextLink({ link, className }: { link: LinkItem; className?: string }) {
   return (
-    <Link href={link.href} className={cn("link inline-block py-1.5", className)}>
+    <SiteLink href={link.href} className={cn("link inline-block py-1.5", className)}>
       {link.label}
-    </Link>
+    </SiteLink>
   );
 }
 

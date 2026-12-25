@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { cn } from "@platform/ui";
 import { StrandMark } from "@/components/brand/Kolam";
+import { SiteLink } from "@/components/site/SiteLink";
 import { Band, Heading, Intro, TextLink } from "@/components/site/ui";
 import { planTool } from "@/content/first-90-days";
 import { gapFinder, gaps } from "@/content/home";
@@ -115,9 +116,9 @@ export function GapFinder() {
           </ul>
 
           {chosen.length > 0 && (
-            <a href="#contact" onClick={touched ? suggest : undefined} className="btn btn-genda mt-4 w-full px-4 text-[17px] sm:text-lg">
+            <SiteLink href="#contact" onClick={touched ? suggest : undefined} className="btn btn-genda mt-4 w-full px-4 text-[17px] sm:text-lg">
               {gapFinder.button}
-            </a>
+            </SiteLink>
           )}
           {chosen.length > 0 && <TextLink link={{ label: gapFinder.planLink, href: planHref }} className="mt-4" />}
         </div>

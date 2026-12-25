@@ -43,7 +43,7 @@ Packages use TypeScript source directly — no bundler. Next.js transpiles them 
 
 ### Page structure pattern
 
-Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and render a view component from `src/views/`. The words live in `src/content/`, one file per page or group of pages. Views are built from `src/components/site/` inside `<Shell>` (header, main, footer, sticky phone button). Add new public pages to `src/app/sitemap.ts`.
+Pages in `apps/10xgrowth/src/app/` are thin wrappers that export metadata and render a view component from `src/views/`. The words live in `src/content/`, one file per page or group of pages. Views are built from `src/components/site/` inside `<Shell>` (header, main, footer, sticky phone button). Links that may lead to a section of the same page use `SiteLink` (`ButtonLink` and `TextLink` already do); a plain `<a href="#...">` breaks the back button. Add new public pages to `src/app/sitemap.ts`.
 
 ### Positioning
 
