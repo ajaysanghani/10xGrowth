@@ -20,7 +20,7 @@ export function Footer() {
       <Page>
         <div className="flex flex-col gap-5 border-b border-white/20 pb-10 md:flex-row md:items-center md:justify-between">
           <Link href="/" aria-label="10xGrowth home" className="inline-block">
-            <Image src={logoOnDark} alt="10xGrowth" height={44} className="h-11 w-auto" />
+            <Image src={logoOnDark} alt="10xGrowth" height={60} className="h-[60px] w-auto" />
           </Link>
           <p className="text-xl font-semibold leading-tight [font-stretch:112%]">Grow with the team you have. We bring the rest.</p>
         </div>

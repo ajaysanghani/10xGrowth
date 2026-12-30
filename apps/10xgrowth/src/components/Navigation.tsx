@@ -90,12 +90,12 @@ export function Navigation({ onDark = false }: { onDark?: boolean }) {
       >
         Skip to content
       </SiteLink>
-      <div className="mx-auto flex h-20 w-full max-w-page items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-20 w-full max-w-page items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label="10xGrowth home" className="flex-shrink-0">
-          <Image src={light ? logoOnDark : logo} alt="10xGrowth" height={42} priority className="h-[42px] w-auto lg:h-[35px] xl:h-[42px]" />
+          <Image src={light ? logoOnDark : logo} alt="10xGrowth" height={60} priority className="h-[52px] w-auto xl:h-[60px]" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-7">
           <div ref={menuRef} className="relative" onMouseLeave={() => setMenuOpen(false)}>
             <button
               type="button"
@@ -134,7 +134,7 @@ export function Navigation({ onDark = false }: { onDark?: boolean }) {
               {link.label}
             </SiteLink>
           ))}
-          <SiteLink href={contactHref(pathname)} className="btn btn-genda min-h-[46px] px-6 py-2 text-[17px]">
+          <SiteLink href={contactHref(pathname)} className="btn btn-genda min-h-[46px] px-5 py-2 text-[17px] xl:px-6">
             {DISCOVERY_MEET_LABEL}
           </SiteLink>
         </nav>
