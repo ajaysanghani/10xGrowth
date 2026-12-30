@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import logoOnDark from "@/assets/logo-on-dark.png";
+import logoOnDark from "@/assets/logo-on-dark.svg";
 import { footerColumns } from "@/content/nav";
 import {
   CONTACT_EMAIL,

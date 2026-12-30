@@ -6,8 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@platform/ui";
-import logo from "@/assets/logo.png";
-import logoOnDark from "@/assets/logo-on-dark.png";
+import logo from "@/assets/logo.svg";
+import logoOnDark from "@/assets/logo-on-dark.svg";
 import { StrandMark } from "@/components/brand/Kolam";
 import { SiteLink } from "@/components/site/SiteLink";
 import { navLinks } from "@/content/nav";
@@ -92,7 +92,7 @@ export function Navigation({ onDark = false }: { onDark?: boolean }) {
       </SiteLink>
       <div className="mx-auto flex h-20 w-full max-w-page items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="10xGrowth home" className="flex-shrink-0">
-          <Image src={light ? logoOnDark : logo} alt="10xGrowth" height={42} priority className="h-[42px] w-auto" />
+          <Image src={light ? logoOnDark : logo} alt="10xGrowth" height={42} priority className="h-[42px] w-auto lg:h-[35px] xl:h-[42px]" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">

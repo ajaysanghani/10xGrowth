@@ -5,13 +5,13 @@
 :root {
   /*
    * Palette. Indigo ("neel") and marigold ("genda") carry the site.
-   * The four strand colours are the four colours of the logo, and each one
-   * always means the same thing: experts, systems, AI agents, Studio on Demand.
+   * Each of the four strand colours always means the same thing: experts,
+   * systems, AI agents, Studio on Demand.
    * Use strands for lines and marks, never for text.
    */
   --ink: 232 46% 16%;
   --soft: 230 19% 36%;
-  --neel: 232 58% 22%; /* dark enough for the logo colours to stand out */
+  --neel: 232 58% 22%; /* dark enough for the strand colours to stand out */
   --neel-night: 233 55% 15%;
   --neel-pale: 229 62% 88%; /* body text on indigo */
   --genda: 37 100% 58%;

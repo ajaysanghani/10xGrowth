@@ -100,7 +100,7 @@ Site-specific components live in `apps/10xgrowth/src/components/`: `brand/` (kol
 
 Tailwind CSS v3 with shared preset from `@platform/tailwind-config`. The palette is explained at the top of the app's `globals.css`; the Tailwind names are in `apps/10xgrowth/tailwind.config.ts`.
 
-- **Colour means something**: orange is experts, blue is systems, green is AI agents, red is Studio on Demand (the logo's four colours). Use them for lines and marks, never for text. Indigo (`neel`) is the ground, marigold (`genda`) is the main button and the contributor band. They are the exact colours of the logo, so keep the indigo dark enough for them.
+- **Colour means something**: orange is experts, blue is systems, green is AI agents, red is Studio on Demand. Use them for lines and marks, never for text. Indigo (`neel`) is the ground, marigold (`genda`) is the main button and the contributor band. Keep the indigo dark enough for all four. The logo is purple on its own; `logo-on-dark.svg` has a lighter flower for indigo.
 - **Type**: one self-hosted variable font, Anek Latin (`src/fonts/`). Headings use its wider cut. The file holds Latin letters, common punctuation and ₹, so other scripts need another font; the Indian-language words are drawn shapes in `public/together.svg` (source in `src/content/together.ts`).
 - **Kolam**: `src/lib/kolam.ts` draws every pattern from rules (dots first, closed lines around them); `components/brand/Kolam.tsx` renders it.
 - **Motion is light**: a drawing draws itself once (`.draws` on load, `DrawOnView` on scroll) and then stays still. No loops, no fade-in on every section. Everything is visible without JavaScript and with reduced motion.
