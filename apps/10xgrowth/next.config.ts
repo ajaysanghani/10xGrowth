@@ -14,8 +14,11 @@ const nextConfig: NextConfig = {
       { source: "/partner/e31", destination: "/e31-czar-secure-ai-appliance", permanent: true },
       { source: "/services/growth-studio", destination: "/studio", statusCode: 301 },
       { source: "/webinars", destination: "/webinar", permanent: true },
-      { source: "/webinar-innovation-with-David-Wed-20-Jan-2027", destination: "/webinar/innovation-with-David-Wed-20-Jan-2027", permanent: true },
-      { source: "/webinar-branding-with-Lavanya-Thu-21-Jan-2027", destination: "/webinar/branding-with-Lavanya-Thu-21-Jan-2027", permanent: true },
+      // Addresses had a date before each presenter got several sessions.
+      { source: "/webinar/innovation-with-David-Wed-20-Jan-2027", destination: "/webinar/innovation-with-David", permanent: true },
+      { source: "/webinar/branding-with-Lavanya-Thu-21-Jan-2027", destination: "/webinar/branding-with-Lavanya", permanent: true },
+      { source: "/webinar-innovation-with-David-Wed-20-Jan-2027", destination: "/webinar/innovation-with-David", permanent: true },
+      { source: "/webinar-branding-with-Lavanya-Thu-21-Jan-2027", destination: "/webinar/branding-with-Lavanya", permanent: true },
       { source: "/Happy-Ajay", destination: "/Ajay-Sanghani", permanent: true },
       { source: "/Happy-Ajay-Growth-Systems", destination: "/Ajay-Sanghani-Growth-Systems", permanent: true },
       // Retired login / community / chat routes

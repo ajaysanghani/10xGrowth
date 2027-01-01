@@ -40,7 +40,7 @@ export default function Page() {
         <ul>
           <li><strong>Enquiry forms</strong>: your name, email, message and, where you give them, your phone number, role, organisation, and type of organisation.</li>
           <li><strong>Join form</strong>: your name, email, city and country, the role you are interested in, what you tell us about your work and, where you give them, your phone number and a link to your work.</li>
-          <li><strong>Webinar registration</strong>: your name, email, city, what describes you, the webinar you choose and, where you give them, your phone number, organisation, your question for the presenter and how you heard about the webinar.</li>
+          <li><strong>Webinar registration</strong>: your name, email, city, role, organisation, its annual revenue range and number of employees, your business goals, the sessions you choose and, where you give them, your phone number, career goals, your question for the presenter and how you heard about the webinar.</li>
           <li><strong>Newsletter sign-up</strong>: your email address.</li>
           <li><strong>Direct contact</strong>: what you share with us by email, phone, WhatsApp, or in meetings.</li>
         </ul>

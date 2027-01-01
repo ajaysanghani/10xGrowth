@@ -4,7 +4,7 @@ import WebinarDetail from "@/views/WebinarDetail";
 import { findWebinar, webinars } from "@/content/webinars";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Registration closes within the hour after a webinar ends.
+// Registration for a session closes within the hour after it ends.
 export const revalidate = 3600;
 
 interface Props {

@@ -27,8 +27,8 @@ const pages: Entry[] = [
 
   // Webinars
   ["/webinar", "weekly", 0.9],
-  ["/webinar/innovation-with-David-Wed-20-Jan-2027", "weekly", 0.8],
-  ["/webinar/branding-with-Lavanya-Thu-21-Jan-2027", "weekly", 0.8],
+  ["/webinar/innovation-with-David", "weekly", 0.8],
+  ["/webinar/branding-with-Lavanya", "weekly", 0.8],
 
   // People
   ["/David-Wittenberg", "monthly", 0.8],

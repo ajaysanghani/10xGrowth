@@ -5,10 +5,10 @@ import { Shell } from "@/components/site/Shell";
 import { StepTrack } from "@/components/site/StepTrack";
 import { Band, ButtonLink, Heading, Intro } from "@/components/site/ui";
 import { RegisterBand } from "@/components/webinar/RegisterBand";
-import { WEBINAR_TIME, isUpcoming, webinarAgenda, webinarFaqs, webinars, webinarsHero, webinarsWhy } from "@/content/webinars";
+import { isUpcoming, sessionWhen, webinarAgenda, webinarFaqs, webinars, webinarsHero, webinarsWhy } from "@/content/webinars";
 
 export default function Webinars() {
-  const upcoming = webinars.filter(isUpcoming);
+  const upcoming = webinars.filter((w) => w.sessions.some(isUpcoming));
   const register = { label: "Register", href: "#register" };
   const isOpen = upcoming.length > 0;
 
@@ -31,13 +31,19 @@ export default function Webinars() {
             <li key={w.slug} className="grid gap-x-8 gap-y-5 border-t-[3px] border-ink pt-7 sm:grid-cols-[10rem_1fr]">
               <Image src={w.presenter.photo} alt={w.presenter.name} sizes="160px" className="aspect-square w-32 rounded-full object-cover object-top sm:w-full" />
               <div>
-                <p className="text-lg font-semibold leading-snug">
-                  {w.dateLabel}
-                  <span className="block text-soft">{WEBINAR_TIME}</span>
-                </p>
-                <h3 className="mt-3 text-2xl leading-snug">{w.title}</h3>
+                <h3 className="text-2xl leading-snug">{w.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-soft">{w.line}</p>
-                <ButtonLink link={{ label: `See ${w.presenter.firstName}'s webinar`, href: w.meta.path }} kind="neel" className="mt-5" />
+                <ul className="mt-5 space-y-4">
+                  {w.sessions.filter(isUpcoming).map((s) => (
+                    <li key={s.title}>
+                      <p className="text-lg font-semibold leading-snug">{s.title}</p>
+                      <p className="text-base text-soft">
+                        {s.level}. {sessionWhen(s)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink link={{ label: `See ${w.presenter.firstName}'s sessions`, href: w.meta.path }} kind="neel" className="mt-6" />
               </div>
             </li>
           ))}

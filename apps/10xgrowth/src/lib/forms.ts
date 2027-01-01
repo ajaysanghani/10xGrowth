@@ -49,23 +49,42 @@ export const joinSchema = contactSchema.extend({
   message: z.string().trim().min(1, "Please tell us a little about what you do"),
 });
 
-export const WEBINAR_ATTENDEES = [
-  "Founder or business owner",
-  "Leader or manager",
-  "Marketing or design professional",
-  "Consultant or freelancer",
-  "Professor or student",
+export const WEBINAR_ROLES = [
+  "Founder or CEO",
+  "CXO or business head",
+  "Marketing or brand leader",
+  "Product or innovation leader",
+  "Operations, finance or people leader",
+  "Consultant or adviser",
   "Other",
 ] as const;
 
+export const ANNUAL_REVENUES = [
+  "Below ₹1 crore",
+  "₹1 crore to ₹10 crore",
+  "₹10 crore to ₹50 crore",
+  "₹50 crore to ₹250 crore",
+  "Above ₹250 crore",
+  "Prefer not to say",
+] as const;
+
+export const TEAM_SIZES = ["1 to 10", "11 to 50", "51 to 200", "201 to 1,000", "More than 1,000"] as const;
+
 export const WEBINAR_CHANNELS = ["WhatsApp", "LinkedIn", "Instagram", "Email", "Friend or colleague", "Search", "Other"] as const;
+
+const choice = z.string().min(1, "Please choose one");
 
 // The webinar pages. Sent as a contact with `subject: "Webinar: <name>"`, see formatWebinar().
 export const webinarSchema = contactSchema.extend({
-  webinar: z.string().min(1, "Please choose a webinar"),
-  attendee: z.string().min(1, "Please choose one"),
-  organisation: z.string().trim().max(200).optional(),
+  sessions: z.array(z.string()).min(1, "Please choose at least one session"),
+  role: choice,
+  organisation: z.string().trim().min(1, "Please tell us your organisation").max(200),
   city: z.string().trim().min(1, "Please tell us your city").max(200),
+  revenue: choice,
+  teamSize: choice,
+  businessGoal: z.string().trim().min(1, "Please tell us a little about your plans").max(2000),
+  careerGoal: z.string().trim().max(2000).optional(),
+  message: z.string().trim().max(2000).optional(),
   channel: z.string().optional(),
 });
 
@@ -118,15 +137,26 @@ export function formatJoin({ role, city, link, message, ...person }: JoinInput):
   return { ...person, subject: `Join: ${role}`, message: `${details}\n\n${message}` };
 }
 
-/** A webinar registration as a contact: the webinar becomes the Notion "Type", the answers go in the "Message". */
-export function formatWebinar({ webinar, attendee, city, channel, message, ...person }: WebinarInput): ContactInput {
-  const details = [
-    `Describes them: ${attendee}`,
+/** A webinar registration as a contact: `webinar` becomes the Notion "Type", the answers go in the "Message". */
+export function formatWebinar(
+  { sessions, role, city, revenue, teamSize, businessGoal, careerGoal, channel, message, ...person }: WebinarInput,
+  webinar: string,
+): ContactInput {
+  const facts = [
+    `Role: ${role}`,
     `City: ${city}`,
+    `Annual revenue: ${revenue}`,
+    `Employees: ${teamSize}`,
     channel ? `Heard about it from: ${channel}` : undefined,
+  ];
+  const parts = [
+    `Sessions:\n${sessions.map((s) => `- ${s}`).join("\n")}`,
+    facts.filter(Boolean).join("\n"),
+    `Business goal: ${businessGoal}`,
+    careerGoal ? `Career goal: ${careerGoal}` : undefined,
     message ? `Question for the presenter: ${message}` : undefined,
   ];
-  return { ...person, subject: `Webinar: ${webinar}`, message: details.filter(Boolean).join("\n") };
+  return { ...person, subject: `Webinar: ${webinar}`, message: parts.filter(Boolean).join("\n\n") };
 }
 
 /** Joins the visitor's message and the source summary, skipping empty parts. */

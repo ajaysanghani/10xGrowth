@@ -85,3 +85,53 @@ export function SelectField<T extends FieldValues>({ control, name, label, optio
     />
   );
 }
+
+export interface ChoiceGroup {
+  name: string;
+  options: { value: string; note?: string }[];
+}
+
+/** Several choices from grouped lists. The field holds an array of the chosen values. */
+export function CheckboxGroupField<T extends FieldValues>({ control, name, label, groups }: FieldProps<T> & { groups: ChoiceGroup[] }) {
+  return (
+    <FormField
+      control={control}
+      name={name}
+      render={({ field, fieldState }) => {
+        const chosen: string[] = field.value ?? [];
+        const toggle = (value: string) => field.onChange(chosen.includes(value) ? chosen.filter((v) => v !== value) : [...chosen, value]);
+        return (
+          <FormItem>
+            <fieldset>
+              <legend className={cn(labelClass, fieldState.error && "text-destructive")}>{label}</legend>
+              {groups.map((group, g) => (
+                <div key={group.name} role="group" aria-label={group.name} className="mt-4">
+                  <p className="text-base text-soft">{group.name}</p>
+                  {group.options.map((option, i) => (
+                    <label key={option.value} className="flex cursor-pointer gap-3.5 border-b border-rule py-3">
+                      <input
+                        ref={g === 0 && i === 0 ? field.ref : undefined}
+                        type="checkbox"
+                        name={field.name}
+                        value={option.value}
+                        checked={chosen.includes(option.value)}
+                        onChange={() => toggle(option.value)}
+                        onBlur={field.onBlur}
+                        className="mt-1 h-5 w-5 flex-shrink-0 accent-neel"
+                      />
+                      <span className="text-lg leading-snug">
+                        {option.value}
+                        {option.note && <span className="mt-0.5 block text-base text-soft">{option.note}</span>}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              ))}
+            </fieldset>
+            <FormMessage className="text-base" />
+          </FormItem>
+        );
+      }}
+    />
+  );
+}
