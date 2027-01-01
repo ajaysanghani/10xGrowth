@@ -49,6 +49,26 @@ export const joinSchema = contactSchema.extend({
   message: z.string().trim().min(1, "Please tell us a little about what you do"),
 });
 
+export const WEBINAR_ATTENDEES = [
+  "Founder or business owner",
+  "Leader or manager",
+  "Marketing or design professional",
+  "Consultant or freelancer",
+  "Professor or student",
+  "Other",
+] as const;
+
+export const WEBINAR_CHANNELS = ["WhatsApp", "LinkedIn", "Instagram", "Email", "Friend or colleague", "Search", "Other"] as const;
+
+// The webinar pages. Sent as a contact with `subject: "Webinar: <name>"`, see formatWebinar().
+export const webinarSchema = contactSchema.extend({
+  webinar: z.string().min(1, "Please choose a webinar"),
+  attendee: z.string().min(1, "Please choose one"),
+  organisation: z.string().trim().max(200).optional(),
+  city: z.string().trim().min(1, "Please tell us your city").max(200),
+  channel: z.string().optional(),
+});
+
 // The Element 31 page. Karan calls back, so a phone number is needed there.
 export const applianceSchema = contactSchema.extend({
   organisation: z.string().trim().min(1, "Which organisation are you with?").max(200),
@@ -65,6 +85,7 @@ export type LeadSource = z.infer<typeof leadSourceSchema>;
 export type ContactInput = z.infer<typeof contactSchema>;
 export type DiscoveryMeetInput = z.infer<typeof discoveryMeetSchema>;
 export type JoinInput = z.infer<typeof joinSchema>;
+export type WebinarInput = z.infer<typeof webinarSchema>;
 export type ApplianceInput = z.infer<typeof applianceSchema>;
 export type NewsletterInput = z.infer<typeof newsletterSchema>;
 
@@ -95,6 +116,17 @@ export function formatOrganisation(input: Pick<ContactInput, "organisation" | "o
 export function formatJoin({ role, city, link, message, ...person }: JoinInput): ContactInput {
   const details = [`City and country: ${city}`, link ? `Link: ${link}` : undefined].filter(Boolean).join("\n");
   return { ...person, subject: `Join: ${role}`, message: `${details}\n\n${message}` };
+}
+
+/** A webinar registration as a contact: the webinar becomes the Notion "Type", the answers go in the "Message". */
+export function formatWebinar({ webinar, attendee, city, channel, message, ...person }: WebinarInput): ContactInput {
+  const details = [
+    `Describes them: ${attendee}`,
+    `City: ${city}`,
+    channel ? `Heard about it from: ${channel}` : undefined,
+    message ? `Question for the presenter: ${message}` : undefined,
+  ];
+  return { ...person, subject: `Webinar: ${webinar}`, message: details.filter(Boolean).join("\n") };
 }
 
 /** Joins the visitor's message and the source summary, skipping empty parts. */

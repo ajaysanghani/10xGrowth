@@ -24,7 +24,7 @@ export default function Page() {
       <LegalArticle
         title="Privacy policy"
         subtitle="We take your privacy seriously. This policy explains what we collect, why, and how we use it."
-        updatedDate="December 26, 2026"
+        updatedDate="January 1, 2027"
       >
         <h2>1. Who we are</h2>
         <p>
@@ -40,6 +40,7 @@ export default function Page() {
         <ul>
           <li><strong>Enquiry forms</strong>: your name, email, message and, where you give them, your phone number, role, organisation, and type of organisation.</li>
           <li><strong>Join form</strong>: your name, email, city and country, the role you are interested in, what you tell us about your work and, where you give them, your phone number and a link to your work.</li>
+          <li><strong>Webinar registration</strong>: your name, email, city, what describes you, the webinar you choose and, where you give them, your phone number, organisation, your question for the presenter and how you heard about the webinar.</li>
           <li><strong>Newsletter sign-up</strong>: your email address.</li>
           <li><strong>Direct contact</strong>: what you share with us by email, phone, WhatsApp, or in meetings.</li>
         </ul>
@@ -63,6 +64,7 @@ export default function Page() {
         <ul>
           <li>Respond to your enquiries and arrange meetings.</li>
           <li>Consider your request to join our ecosystem, and contact you about suitable work.</li>
+          <li>Run the webinars you register for and send you their joining details.</li>
           <li>Deliver consulting, workshop, and advisory engagements.</li>
           <li>Send our newsletter if you sign up for it.</li>
           <li>Understand how visitors find and use the site so we can improve it.</li>

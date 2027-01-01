@@ -25,6 +25,11 @@ const pages: Entry[] = [
   ["/about", "monthly", 0.8],
   ["/ecosystem", "monthly", 0.6],
 
+  // Webinars
+  ["/webinar", "weekly", 0.9],
+  ["/webinar/innovation-with-David-Wed-20-Jan-2027", "weekly", 0.8],
+  ["/webinar/branding-with-Lavanya-Thu-21-Jan-2027", "weekly", 0.8],
+
   // People
   ["/David-Wittenberg", "monthly", 0.8],
   ["/david-offerings", "monthly", 0.8],
