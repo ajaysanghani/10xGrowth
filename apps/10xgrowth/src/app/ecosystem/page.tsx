@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Shell>
+    <Shell condensedFooter>
       <div className="pt-20">
         <IntroductionPage site={site} linkComponent={Link} />
       </div>

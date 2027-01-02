@@ -1,13 +1,10 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Link from "next/link";
 import Script from "next/script";
-import { SharedFooter } from "@sasarjan/web-core";
 import "@sasarjan/web-core/styles.css"; // before the site's own CSS
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
-import { site } from "../../site.config";
 import { defaultShareImage } from "@/lib/page-metadata";
 import { SITE_DESCRIPTION } from "@/content/shared";
 
@@ -110,11 +107,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="overflow-x-clip" suppressHydrationWarning>
-        <AppProviders>
-          {children}
-          {/* Shared SaSarjan ecosystem band, rendered on the server below each page's own footer. */}
-          <SharedFooter site={site} variant="band" linkComponent={Link} />
-        </AppProviders>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

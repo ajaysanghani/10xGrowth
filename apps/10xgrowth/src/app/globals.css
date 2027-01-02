@@ -53,7 +53,7 @@
   --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
-/* @sasarjan/web-core: shared ecosystem footer band and /ecosystem page */
+/* @sasarjan/web-core: shared footer and /ecosystem page */
 :root {
   --swc-accent: #2a3c9a;
   --swc-focus: #2a3c9a;
@@ -62,13 +62,16 @@
   --swc-scroll-margin: 6rem; /* fixed 80px navigation + room */
 }
 
-/* The band sits directly below the dark site footer, so it continues its colours. */
+/* The footer is always white with its own colours. Its sides line up with the site's pages (<Page>). */
 .swc-footer {
-  --swc-footer-bg: #0d1233;
-  --swc-footer-text: #ffffff;
-  --swc-footer-muted: rgb(255 255 255 / 0.72);
-  --swc-border: rgb(255 255 255 / 0.14);
-  --swc-footer-focus: #ffae2b;
+  --swc-max-width: 80rem;
+  --swc-gutter: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .swc-footer {
+    --swc-gutter: 2rem;
+  }
 }
 
 @layer base {

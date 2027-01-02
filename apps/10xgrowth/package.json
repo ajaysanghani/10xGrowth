@@ -13,7 +13,7 @@
     "@platform/config": "workspace:*",
     "@platform/tailwind-config": "workspace:*",
     "@platform/ui": "workspace:*",
-    "@sasarjan/web-core": "0.3.1",
+    "@sasarjan/web-core": "0.6.0",
     "@tanstack/react-query": "^5.60.5",
     "lucide-react": "^0.453.0",
     "next": "^15.5.29",

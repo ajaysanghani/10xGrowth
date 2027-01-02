@@ -8,11 +8,14 @@ import { MobileCtaBar } from "./MobileCtaBar";
 export function Shell({
   schema,
   phoneCta,
+  condensedFooter,
   children,
 }: {
   /** schema.org data for search engines. */
   schema?: unknown;
   phoneCta?: LinkItem;
+  /** For /ecosystem: leaves out the footer's link to that same page. */
+  condensedFooter?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -20,7 +23,7 @@ export function Shell({
       {schema !== undefined && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />}
       <Navigation />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer condensed={condensedFooter} />
       {phoneCta && <MobileCtaBar link={phoneCta} />}
     </>
   );
